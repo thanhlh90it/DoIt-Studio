@@ -787,6 +787,25 @@ nav.main-nav {
   transform: translateY(-4px);
 }
 
+.feature-widget-card {
+  width: 100%;
+  max-width: 340px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-neumorphic-raised-lg);
+  transition: transform 0.3s ease;
+}
+
+.feature-widget-card:hover {
+  transform: translateY(-4px);
+}
+
+.feature-widget-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .feature-phone-card img {
   width: 100%;
   height: auto;
