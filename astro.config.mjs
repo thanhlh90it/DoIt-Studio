@@ -40,6 +40,7 @@ const EXCLUDED_SITEMAP_ROUTES = [
   '/nhata/delete-account',
   '/nhata/privacy',
   '/nhata/terms',
+  '/pledgo/join',
   '/pledgo/privacy',
   '/pledgo/terms',
   '/securevault/privacy',

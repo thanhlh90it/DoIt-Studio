@@ -1,0 +1,433 @@
+---
+// Pledgo Squad Pledge invite page - DoIT Studio
+// Route: /pledgo/join?code=XXXXXX
+// Opens the app via pledgo://join?code=... (Android auto-opens via intent URL), else shows store links.
+const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.doitstudio.pledgo";
+const APP_STORE_URL = "https://apps.apple.com/us/app/pledgo-m%E1%BB%A5c-ti%C3%AAu-th%C3%B3i-quen/id6824138142";
+---
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mời tham gia Khế ước Nhóm — Pledgo</title>
+  <meta name="description" content="Bạn được mời tham gia một Khế ước Nhóm trên Pledgo." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://doitstudio.tech/pledgo/join" />
+  <meta name="theme-color" content="#090A0F" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:site_name" content="Pledgo" />
+  <meta property="og:title" content="Bạn được mời tham gia một Khế ước Nhóm trên Pledgo" />
+  <meta property="og:description" content="Cùng tuyên thệ, cùng giữ lời. Mở Pledgo để tham gia." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://doitstudio.tech/pledgo/assets/pledgo-og-banner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://doitstudio.tech/pledgo/assets/pledgo-og-banner.png" />
+  <link rel="icon" type="image/svg+xml" href="/pledgo/assets/brand/app-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style is:global>
+    :root {
+      --void: #090A0F;
+      --card: #12151E;
+      --elevated: #1A1F2C;
+      --hairline: #262C3B;
+      --frost: #F1F5F9;
+      --muted: #A3AEC0;        /* 8.6:1 on --card */
+      --bronze: #D97706;
+      --bronze-light: #F59E0B;
+      --cobalt: #3B82F6;
+      --sage: #34D399;
+      --font-heading: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; min-height: 100dvh;
+      background: var(--void); color: var(--frost);
+      font-family: var(--font-heading); line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      position: relative; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(60% 45% at 75% 0%, rgba(217,119,6,.18), transparent 70%),
+        radial-gradient(45% 35% at 5% 25%, rgba(59,130,246,.09), transparent 70%);
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: fixed; left: 12px; top: 12px; z-index: 100;
+      transform: translateY(-200%);
+      background: var(--bronze-light); color: #000; padding: 10px 16px; border-radius: 10px;
+      font-weight: 600; text-decoration: none;
+    }
+    .skip:focus { transform: none; }
+
+    :focus { outline: none; }
+    :focus-visible { outline: 2px solid var(--frost); outline-offset: 3px; }
+
+    .page {
+      position: relative; z-index: 1;
+      max-width: 480px; margin: 0 auto;
+      padding: 16px 20px 40px;
+      display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh;
+    }
+    header.top {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 48px; margin-bottom: 20px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--frost); text-decoration: none; border-radius: 10px;
+      font-weight: 700; font-size: 22px; letter-spacing: -.01em;
+    }
+    .brand img { width: 32px; height: 32px; display: block; }
+    .brand b {
+      background: linear-gradient(100deg, #FCD34D 0%, #F59E0B 40%, #D97706 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lang {
+      display: inline-flex; padding: 3px; gap: 2px;
+      border: 1px solid var(--hairline); border-radius: 999px; background: rgba(18,21,30,.8);
+    }
+    .lang button {
+      min-width: 44px; min-height: 44px; margin: -3px 0; border: 0; border-radius: 999px;
+      background: transparent; color: var(--muted); cursor: pointer;
+      font: 600 13px/1 var(--font-heading); letter-spacing: .04em;
+      transition: background-color .2s, color .2s;
+    }
+    .lang button:first-child { margin-left: -3px; }
+    .lang button:last-child { margin-right: -3px; }
+    .lang button:hover { color: var(--frost); }
+    .lang button[aria-pressed="true"] { background: var(--bronze-light); color: #000; }
+
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .card {
+      background: linear-gradient(180deg, rgba(26,31,44,.55), var(--card) 40%);
+      border: 1px solid var(--hairline); border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.9), 0 0 60px -20px rgba(217,119,6,.25);
+      animation: rise .5s ease both;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px 6px 8px; border-radius: 999px;
+      background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.35);
+      color: #BFD7FE; font-size: 13px; font-weight: 600;
+    }
+    .badge svg { width: 18px; height: 18px; flex: none; }
+    h1 {
+      margin: 16px 0 0; font-size: clamp(24px, 7vw, 30px); line-height: 1.2;
+      font-weight: 700; letter-spacing: -.015em; text-wrap: balance;
+    }
+
+    .code-block { margin-top: 24px; }
+    .label { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+    .code-box {
+      margin-top: 8px; padding: 18px 12px;
+      background: var(--void); border: 1px solid rgba(217,119,6,.55); border-radius: 16px;
+      text-align: center;
+      font-family: var(--font-mono); font-weight: 700;
+      font-size: clamp(30px, 10.5vw, 44px); line-height: 1.1;
+      letter-spacing: .22em; padding-left: calc(12px + .22em);
+      color: #FCD34D; user-select: all; -webkit-user-select: all;
+      box-shadow: inset 0 0 30px rgba(217,119,6,.08);
+      word-break: keep-all; overflow-wrap: normal;
+    }
+
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; min-height: 52px; padding: 12px 20px;
+      border-radius: 14px; border: 1px solid transparent;
+      font: 600 16px/1.2 var(--font-heading); text-decoration: none;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: transform .15s ease, background-color .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn svg { width: 20px; height: 20px; flex: none; }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--bronze); color: #000; }
+    .btn-primary:hover { background: var(--bronze-light); box-shadow: 0 12px 30px -12px rgba(245,158,11,.75); }
+    .btn-ghost { background: var(--elevated); border-color: var(--hairline); color: var(--frost); }
+    .btn-ghost:hover { border-color: rgba(245,158,11,.7); }
+    .btn-ghost.done { border-color: rgba(52,211,153,.6); color: var(--sage); }
+    .actions { display: grid; gap: 10px; margin-top: 12px; }
+    .actions.first { margin-top: 20px; }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px; margin: 26px 0 16px;
+      color: var(--muted); font-size: 13px; font-weight: 500;
+    }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--hairline); }
+    .stores { display: grid; gap: 10px; }
+    .store {
+      display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 18px;
+      border-radius: 14px; text-decoration: none; text-align: left; line-height: 1.15;
+      border: 1px solid var(--hairline); background: var(--elevated); color: var(--frost);
+      transition: transform .15s ease, border-color .2s, background-color .2s;
+    }
+    .store:hover { border-color: rgba(245,158,11,.7); }
+    .store:active { transform: scale(.98); }
+    .store svg { width: 28px; height: 28px; flex: none; }
+    .store small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .store strong { display: block; font-size: 18px; font-weight: 700; }
+    .store.ios { background: var(--bronze-light); border-color: transparent; color: #000; }
+    .store.ios small { color: #1c1917; }
+    .store.ios:hover { background: #FBBF24; }
+
+    .steps {
+      margin: 22px 0 0; padding: 14px 16px; border-radius: 14px;
+      background: rgba(255,255,255,.03); border: 1px solid var(--hairline);
+      color: var(--muted); font-size: 15px; line-height: 1.6;
+    }
+    .steps strong { color: var(--frost); font-weight: 600; }
+    .notice {
+      margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.35);
+      color: #FDE68A; font-size: 15px;
+    }
+    [hidden] { display: none !important; }
+    footer { margin-top: 24px; text-align: center; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); text-underline-offset: 3px; border-radius: 4px; }
+    footer a:hover { color: var(--frost); }
+
+    @media (min-width: 768px) {
+      .page { padding-top: 28px; }
+      .card { padding: 36px 32px 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .btn:active, .store:active { transform: none; }
+    }
+  </style>
+
+  <!-- Pure helpers -->
+  <script is:inline id="pure">
+    var INVITE_CODE_RE = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
+    function normalizeInviteCode(raw) {
+      if (typeof raw !== 'string') return null;
+      var code = raw.trim().toUpperCase();
+      return INVITE_CODE_RE.test(code) ? code : null;
+    }
+    function buildDeepLink(code) { return 'pledgo://join?code=' + code; }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="/pledgo/" aria-label="Pledgo">
+        <img src="/pledgo/assets/brand/app-icon.svg" alt="" width="32" height="32" />
+        <span>pled<b>go</b></span>
+      </a>
+      <div class="lang" role="group" aria-label="Ngôn ngữ">
+        <button type="button" data-lang="vi" aria-pressed="true" aria-label="Tiếng Việt">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="card" aria-labelledby="title">
+        <span class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="badge">Khế ước Nhóm</span>
+        </span>
+        <h1 id="title" data-i18n="title">Bạn được mời tham gia một Khế ước Nhóm trên Pledgo</h1>
+
+        <div class="code-block" id="codeBlock" hidden>
+          <div class="label" id="codeLabel" data-i18n="codeLabel">Mã mời</div>
+          <div class="code-box" id="codeBox" role="img"></div>
+          <div class="actions first">
+            <button type="button" class="btn btn-ghost" id="copyBtn">
+              <svg id="copyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg id="checkIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M20 6 9 17l-5-5"/></svg>
+              <span id="copyLabel" data-i18n="copy">Sao chép mã</span>
+            </button>
+            <a class="btn btn-primary" id="openBtn" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+              <span data-i18n="open">Mở trong Pledgo</span>
+            </a>
+          </div>
+        </div>
+        <div class="notice" id="invalidNotice" hidden data-i18n="invalid">Liên kết này không có mã mời hợp lệ. Hãy tải app, rồi nhập mã do người mời gửi cho bạn.</div>
+        <p class="sr-only" id="copyStatus" role="status" aria-live="polite"></p>
+        <p class="notice" id="openHint" role="status" aria-live="polite" hidden data-i18n="openHint">Chưa mở được? Tải ứng dụng bên dưới rồi nhập mã.</p>
+
+        <div class="divider"><span data-i18n="download">Tải Pledgo</span></div>
+        <div class="stores">
+          <a class="store ios" id="iosLink" href={APP_STORE_URL} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.2-2.98.81-.94 2.15-1.64 3.25-1.68.03.13.06.28.06.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.67.95 3.6.95.86 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45Z"/></svg>
+            <span><small data-i18n="storeTop">Tải về trên</small><strong>App Store</strong></span>
+          </a>
+          <a class="store" id="playLink" href={GOOGLE_PLAY_URL} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8 13.8 12 3.6 22.2c-.37-.2-.6-.6-.6-1.1V2.9c0-.5.23-.9.6-1.1Z"/><path fill="#34A853" d="M3.6 1.8c.3-.17.7-.18 1.08.03L16.9 8.9 13.8 12Z"/><path fill="#EA4335" d="M3.6 22.2 13.8 12l3.1 3.1-12.22 7.07c-.38.21-.78.2-1.08.03Z"/><path fill="#FBBC04" d="m16.9 8.9 3.7 2.14c.86.5.86 1.42 0 1.92l-3.7 2.14L13.8 12Z"/></svg>
+            <span><small data-i18n="storeTop">Tải về trên</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+
+        <p class="steps" data-i18n-html="steps">Đã cài app? Bấm <strong>"Mở trong Pledgo"</strong>. Chưa cài? Tải app, mở tab <strong>Hôm nay</strong> và bấm <strong>"Nhập mã"</strong> trên thẻ <strong>Khế ước Nhóm</strong> (hoặc nút <strong>+</strong> → <strong>"Nhập mã mời"</strong>). Đăng nhập Google/Apple khi được hỏi, nhập mã rồi bấm <strong>"Tham gia"</strong>.</p>
+      </section>
+    </main>
+
+    <footer><a href="/pledgo/" data-i18n="home">Tìm hiểu về Pledgo</a></footer>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var STR = {
+        vi: {
+          skip: 'Bỏ qua tới nội dung',
+          langGroup: 'Ngôn ngữ',
+          badge: 'Khế ước Nhóm',
+          title: 'Bạn được mời tham gia một Khế ước Nhóm trên Pledgo',
+          codeLabel: 'Mã mời',
+          codeAria: 'Mã mời: ',
+          copy: 'Sao chép mã',
+          copied: 'Đã sao chép',
+          copiedAnnounce: 'Đã sao chép mã mời',
+          copyManual: 'Không sao chép tự động được. Mã đã được chọn, hãy sao chép thủ công.',
+          open: 'Mở trong Pledgo',
+          invalid: 'Liên kết này không có mã mời hợp lệ. Hãy tải app, rồi nhập mã do người mời gửi cho bạn.',
+          download: 'Tải Pledgo',
+          storeTop: 'Tải về trên',
+          openHint: 'Chưa mở được? Tải ứng dụng bên dưới rồi nhập mã.',
+          steps: 'Đã cài app? Bấm <strong>"Mở trong Pledgo"</strong>. Chưa cài? Tải app, mở tab <strong>Hôm nay</strong> và bấm <strong>"Nhập mã"</strong> trên thẻ <strong>Khế ước Nhóm</strong> (hoặc nút <strong>+</strong> → <strong>"Nhập mã mời"</strong>). Đăng nhập Google/Apple khi được hỏi, nhập mã rồi bấm <strong>"Tham gia"</strong>.',
+          home: 'Tìm hiểu về Pledgo',
+          docTitle: 'Mời tham gia Khế ước Nhóm — Pledgo'
+        },
+        en: {
+          skip: 'Skip to content',
+          langGroup: 'Language',
+          badge: 'Squad Pledge',
+          title: 'You have been invited to join a Squad Pledge on Pledgo',
+          codeLabel: 'Invite code',
+          codeAria: 'Invite code: ',
+          copy: 'Copy code',
+          copied: 'Copied',
+          copiedAnnounce: 'Invite code copied',
+          copyManual: 'Could not copy automatically. The code is selected, please copy it manually.',
+          open: 'Open in Pledgo',
+          invalid: 'This link has no valid invite code. Download the app, then enter the code your friend sent you.',
+          download: 'Get Pledgo',
+          storeTop: 'Download on',
+          openHint: "Could not open it? Download the app below, then enter the code.",
+          steps: 'App installed? Tap <strong>"Open in Pledgo"</strong>. Not yet? Download the app, open the <strong>Hôm nay</strong> (Today) tab and tap <strong>"Nhập mã"</strong> on the <strong>Khế ước Nhóm</strong> (Squad Pledges) card (or the <strong>+</strong> button → <strong>"Nhập mã mời"</strong>). Sign in with Google/Apple when asked, enter the code and tap <strong>"Tham gia"</strong> (Join).',
+          home: 'Learn about Pledgo',
+          docTitle: 'Join a Squad Pledge — Pledgo'
+        }
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var params = new URLSearchParams(location.search);
+      var code = normalizeInviteCode(params.get('code') || '');
+      var lang = 'vi';
+      var copyTimer = null;
+
+      if (code) {
+        $('codeBlock').hidden = false;
+        $('codeBox').textContent = code;
+        $('openBtn').href = buildDeepLink(code);
+      } else {
+        $('invalidNotice').hidden = false;
+      }
+
+      function applyLang(next) {
+        lang = STR[next] ? next : 'vi';
+        var s = STR[lang];
+        document.documentElement.lang = lang;
+        document.title = s.docTitle;
+        document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = s[el.getAttribute('data-i18n')]; });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) { el.innerHTML = s[el.getAttribute('data-i18n-html')]; });
+        $('copyLabel').textContent = s.copy;
+        $('copyBtn').classList.remove('done');
+        $('copyIcon').hidden = false; $('checkIcon').hidden = true;
+        if (code) $('codeBox').setAttribute('aria-label', s.codeAria + code.split('').join(', '));
+        document.querySelectorAll('.lang button').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+        });
+        document.querySelector('.lang').setAttribute('aria-label', s.langGroup);
+      }
+
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var l = b.getAttribute('data-lang');
+          applyLang(l);
+          try { localStorage.setItem('pledgo.lang', l); } catch (e) {}
+        });
+      });
+
+      var saved = null;
+      try { saved = localStorage.getItem('pledgo.lang'); } catch (e) {}
+      applyLang(saved === 'en' ? 'en' : 'vi');
+
+      function selectCode() {
+        var r = document.createRange();
+        r.selectNodeContents($('codeBox'));
+        var sel = window.getSelection();
+        sel.removeAllRanges(); sel.addRange(r);
+      }
+      function legacyCopy() {
+        selectCode();
+        try { return document.execCommand && document.execCommand('copy'); } catch (e) { return false; }
+      }
+      function showCopied(ok) {
+        var s = STR[lang];
+        clearTimeout(copyTimer);
+        $('copyStatus').textContent = '';
+        if (ok) {
+          $('copyLabel').textContent = s.copied;
+          $('copyBtn').classList.add('done');
+          $('copyIcon').hidden = true; $('checkIcon').hidden = false;
+          copyTimer = setTimeout(function () { applyLang(lang); }, 2000);
+        }
+        // Re-set text on next tick so repeated copies are announced again.
+        setTimeout(function () { $('copyStatus').textContent = ok ? s.copiedAnnounce : s.copyManual; }, 30);
+      }
+      $('copyBtn').addEventListener('click', function () {
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () { showCopied(true); }, function () {
+            showCopied(legacyCopy());
+          });
+        } else {
+          showCopied(legacyCopy());
+        }
+      });
+
+      // Tapping "Open" is a user gesture. If the page is still visible shortly after, the app did not open.
+      var hintTimer = null;
+      $('openBtn').addEventListener('click', function () {
+        clearTimeout(hintTimer);
+        hintTimer = setTimeout(function () {
+          if (document.visibilityState === 'visible') $('openHint').hidden = false;
+        }, 1500);
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') clearTimeout(hintTimer);
+      });
+
+      // Auto-open only on Android, via an intent URL whose fallback returns here (marked r=1, so it never loops).
+      // iOS and desktop browsers show error dialogs for unhandled custom schemes, so they rely on the button.
+      var CANONICAL = location.origin + location.pathname;
+      if (code && /Android/i.test(navigator.userAgent) && !params.has('r')) {
+        var fallback = CANONICAL + '?code=' + code + '&r=1';
+        try {
+          window.location.href = 'intent://join?code=' + code +
+            '#Intent;scheme=pledgo;package=com.doitstudio.pledgo;S.browser_fallback_url=' +
+            encodeURIComponent(fallback) + ';end';
+        } catch (e) {}
+      }
+    })();
+  </script>
+</body>
+</html>
