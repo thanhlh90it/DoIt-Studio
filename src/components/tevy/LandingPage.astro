@@ -107,9 +107,9 @@ const schema = {
       </button>
       <nav id="siteNav" class="site-nav" aria-label={txt('nav.label')}>
         <ul>
+          <li><a href="#games">{txt('nav.games')}</a></li>
           <li><a href="#sessions">{txt('nav.sessions')}</a></li>
           <li><a href="#frame">{txt('nav.frame')}</a></li>
-          <li><a href="#games">{txt('nav.games')}</a></li>
           <li><a href="#screens">{txt('nav.screens')}</a></li>
           <li><a href="#faq">{txt('nav.faq')}</a></li>
         </ul>
@@ -124,24 +124,65 @@ const schema = {
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="container hero-inner">
+      <div class="container">
         <div class="hero-copy">
-          <p class="eyebrow">{txt('hero.eyebrow')}</p>
+          <a class="eyebrow release-link" href="#release-status">{txt('releaseNotice.title')}</a>
           <h1 id="heroTitle">{txt('hero.title')}</h1>
-          <p class="lead">{txt('hero.lead')}</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#download">{txt('hero.ctaDownload')}</a>
-            <a class="btn btn-secondary" href="#demo">{txt('hero.ctaDemo')}</a>
-          </div>
+          <p class="hero-platforms">{txt('hero.platforms')}</p>
         </div>
-        <div class="hero-art">
-          <img fetchpriority="high" class="hero-mascot" src="/tevy/v2/assets/mascot-wave.png" width="256" height="256" alt={txt('hero.mascotAlt')}>
+        <div class="hero-features">
+          <section class="card hero-feature hero-feature--games">
+            <div>
+              <h2>{txt('hero.gamesTitle')}</h2>
+              <p>{txt('hero.gamesBody')}</p>
+              <a class="btn btn-secondary btn-sm" href="#games">{txt('hero.gamesCta')} <span aria-hidden="true">↓</span></a>
+            </div>
+            <img src="/tevy/v2/assets/mascot-play.png" width="256" height="256" alt="">
+          </section>
+          <section class="card hero-feature hero-feature--control">
+            <div>
+              <h2>{txt('hero.controlTitle')}</h2>
+              <p>{txt('hero.controlBody')}</p>
+              <a class="btn btn-secondary btn-sm" href="#demo">{txt('hero.controlCta')} <span aria-hidden="true">↓</span></a>
+            </div>
+            <img src="/tevy/v2/assets/mascot-active.png" width="256" height="256" alt="">
+          </section>
         </div>
       </div>
       <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="hill-back" d="M0 90 C 240 20 480 20 720 80 C 960 140 1200 40 1440 70 L1440 160 L0 160Z"/>
         <path class="hill-front" d="M0 120 C 300 70 560 150 860 110 C 1100 80 1280 120 1440 100 L1440 160 L0 160Z"/>
       </svg>
+    </section>
+
+    <div id="features" class="section-anchor" aria-hidden="true"></div>
+    <section id="games" class="section games" aria-labelledby="gamesTitle">
+      <div class="container">
+        <div class="games-intro">
+          <div>
+            <h2 id="gamesTitle">{txt('games.title')}</h2>
+            <p class="lead">{txt('games.lead')}</p>
+            <p class="badge">{txt('games.badge')}</p>
+          </div>
+          <figure class="screen-card">
+            <img src={txt('screens.s7Src')} width="1280" height="720" loading="lazy" decoding="async" alt={txt('screens.s7Alt')}>
+          </figure>
+        </div>
+        <div class="card-grid">
+          <article class="card game-card slot-1">
+            <h3>{txt('games.g1Title')}</h3>
+            <p>{txt('games.g1Body')}</p>
+          </article>
+          <article class="card game-card slot-2">
+            <h3>{txt('games.g2Title')}</h3>
+            <p>{txt('games.g2Body')}</p>
+          </article>
+          <article class="card game-card slot-3">
+            <h3>{txt('games.g3Title')}</h3>
+            <p>{txt('games.g3Body')}</p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section id="demo" class="section demo" aria-labelledby="demoTitle" data-remaining-format={txt('demo.remaining')}>
@@ -207,7 +248,6 @@ const schema = {
       </div>
     </section>
 
-    <div id="features" class="section-anchor" aria-hidden="true"></div>
     <section id="sessions" class="section sessions" aria-labelledby="sessionsTitle">
       <div class="container">
         <div class="pillar">
@@ -254,31 +294,6 @@ const schema = {
               <img src="/tevy/v2/assets/frame-3.svg" width="640" height="360" loading="lazy" alt={txt('frame.imageAlt')}>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="games" class="section games" aria-labelledby="gamesTitle">
-      <div class="container">
-        <div class="section-head">
-          <img class="section-mascot" src="/tevy/v2/assets/mascot-play.png" width="256" height="256" loading="lazy" alt={txt('games.mascotAlt')}>
-          <h2 id="gamesTitle">{txt('games.title')}</h2>
-          <p class="lead">{txt('games.lead')}</p>
-          <p class="badge">{txt('games.badge')}</p>
-        </div>
-        <div class="card-grid">
-          <article class="card game-card slot-1">
-            <h3>{txt('games.g1Title')}</h3>
-            <p>{txt('games.g1Body')}</p>
-          </article>
-          <article class="card game-card slot-2">
-            <h3>{txt('games.g2Title')}</h3>
-            <p>{txt('games.g2Body')}</p>
-          </article>
-          <article class="card game-card slot-3">
-            <h3>{txt('games.g3Title')}</h3>
-            <p>{txt('games.g3Body')}</p>
-          </article>
         </div>
       </div>
     </section>
@@ -356,7 +371,7 @@ const schema = {
                >{txt('download.androidTv')}</a>
               <span class="store-unavailable">{txt('download.appStore')}</span>
             </div>
-            <p class="store-note">{txt('releaseNotice.status')}</p>
+            <p class="store-note" id="release-status">{txt('releaseNotice.status')}</p>
           </div>
         </div>
       </div>
@@ -383,6 +398,16 @@ const schema = {
       </nav>
     </div>
   </footer>
+
+  <dialog class="release-notice card" id="releaseNotice" aria-labelledby="releaseNoticeTitle" aria-describedby="releaseNoticeStatus">
+    <img src="/tevy/v2/assets/mascot-wave.png" width="96" height="96" alt="">
+    <h2 id="releaseNoticeTitle">{txt('releaseNotice.title')}</h2>
+    <p id="releaseNoticeStatus">{txt('releaseNotice.status')}</p>
+    <form method="dialog">
+      <button class="btn btn-primary" type="submit" autofocus>{txt('releaseNotice.dismiss')}</button>
+    </form>
+  </dialog>
+
   <script>
     import '../../lib/tevy/landing-page';
   </script>

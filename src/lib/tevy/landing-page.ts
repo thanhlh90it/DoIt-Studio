@@ -54,3 +54,33 @@ window.addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
 document.documentElement.classList.add('js');
+
+function setupReleaseNotice() {
+  const notice = document.querySelector<HTMLDialogElement>('#releaseNotice');
+  if (!notice || typeof notice.showModal !== 'function') return;
+
+  const trigger = document.querySelector<HTMLAnchorElement>('.release-link');
+  trigger?.setAttribute('aria-haspopup', 'dialog');
+  trigger?.addEventListener('click', (event) => {
+    event.preventDefault();
+    notice.showModal();
+  });
+
+  const dismissalKey = 'tevy.v2NoticeDismissed';
+  notice.addEventListener('close', () => {
+    try {
+      sessionStorage.setItem(dismissalKey, '1');
+    } catch {
+      // The notice can still be dismissed when storage is unavailable.
+    }
+  });
+
+  try {
+    if (sessionStorage.getItem(dismissalKey)) return;
+  } catch {
+    // Show the notice on arrival if the dismissal cannot be read.
+  }
+  notice.showModal();
+}
+
+if (url.pathname === window.location.pathname) setupReleaseNotice();

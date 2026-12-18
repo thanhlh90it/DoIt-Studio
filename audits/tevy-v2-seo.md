@@ -2,7 +2,7 @@
 
 - **Ngày kiểm tra** 18/12/2026
 - **Phạm vi** Landing page tiếng Việt `/tevy/`, landing page tiếng Anh `/tevy/en/`, các URL chuyển hướng của Tevy và khả năng khám phá từ trang chủ, danh mục ứng dụng, robots và sitemap.
-- **Môi trường** Bản V2 build tĩnh tại máy và bản công khai trên doitstudio.tech tại thời điểm kiểm tra. Bản công khai vẫn đang hiển thị landing page cũ.
+- **Môi trường** Bản V2 build tĩnh tại máy và bản công khai trên doitstudio.tech tại thời điểm kiểm tra. Tại thời điểm audit ban đầu, bản công khai vẫn đang hiển thị landing page cũ.
 
 ## Kết quả chính
 
@@ -10,24 +10,24 @@
 | --- | --- | --- | --- |
 | Cao | Bản tiếng Anh chỉ có sau khi JavaScript đọc `?lang=en` hoặc ngôn ngữ trình duyệt | Tạo `/tevy/en/` với HTML tĩnh tiếng Anh, canonical riêng và liên kết HTML từ bản tiếng Việt. Cả hai có hreflang đối ứng `vi`, `en`, `x-default` và đều xuất hiện trong sitemap. URL `?lang=en` cũ vẫn mở đúng trang tiếng Anh khi bật JavaScript. [Hướng dẫn localized versions của Google](https://developers.google.com/search/docs/specialty/international/localized-versions) | Đã kiểm tra bản build |
 | Cao | URL HTTP công khai trả nội dung với mã 200 | `http://doitstudio.tech/tevy/` trả 200 trực tiếp trong khi canonical trỏ HTTPS. HTTPS trả 200 và biến thể `www` qua HTTPS trả 301 về domain chính. Cần thiết lập chuyển HTTP sang HTTPS ở lớp Cloudflare và kiểm tra lại đích chuyển hướng. [Cấu hình HTTPS của Cloudflare](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/) | Chờ cấu hình hạ tầng công khai |
-| Trung bình | Title cũ nhấn vào khẩu hiệu và thiếu từ khóa về quản lý giờ xem TV | Title mới dài 49 ký tự tiếng Việt và 53 ký tự tiếng Anh. Mô tả, H1 và nội dung mở đầu thống nhất về quản lý thời gian xem trên Android TV và Google TV. Hai bản phân biệt tính năng V2 đang xét duyệt với bản đang tải được. [Title links](https://developers.google.com/search/docs/appearance/title-link) · [Search snippets](https://developers.google.com/search/docs/appearance/snippet) | Đã kiểm tra bản build |
+| Trung bình | Title cũ nhấn vào khẩu hiệu và thiếu từ khóa về quản lý giờ xem TV | Title hiện dài 49 ký tự tiếng Việt và 53 ký tự tiếng Anh. Mô tả, H1 và nội dung mở đầu ưu tiên trò chơi gia đình và khả năng điều khiển TV từ điện thoại. Hai bản phân biệt tính năng V2 đang xét duyệt với bản đang tải được. [Title links](https://developers.google.com/search/docs/appearance/title-link) · [Search snippets](https://developers.google.com/search/docs/appearance/snippet) | Đã kiểm tra bản build |
 | Trung bình | Dữ liệu có cấu trúc cần khớp với nội dung và khả năng hiển thị trên Google | JSON-LD mới dùng `WebPage` và `BreadcrumbList` phù hợp với URL và ngôn ngữ. Google đã ngừng FAQ rich results, còn Software App rich results yêu cầu giá và đánh giá hoặc nhận xét đủ điều kiện. Giữ FAQ trong HTML và bỏ markup enhancement thiếu điều kiện trên hai landing page. [Google Search updates](https://developers.google.com/search/updates) · [Software App structured data](https://developers.google.com/search/docs/appearance/structured-data/software-app) | Đã kiểm tra bản build |
 | Trung bình | Alias cũ chuyển tới URL thiếu dấu gạch chéo | Trang `/apps/tevy/` chuyển ngay tới `/tevy/`, có canonical tới đích và `noindex`. GitHub Pages phục vụ file chuyển hướng tĩnh qua meta refresh. Sitemap chỉ liệt kê URL đích. [Canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) | Đã kiểm tra bản build |
 | Trung bình | Tài nguyên phông chữ TTF nặng | Chuyển 5 phông chữ sang WOFF2, từ 426 KiB còn 148 KiB, giảm khoảng 65%. Giữ bộ ký tự tiếng Việt, preload phông chữ tiêu đề và đặt lazy loading cho ảnh bên dưới. | Đã kiểm tra bản build |
-| Trung bình | Chưa có bằng chứng về trạng thái index hoặc canonical Google chọn cho V2 | Endpoint công khai hiện trả 404 cho `/tevy/en/`. Kết quả tìm kiếm công khai không xác minh được tình trạng index. Cần URL Inspection và báo cáo Page Indexing trong property đã xác minh sau deploy. [URL Inspection](https://support.google.com/webmasters/answer/9012289) | Chờ V2 công khai và quyền Search Console |
+| Trung bình | Chưa có bằng chứng về trạng thái index hoặc canonical Google chọn cho V2 | Endpoint công khai trả 404 cho `/tevy/en/` tại thời điểm audit ban đầu, trước khi V2 được deploy. Kết quả tìm kiếm công khai không xác minh được tình trạng index. Cần URL Inspection và báo cáo Page Indexing trong property đã xác minh sau deploy. [URL Inspection](https://support.google.com/webmasters/answer/9012289) | Chờ V2 công khai và quyền Search Console |
 
 ## Nội dung và mục tiêu tìm kiếm
 
 | Trang | Ý định tìm kiếm | Title |
 | --- | --- | --- |
-| `/tevy/` | Phụ huynh tìm ứng dụng quản lý hoặc giới hạn giờ xem TV cho trẻ trên Android TV và Google TV | Tevy \| Quản lý giờ xem TV cho trẻ trên Android TV |
-| `/tevy/en/` | Phụ huynh tìm parental controls hoặc screen time limits cho Android TV và Google TV | Tevy \| Parental Controls for Android TV and Google TV |
+| `/tevy/` | Phụ huynh tìm ứng dụng quản lý hoặc giới hạn giờ xem TV cho trẻ trên Android TV và Google TV | Tevy V2 \| Quản lý giờ xem TV và trò chơi gia đình |
+| `/tevy/en/` | Phụ huynh tìm parental controls hoặc screen time limits cho Android TV và Google TV | Tevy V2 \| Android TV Parental Controls & Family Games |
 
 Tìm kiếm theo các cụm trên cho thấy nhiều trang ứng dụng giải thích khả năng tương thích và cách cài trên cả TV lẫn điện thoại. Tevy đáp ứng ý định này bằng hướng dẫn cài, ảnh chụp Android TV, demo phiên xem và FAQ, đồng thời nêu rõ chế độ khung ảnh và trò chơi thuộc bản xem trước V2. [TV Control for Parents](https://www.middlepoint.io/tvcp/) · [FamilyControl TV](https://play.google.com/store/apps/details?id=vn.familycontrol.tv)
 
 ## Kiểm tra hiệu năng
 
-Các lượt Lighthouse 13.9.0 chạy trên bản build tĩnh phục vụ qua localhost bằng Chrome. Yêu cầu tới Google Tag Manager được chặn để so sánh mã và tài nguyên của landing page trong cùng điều kiện. Chỉ số dưới đây là dữ liệu đo trong phòng thử nghiệm. [Web Vitals](https://web.dev/articles/vitals)
+Các lượt Lighthouse 13.9.0 của đợt audit ban đầu chạy trên bản build tĩnh phục vụ qua localhost bằng Chrome. Yêu cầu tới Google Tag Manager được chặn để so sánh mã và tài nguyên của landing page trong cùng điều kiện. Chỉ số dưới đây là dữ liệu đo trong phòng thử nghiệm. [Web Vitals](https://web.dev/articles/vitals)
 
 | Bản build | SEO | Performance | Accessibility | Best Practices | LCP | CLS | TBT | Dung lượng tải |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -59,7 +59,7 @@ Lượt đo VI desktop trên máy chủ thử nghiệm đầu tiên có một k�
 - [x] OG và X dùng title, mô tả và banner phù hợp theo ngôn ngữ. Hai banner HTTPS có kích thước 1200 × 630 và alt mô tả.
 - [x] JSON-LD đọc được từ DOM. Ngôn ngữ, URL, breadcrumb và mô tả khớp HTML từng trang.
 - [x] Tám ảnh chụp WebP mỗi ngôn ngữ có alt và kích thước khai báo. Ảnh chụp tải trì hoãn và ảnh hero ưu tiên tải. Phông WOFF2 phục vụ từ cùng tên miền.
-- [x] Chrome kiểm tra ở các chiều rộng 320, 390, 768, 901, 1024 và 1440 px. Đã thử menu bằng bàn phím, chuyển ngôn ngữ, demo và FAQ.
+- [x] Chrome kiểm tra ở các chiều rộng 320, 390, 768, 901, 1024 và 1440 px. Đã thử menu bằng bàn phím, chuyển ngôn ngữ, demo và FAQ. Đã xác minh popup phiên bản V2 bằng bàn phím và nút đóng ở cả hai ngôn ngữ.
 - [x] Kiểm tra bản build về tài nguyên nội bộ, liên kết, lỗi JavaScript và Lighthouse trên desktop lẫn mobile.
 
 ## Checklist sau khi deploy
