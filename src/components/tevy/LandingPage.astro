@@ -1,0 +1,390 @@
+---
+import '../../styles/tevy-landing.css';
+import { copy, landingPaths, type CopyKey, type Language } from '../../lib/tevy/landing-copy';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const txt = (key: CopyKey) => copy[language][key];
+const locales = { vi: 'vi_VN', en: 'en_US' };
+const alternates = [
+  { lang: 'vi', path: landingPaths.vi },
+  { lang: 'en', path: landingPaths.en },
+  { lang: 'x-default', path: landingPaths.vi },
+] as const;
+const canonical = new URL(landingPaths[language], Astro.site);
+const shareImage = new URL(language === 'vi' ? '/tevy/v2/assets/og-banner.png' : '/tevy/v2/assets/og-banner-en.png', canonical);
+const parentStore = 'https://play.google.com/store/apps/details?id=com.doitstudio.tevy.parent';
+const tvStore = 'https://play.google.com/store/apps/details?id=com.doitstudio.tevy.app';
+const screens = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'] as const;
+const faq = ([1, 2, 3, 4, 5, 6] as const).map((number) => ({
+  question: `faq.q${number}` as const,
+  answer: `faq.a${number}` as const,
+}));
+
+const breadcrumbId = `${canonical.href}#breadcrumb`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical.href}#webpage`,
+      name: txt('meta.title'),
+      description: txt('meta.description'),
+      url: canonical.href,
+      image: shareImage.href,
+      inLanguage: language,
+      breadcrumb: { '@id': breadcrumbId },
+      publisher: { '@type': 'Organization', name: 'DoIT Studio', url: canonical.origin },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': breadcrumbId,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'DoIT Studio', item: canonical.origin },
+        { '@type': 'ListItem', position: 2, name: txt('nav.apps'), item: new URL('/apps/', canonical).href },
+        { '@type': 'ListItem', position: 3, name: 'Tevy', item: canonical.href },
+      ],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={language}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{txt('meta.title')}</title>
+  <meta name="description" content={txt('meta.description')}>
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href={canonical.href}>
+  {alternates.map(({ lang, path }) => (
+    <link rel="alternate" hreflang={lang} href={new URL(path, canonical).href}>
+  ))}
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical.href}>
+  <meta property="og:site_name" content="Tevy">
+  <meta property="og:locale" content={locales[language]}>
+  <meta property="og:locale:alternate" content={language === 'vi' ? locales.en : locales.vi}>
+  <meta property="og:title" content={txt('meta.title')}>
+  <meta property="og:description" content={txt('meta.description')}>
+  <meta property="og:image" content={shareImage.href}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={txt('meta.title')}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={txt('meta.title')}>
+  <meta name="twitter:description" content={txt('meta.description')}>
+  <meta name="twitter:image" content={shareImage.href}>
+  <meta name="twitter:image:alt" content={txt('meta.title')}>
+  <meta name="theme-color" content="#FFF6E5">
+  <link rel="icon" type="image/png" href="/tevy/v2/assets/favicon.png">
+  <link rel="preload" href="/tevy/v2/fonts/baloo2_extrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  {import.meta.env.PROD && (
+    <>
+      <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-64YJ3QLMEM"></script>
+      <script is:inline>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-64YJ3QLMEM', { page_path: window.location.pathname });
+      </script>
+    </>
+  )}
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">{txt('nav.skip')}</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href={landingPaths[language]} aria-label={txt('nav.home')}><img src="/tevy/v2/assets/tevy-logo.png" width="128" height="48" alt=""></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="siteNav"
+        aria-label={txt('nav.menuOpen')} data-close-label={txt('nav.menuClose')}>
+        <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+      </button>
+      <nav id="siteNav" class="site-nav" aria-label={txt('nav.label')}>
+        <ul>
+          <li><a href="#sessions">{txt('nav.sessions')}</a></li>
+          <li><a href="#frame">{txt('nav.frame')}</a></li>
+          <li><a href="#games">{txt('nav.games')}</a></li>
+          <li><a href="#screens">{txt('nav.screens')}</a></li>
+          <li><a href="#faq">{txt('nav.faq')}</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label={txt('nav.langLabel')}>
+          <a href={landingPaths.vi} lang="vi" hreflang="vi" aria-current={language === 'vi' ? 'page' : undefined} aria-label="VI, Tiếng Việt">VI</a>
+          <a href={landingPaths.en} lang="en" hreflang="en" aria-current={language === 'en' ? 'page' : undefined} aria-label="EN, English">EN</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="#download">{txt('nav.download')}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">{txt('hero.eyebrow')}</p>
+          <h1 id="heroTitle">{txt('hero.title')}</h1>
+          <p class="lead">{txt('hero.lead')}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">{txt('hero.ctaDownload')}</a>
+            <a class="btn btn-secondary" href="#demo">{txt('hero.ctaDemo')}</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img fetchpriority="high" class="hero-mascot" src="/tevy/v2/assets/mascot-wave.png" width="256" height="256" alt={txt('hero.mascotAlt')}>
+        </div>
+      </div>
+      <svg class="hills" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="hill-back" d="M0 90 C 240 20 480 20 720 80 C 960 140 1200 40 1440 70 L1440 160 L0 160Z"/>
+        <path class="hill-front" d="M0 120 C 300 70 560 150 860 110 C 1100 80 1280 120 1440 100 L1440 160 L0 160Z"/>
+      </svg>
+    </section>
+
+    <section id="demo" class="section demo" aria-labelledby="demoTitle" data-remaining-format={txt('demo.remaining')}>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{txt('demo.eyebrow')}</p>
+          <h2 id="demoTitle">{txt('demo.title')}</h2>
+          <p class="lead">{txt('demo.lead')}</p>
+        </div>
+        <div class="demo-stage">
+          <div class="demo-phone" role="group" aria-label={txt('demo.phoneLabel')}>
+            <p class="demo-phone-tv">{txt('demo.tvName')}</p>
+            <div class="demo-tabs" role="tablist" aria-label={txt('demo.tablist')}>
+              <button type="button" role="tab" id="demoTab-watching" aria-controls="demoPanel" aria-selected="true" tabindex="0" data-demo-tab="watching">{txt('demo.tabWatching')}</button>
+              <button type="button" role="tab" id="demoTab-bedtime" aria-controls="demoPanel" aria-selected="false" tabindex="-1" data-demo-tab="bedtime">{txt('demo.tabBedtime')}</button>
+              <button type="button" role="tab" id="demoTab-frame" aria-controls="demoPanel" aria-selected="false" tabindex="-1" data-demo-tab="frame">{txt('demo.tabFrame')}</button>
+            </div>
+            <div id="demoPanel" class="demo-panel" role="tabpanel" tabindex="0" aria-labelledby="demoTab-watching">
+              <p class="demo-hint" data-demo-hint="watching">{txt('demo.watchingHint')}</p>
+              <p class="demo-hint" data-demo-hint="break" hidden>{txt('demo.breakHint')}</p>
+              <p class="demo-hint" data-demo-hint="bedtime" hidden>{txt('demo.bedtimeHint')}</p>
+              <p class="demo-hint" data-demo-hint="frame" hidden>{txt('demo.frameHint')}</p>
+              <div class="demo-controls">
+                <p class="demo-remaining" id="demoRemaining">{txt('demo.remaining').replace('{n}', '30')}</p>
+                <button type="button" class="btn btn-primary btn-sm" id="demoAddTime">{txt('demo.add15')}</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="demoRestart">{txt('demo.restart')}</button>
+              </div>
+            </div>
+          </div>
+
+          <span class="sr-only" id="demoAnnouncement" role="status"></span>
+          <figure class="demo-tv" aria-label={txt('demo.tvLabel')}>
+            <div class="demo-tv-frame">
+              <div class="demo-tv-screen">
+                <div class="scene scene-watching" data-demo-scene="watching">
+                  <span class="tv-badge" id="demoTvBadge">{txt('demo.remaining').replace('{n}', '30')}</span>
+                  <img class="scene-mascot" src="/tevy/v2/assets/mascot-active.png" width="256" height="256" loading="lazy" alt="">
+                  <p class="scene-title">{txt('demo.tvWatchingTitle')}</p>
+                </div>
+                <div class="scene scene-break" data-demo-scene="break" hidden>
+                  <img class="scene-mascot" src="/tevy/v2/assets/mascot-stretch.png" width="256" height="256" alt={txt('demo.breakMascotAlt')}>
+                  <p class="scene-title">{txt('demo.tvBreakTitle')}</p>
+                  <p class="scene-body">{txt('demo.tvBreakBody')}</p>
+                </div>
+                <div class="scene scene-bedtime" data-demo-scene="bedtime" hidden>
+                  <span class="moon" aria-hidden="true"></span>
+                  <img class="scene-mascot" src="/tevy/v2/assets/mascot-bedtime.png" width="256" height="256" alt={txt('demo.bedMascotAlt')}>
+                  <p class="scene-title">{txt('demo.tvBedTitle')}</p>
+                  <p class="scene-body">{txt('demo.tvBedBody')}</p>
+                </div>
+                <div class="scene scene-frame" data-demo-scene="frame" hidden>
+                  <img class="frame-photo" id="demoFramePhoto" src="/tevy/v2/assets/frame-1.svg" width="640" height="360" alt={txt('demo.frameAlt')}>
+                  <div class="frame-widgets">
+                    <span class="frame-clock" id="demoClock"></span>
+                    <span class="frame-note">{txt('demo.tvFrameNote')}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="demo-tv-stand" aria-hidden="true"></span>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div id="features" class="section-anchor" aria-hidden="true"></div>
+    <section id="sessions" class="section sessions" aria-labelledby="sessionsTitle">
+      <div class="container">
+        <div class="pillar">
+          <div class="pillar-copy">
+            <h2 id="sessionsTitle">{txt('sessions.title')}</h2>
+            <p class="lead">{txt('sessions.lead')}</p>
+            <ul class="points">
+              <li>{txt('sessions.point1')}</li>
+              <li>{txt('sessions.point2')}</li>
+              <li>{txt('sessions.point3')}</li>
+              <li>{txt('sessions.point4')}</li>
+            </ul>
+          </div>
+          <div class="pillar-art">
+            <img src="/tevy/v2/assets/mascot-active.png" width="256" height="256" loading="lazy" alt={txt('sessions.mascotAlt')}>
+          </div>
+        </div>
+        <div class="night-card">
+          <span class="moon" aria-hidden="true"></span>
+          <img src="/tevy/v2/assets/mascot-bedtime.png" width="256" height="256" loading="lazy" alt={txt('sessions.bedMascotAlt')}>
+          <div>
+            <h3>{txt('sessions.bedTitle')}</h3>
+            <p>{txt('sessions.bedBody')}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="frame" class="section frame" aria-labelledby="frameTitle">
+      <div class="container">
+        <div class="pillar pillar--reverse">
+          <div class="pillar-copy">
+            <h2 id="frameTitle">{txt('frame.title')}</h2>
+            <p class="lead">{txt('frame.lead')}</p>
+            <ul class="points">
+              <li>{txt('frame.point1')}</li>
+              <li>{txt('frame.point2')}</li>
+              <li>{txt('frame.point3')}</li>
+              <li>{txt('frame.point4')}</li>
+            </ul>
+          </div>
+          <div class="pillar-art">
+            <div class="frame-tv">
+              <img src="/tevy/v2/assets/frame-3.svg" width="640" height="360" loading="lazy" alt={txt('frame.imageAlt')}>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="games" class="section games" aria-labelledby="gamesTitle">
+      <div class="container">
+        <div class="section-head">
+          <img class="section-mascot" src="/tevy/v2/assets/mascot-play.png" width="256" height="256" loading="lazy" alt={txt('games.mascotAlt')}>
+          <h2 id="gamesTitle">{txt('games.title')}</h2>
+          <p class="lead">{txt('games.lead')}</p>
+          <p class="badge">{txt('games.badge')}</p>
+        </div>
+        <div class="card-grid">
+          <article class="card game-card slot-1">
+            <h3>{txt('games.g1Title')}</h3>
+            <p>{txt('games.g1Body')}</p>
+          </article>
+          <article class="card game-card slot-2">
+            <h3>{txt('games.g2Title')}</h3>
+            <p>{txt('games.g2Body')}</p>
+          </article>
+          <article class="card game-card slot-3">
+            <h3>{txt('games.g3Title')}</h3>
+            <p>{txt('games.g3Body')}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens" class="section screens" aria-labelledby="screensTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{txt('screens.eyebrow')}</p>
+          <h2 id="screensTitle">{txt('screens.title')}</h2>
+          <p class="lead">{txt('screens.lead')}</p>
+        </div>
+        <ul class="screens-grid">
+          {screens.map((screen) => (
+            <li>
+              <figure class="screen-card">
+                <img src={txt(`screens.${screen}Src`)} width="1280" height="720" loading="lazy" decoding="async"
+                  alt={txt(`screens.${screen}Alt`)} />
+                <figcaption>{txt(`screens.${screen}`)}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <div id="how-it-works" class="section-anchor" aria-hidden="true"></div>
+    <section id="how" class="section how" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{txt('how.eyebrow')}</p>
+          <h2 id="howTitle">{txt('how.title')}</h2>
+        </div>
+        <ol class="card-grid steps" role="list">
+          <li class="card step slot-1">
+            <h3>{txt('how.s1Title')}</h3>
+            <p>{txt('how.s1Body')}</p>
+          </li>
+          <li class="card step slot-2">
+            <h3>{txt('how.s2Title')}</h3>
+            <p>{txt('how.s2Body')}</p>
+          </li>
+          <li class="card step slot-3">
+            <h3>{txt('how.s3Title')}</h3>
+            <p>{txt('how.s3Body')}</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="section faq" aria-labelledby="faqTitle">
+      <div class="container faq-inner">
+        <div class="section-head">
+          <h2 id="faqTitle">{txt('faq.title')}</h2>
+        </div>
+        {faq.map(({ question, answer }) => (
+          <details class="faq-item">
+            <summary>{txt(question)}</summary>
+            <p>{txt(answer)}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section id="download" class="section download" aria-labelledby="downloadTitle">
+      <div class="container">
+        <div class="download-card">
+          <img src="/tevy/v2/assets/mascot-wave.png" width="256" height="256" loading="lazy" alt="">
+          <div class="download-copy">
+            <h2 id="downloadTitle">{txt('download.title')}</h2>
+            <p class="lead">{txt('download.lead')}</p>
+            <div class="store-row">
+              <a class="btn btn-secondary" href={parentStore} target="_blank" rel="noopener noreferrer"
+               >{txt('download.googlePlay')}</a>
+              <a class="btn btn-secondary" href={tvStore} target="_blank" rel="noopener noreferrer"
+               >{txt('download.androidTv')}</a>
+              <span class="store-unavailable">{txt('download.appStore')}</span>
+            </div>
+            <p class="store-note">{txt('releaseNotice.status')}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <svg class="hills hills--footer" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="hill-back" d="M0 90 C 240 20 480 20 720 80 C 960 140 1200 40 1440 70 L1440 160 L0 160Z"/>
+    <path class="hill-front" d="M0 120 C 300 70 560 150 860 110 C 1100 80 1280 120 1440 100 L1440 160 L0 160Z"/>
+  </svg>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="/tevy/v2/assets/tevy-logo.png" width="128" height="48" loading="lazy" alt="Tevy">
+      <p>{txt('footer.rights')}</p>
+      <nav class="footer-links" aria-label={txt('footer.label')}>
+        <a href="/">{txt('footer.studio')}</a>
+        <a href="#faq">{txt('footer.faq')}</a>
+        <a href="#top">{txt('footer.top')}</a>
+        <a href="mailto:support@doitstudio.tech">{txt('footer.support')}</a>
+        <a href="/tevy/legal/#terms">{txt('footer.terms')}</a>
+        <a href="/tevy/legal/#privacy">{txt('footer.privacy')}</a>
+        <a href="/tevy/legal/#child-safety">{txt('footer.childSafety')}</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    import '../../lib/tevy/landing-page';
+  </script>
+</body>
+</html>
