@@ -1,0 +1,198 @@
+export const landingPaths = {
+  vi: '/pledgo/',
+  en: '/pledgo/en/',
+} as const;
+
+export type LandingLanguage = keyof typeof landingPaths;
+
+export const screenIds = [
+  '01-year', '02-squad', '03-invite', '04-today', '05-habit',
+  '06-cumulative', '07-epic', '08-museum', '09-widget', '10-share',
+] as const;
+
+export const landingCopy = {
+  vi: {
+    title: 'Pledgo | App theo dõi thói quen và quản lý mục tiêu',
+    description: 'Theo dõi thói quen, quản lý mục tiêu năm và thử thách cùng bạn bè với Pledgo. Khám phá Quick Log, thói quen từ bỏ và thẻ chia sẻ thành tích.',
+    imageAlt: 'Pledgo với màn hình Năm và bảng tiến độ Khế ước Nhóm',
+    skip: 'Đến nội dung chính',
+    navigation: 'Điều hướng Pledgo',
+    language: 'Ngôn ngữ',
+    nav: ['Mục tiêu', 'Hôm nay', 'Khế ước Nhóm', 'Chia sẻ'],
+    download: 'Tải Pledgo',
+    storeAction: 'Tải trên',
+    heroBrand: 'Pledgo · Pledge & Go',
+    heroTitle: 'Bắt trọn mục tiêu năm.',
+    heroAccent: 'Giữ lời mỗi ngày.',
+    heroBody: 'Pledgo giúp bạn theo dõi thói quen, quản lý mục tiêu năm và thử thách cùng bạn bè. Tuyên thệ cho điều quan trọng, rồi nhìn từng lần check-in đưa bạn đến gần mục tiêu hơn.',
+    heroLink: 'Khám phá Khế ước Nhóm',
+    yearLabel: 'ngày còn lại trong năm',
+    ritual: {
+      label: 'Nghi thức Tuyên thệ',
+      title: 'Biến mục tiêu thành lời cam kết.',
+      body: 'Chọn một mục tiêu và nhấn giữ để tuyên thệ. Sau khi khóa chỉ tiêu, bạn theo dõi lời cam kết qua từng lần check-in và vòng đếm ngược của năm.',
+    },
+    goals: {
+      title: 'Ba cách theo đuổi mục tiêu.',
+      items: [
+        { title: 'Thói quen', body: 'Xây dựng thói quen tốt, theo dõi chuỗi ngày và xem nhịp độ trên bản đồ nhiệt cả năm.' },
+        { title: 'Mục tiêu tích lũy', body: 'Cộng dồn quãng đường chạy, số trang đã đọc hay tiền tiết kiệm. Xem tiến độ và lịch sử từng lần ghi.' },
+        { title: 'Dự án Epic', body: 'Chia một dự án lớn thành các việc cụ thể và đánh dấu từng bước cho đến khi hoàn thành.' },
+      ],
+    },
+    preview: 'Xem trước tính năng',
+    today: {
+      label: 'Tab Hôm nay',
+      title: 'Ghi nhanh tiến độ. Giữ vững thói quen.',
+      body: 'Xem các việc cần làm hôm nay, chuỗi thói quen và tiến độ trong tuần ngay trên một màn hình.',
+      items: [
+        { title: 'Cộng nhanh với Quick Log', body: 'Đặt tối đa ba mức cộng sẵn, chẳng hạn +1, +5 hoặc +10 km. Chạm một lần để cập nhật mục tiêu tích lũy và hoàn tác nếu bấm nhầm.' },
+        { title: 'Theo dõi thói quen muốn bỏ', body: 'Chọn một việc muốn tránh, chẳng hạn lướt điện thoại trước khi ngủ. Check-in khi giữ vững cam kết hoặc ghi lại lần lỡ để theo dõi chuỗi ngày.' },
+      ],
+    },
+    squad: {
+      label: 'Squad Pledges',
+      title: 'Cùng giữ lời với Khế ước Nhóm.',
+      body: 'Lập nhóm từ 2–20 người để cùng duy trì một thói quen hoặc chinh phục một chỉ tiêu tích lũy. Chọn thử thách 30 ngày, 90 ngày hoặc đến cuối năm.',
+      items: [
+        { title: 'Mời bạn bằng QR, link hoặc email', body: 'Chia sẻ lời mời hoặc gửi mã 6 ký tự để bạn bè nhập trong Pledgo.' },
+        { title: 'Theo dõi tiến độ cùng nhau', body: 'Xem tiến độ chung, bảng xếp hạng và ai đã check-in hôm nay. Bạn có thể nhắc mỗi đồng đội một lần mỗi ngày.' },
+      ],
+    },
+    sharing: {
+      label: 'Thẻ thành tích',
+      title: 'Chia sẻ dấu mốc bạn tự hào.',
+      body: 'Tạo thẻ ảnh từ màn hình Năm hoặc Bảo tàng cá nhân. Chọn tỷ lệ 9:16, 4:5 hoặc 1:1, rồi quyết định có hiện tên của bạn hay không.',
+      detail: 'Lưu ảnh về máy hoặc gửi bằng menu chia sẻ của điện thoại. Mỗi thẻ có mã QR dẫn về trang Pledgo.',
+      museumLink: 'Xem Bảo tàng cá nhân',
+    },
+    widget: {
+      title: 'Check-in ngay từ widget',
+      body: 'Đánh dấu hoàn thành thói quen trên màn hình chính và xem chuỗi ngày ngay trên widget tương tác.',
+    },
+    museum: {
+      title: 'Lưu dấu trong Bảo tàng cá nhân',
+      body: 'Xem lại mục tiêu đã hoàn thành trong Bảng Vinh Danh và những cam kết đã bỏ dở trong Bảng Khắc Cốt.',
+    },
+    gallery: {
+      title: 'Bên trong Pledgo',
+      previous: 'Ảnh trước',
+      next: 'Ảnh tiếp theo',
+    },
+    screens: [
+      ['Tổng quan năm', 'Màn hình Năm của Pledgo với vòng đếm ngược và danh sách mục tiêu'],
+      ['Khế ước Nhóm', 'Tiến độ chung và bảng xếp hạng check-in của một nhóm chạy bộ'],
+      ['Mời đồng đội', 'Thẻ mời vào Khế ước Nhóm có mã QR và mã tham gia'],
+      ['Tab Hôm nay', 'Lịch theo tuần và các thói quen cần check-in trong ngày'],
+      ['Chi tiết thói quen', 'Chuỗi ngày và bản đồ nhiệt cả năm của một thói quen'],
+      ['Mục tiêu tích lũy', 'Thanh tiến độ và lịch sử ghi nhận cho một mục tiêu tiết kiệm'],
+      ['Dự án Epic', 'Danh sách các bước đã hoàn thành trong dự án Epic'],
+      ['Bảo tàng cá nhân', 'Bảng Vinh Danh và Bảng Khắc Cốt trong Bảo tàng Pledgo'],
+      ['Widget tương tác', 'Widget danh sách thói quen và widget theo dõi chuỗi ngày trên iPhone'],
+      ['Chia sẻ thành tích', 'Bản xem trước thẻ thành tích với mã QR và ba tùy chọn tỷ lệ ảnh'],
+    ],
+    faqTitle: 'Câu hỏi thường gặp về Pledgo',
+    faq: [
+      { question: 'Pledgo có miễn phí không?', answer: 'Bạn có thể tải Pledgo miễn phí trên App Store cho iPhone và Google Play cho Android.' },
+      { question: 'Tôi có thể theo dõi những loại mục tiêu nào?', answer: 'Pledgo hỗ trợ thói quen, mục tiêu tích lũy và dự án Epic. Bạn có thể theo dõi chuỗi ngày đọc sách, cộng dồn số kilomet đã chạy hoặc chia dự án thành các bước nhỏ.' },
+      { question: 'Tôi tham gia Khế ước Nhóm bằng cách nào?', answer: 'Đăng nhập Pledgo rồi mở link mời, quét mã QR hoặc nhập mã 6 ký tự mà người tạo nhóm gửi cho bạn.' },
+      { question: 'Hai loại mã QR trong Pledgo có khác nhau không?', answer: 'Mã QR trên thẻ mời mở luồng gia nhập Khế ước Nhóm. Mã QR trên thẻ thành tích đưa người xem về trang giới thiệu Pledgo.' },
+    ],
+    closing: 'Bắt đầu với một lời cam kết.',
+    closingBody: 'Chọn một thói quen, một mục tiêu năm hoặc một thử thách cùng bạn bè.',
+    footer: { apps: 'Ứng dụng', privacy: 'Quyền riêng tư', terms: 'Điều khoản', contact: 'Liên hệ' },
+    breadcrumbs: ['Trang chủ', 'Ứng dụng'],
+  },
+  en: {
+    title: 'Pledgo | Habit Tracker & Yearly Goal Planner',
+    description: 'Track habits, plan yearly goals and take on challenges with friends in Pledgo. Explore Quick Log, quit habits and shareable achievement cards.',
+    imageAlt: 'Pledgo Year view and Squad Pledge progress dashboard',
+    skip: 'Skip to content',
+    navigation: 'Pledgo navigation',
+    language: 'Language',
+    nav: ['Goals', 'Today', 'Squad Pledges', 'Sharing'],
+    download: 'Get Pledgo',
+    storeAction: 'Download on',
+    heroBrand: 'Pledgo · Pledge & Go',
+    heroTitle: 'Own your year.',
+    heroAccent: 'Keep your word.',
+    heroBody: 'Track habits, plan yearly goals and take on challenges with friends. Make a pledge to something that matters and see each check-in bring it closer.',
+    heroLink: 'Explore Squad Pledges',
+    yearLabel: 'days left this year',
+    ritual: {
+      label: 'The Pledge Ritual',
+      title: 'Turn a goal into a commitment.',
+      body: 'Choose a goal and press and hold to make your pledge. Once your target is locked, track each check-in against the time left in the year.',
+    },
+    goals: {
+      title: 'Three ways to work toward a goal.',
+      items: [
+        { title: 'Habits', body: 'Build good routines, follow your streaks and see your consistency on a full-year heatmap.' },
+        { title: 'Cumulative goals', body: 'Track distance run, pages read or money saved. See your total and the history behind it.' },
+        { title: 'Epic projects', body: 'Break a big project into concrete tasks and check them off one by one until you reach the finish.' },
+      ],
+    },
+    preview: 'Feature preview',
+    today: {
+      label: 'Today tab',
+      title: 'Log progress quickly. Keep your habits in view.',
+      body: 'See what’s due today, track your streaks and review the week’s progress on one screen.',
+      items: [
+        { title: 'Add progress with Quick Log', body: 'Set up to three increments, such as +1, +5 or +10 km. Tap to log progress on a cumulative goal and undo an accidental entry.' },
+        { title: 'Track a habit you want to quit', body: 'Choose something to avoid, such as scrolling before bed. Check in when you stick to your pledge or record a slip to track your streak.' },
+      ],
+    },
+    squad: {
+      label: 'Group challenges',
+      title: 'Keep your word together with Squad Pledges.',
+      body: 'Create a group of 2–20 people to work on a habit or cumulative target. Set a challenge for 30 days, 90 days or through the end of the year.',
+      items: [
+        { title: 'Invite friends by QR, link or email', body: 'Send an invitation or share a six-character code that friends can enter in Pledgo.' },
+        { title: 'Follow everyone’s progress', body: 'See the group’s progress, live leaderboard and daily check-ins. You can nudge each teammate once per day.' },
+      ],
+    },
+    sharing: {
+      label: 'Achievement cards',
+      title: 'Share a milestone you’re proud of.',
+      body: 'Create a card from the Year view or your Personal Museum. Pick a 9:16, 4:5 or 1:1 aspect ratio and choose whether to show your name.',
+      detail: 'Save the image to your phone or send it through your phone’s share menu. Each card has a QR code that leads back to Pledgo.',
+      museumLink: 'Explore the Personal Museum',
+    },
+    widget: {
+      title: 'Check in from a widget',
+      body: 'Mark habits complete from your home screen and see your streak at a glance in an interactive widget.',
+    },
+    museum: {
+      title: 'Look back in your Personal Museum',
+      body: 'Revisit completed goals in the Hall of Fame and pledges you gave up in the Hall of Regret.',
+    },
+    gallery: {
+      title: 'Inside Pledgo',
+      previous: 'Previous screenshot',
+      next: 'Next screenshot',
+    },
+    screens: [
+      ['Year overview', 'Pledgo Year view with a countdown ring and annual goals list'],
+      ['Squad Pledges', 'Shared progress and check-in leaderboard for a running challenge'],
+      ['Invite teammates', 'Squad Pledge invitation card with a QR code and join code'],
+      ['Today tab', 'Weekly calendar and habits due for check-in in the Today tab'],
+      ['Habit details', 'Current streak and full-year habit heatmap'],
+      ['Cumulative goals', 'Progress bar and log history for a savings goal'],
+      ['Epic projects', 'Completed subtasks in an Epic project'],
+      ['Personal Museum', 'Hall of Fame and Hall of Regret in the Pledgo Personal Museum'],
+      ['Interactive widgets', 'Pledgo checklist and streak widgets on an iPhone home screen'],
+      ['Share achievements', 'Achievement card preview with a QR code and three aspect ratio options'],
+    ],
+    faqTitle: 'Frequently asked questions about Pledgo',
+    faq: [
+      { question: 'Is Pledgo free to download?', answer: 'Pledgo is free to download from the App Store for iPhone and Google Play for Android.' },
+      { question: 'What kinds of goals can I track?', answer: 'Pledgo supports habits, cumulative goals and Epic projects. Track a reading streak, add up your running distance or break a project into smaller steps.' },
+      { question: 'How do I join a Squad Pledge?', answer: 'Sign in to Pledgo and open the invite link, scan its QR code or enter the six-character code shared by the group organizer.' },
+      { question: 'What do the two kinds of QR codes do?', answer: 'A Squad invitation QR code opens the join flow. A QR code on an achievement card takes people to the Pledgo landing page.' },
+    ],
+    closing: 'Start with one pledge.',
+    closingBody: 'Choose a habit, a yearly goal or a challenge to take on with friends.',
+    footer: { apps: 'Apps', privacy: 'Privacy', terms: 'Terms', contact: 'Contact' },
+    breadcrumbs: ['Home', 'Apps'],
+  },
+} as const;

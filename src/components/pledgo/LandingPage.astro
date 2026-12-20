@@ -1,0 +1,363 @@
+---
+import SEO from '../SEO.astro';
+import StructuredData from '../StructuredData.astro';
+import { landingCopy, landingPaths, screenIds, type LandingLanguage } from '../../lib/pledgo/landing-copy';
+import '../../styles/pledgo-landing.css';
+
+interface Props {
+  language: LandingLanguage;
+}
+
+const { language } = Astro.props;
+const copy = landingCopy[language];
+const isVietnamese = language === 'vi';
+const site = Astro.site ?? new URL('https://doitstudio.tech');
+const canonical = new URL(landingPaths[language], site);
+const appIcon = '/pledgo/assets/brand/app-icon.svg';
+const shareImage = `/pledgo/assets/og-${language}.jpg`;
+const appStore = `https://apps.apple.com/${isVietnamese ? 'vn' : 'us'}/app/pledgo-goals-habits/id6824138142`;
+const playStore = `https://play.google.com/store/apps/details?id=com.doitstudio.pledgo&hl=${language}`;
+const storeLinks = [
+  { name: 'App Store', href: appStore, icon: 'apple' },
+  { name: 'Google Play', href: playStore, icon: 'play' },
+];
+const appleIcon = 'M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.2-2.98.81-.94 2.15-1.64 3.25-1.68.03.13.06.28.06.43Zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.67.95 3.6.95.86 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45Z';
+
+const screenshots = screenIds.map((id, index) => ({
+  src: `/pledgo/assets/screens-v2/${language}/${id}.webp`,
+  label: copy.screens[index][0],
+  alt: copy.screens[index][1],
+}));
+const [year, squad, invite, today, , , , museum, widget, sharing] = screenshots;
+const heroImage = (screen: 'year' | 'squad', width: 420 | 660) =>
+  `/pledgo/assets/screens-v2/${language}/hero-${screen}-${width}.webp`;
+const heroSources = (screen: 'year' | 'squad') =>
+  `${heroImage(screen, 420)} 420w, ${heroImage(screen, 660)} 660w`;
+const navAnchors = ['goals', 'today', 'squad', 'sharing'];
+const alternates = [
+  { language: 'vi', path: landingPaths.vi },
+  { language: 'en', path: landingPaths.en },
+  { language: 'x-default', path: landingPaths.vi },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['SoftwareApplication', 'MobileApplication'],
+      '@id': new URL('/pledgo/#software', site).href,
+      name: 'Pledgo',
+      url: canonical.href,
+      description: copy.description,
+      operatingSystem: 'iOS, Android',
+      applicationCategory: 'LifestyleApplication',
+      downloadUrl: [appStore, playStore],
+      image: new URL(shareImage, site).href,
+      screenshot: screenshots.map(({ src }) => new URL(src, site).href),
+      featureList: [
+        ...copy.goals.items.map(({ title }) => title),
+        copy.squad.title,
+        copy.widget.title,
+      ],
+      offers: { '@type': 'Offer', price: 0, url: appStore },
+      publisher: { '@type': 'Organization', name: 'DoIT Studio', url: site.href },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: copy.breadcrumbs[0], item: site.href },
+        { '@type': 'ListItem', position: 2, name: copy.breadcrumbs[1], item: new URL('/apps/', site).href },
+        { '@type': 'ListItem', position: 3, name: 'Pledgo', item: canonical.href },
+      ],
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang={language}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090a0f" />
+  <SEO
+    title={copy.title}
+    description={copy.description}
+    canonical={canonical.href}
+    ogImage={shareImage}
+    siteName="Pledgo"
+    locale={isVietnamese ? 'vi_VN' : 'en_US'}
+    author="DoIT Studio"
+  />
+  {alternates.map(({ language, path }) => (
+    <link rel="alternate" hreflang={language} href={new URL(path, site).href} />
+  ))}
+  <meta property="og:locale:alternate" content={isVietnamese ? 'en_US' : 'vi_VN'} />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={copy.imageAlt} />
+  <meta name="twitter:image:alt" content={copy.imageAlt} />
+  <link rel="icon" type="image/svg+xml" href={appIcon} />
+  <link rel="apple-touch-icon" href={appIcon} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet" />
+  <StructuredData schema={schema} />
+</head>
+<body>
+  <a class="skip-link" href="#main">{copy.skip}</a>
+  <header class="site-header">
+    <nav class="container header-inner" aria-label={copy.navigation}>
+      <a class="wordmark" href="#top">
+        <img src={appIcon} width="34" height="34" alt="" />
+        <span>Pledgo</span>
+      </a>
+      <ul class="section-nav" role="list">
+        {copy.nav.map((label, index) => <li><a href={`#${navAnchors[index]}`}>{label}</a></li>)}
+      </ul>
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label={copy.language}>
+          <a href={landingPaths.vi} lang="vi" hreflang="vi" aria-current={isVietnamese ? 'page' : undefined} aria-label="Tiếng Việt">VI</a>
+          <a href={landingPaths.en} lang="en" hreflang="en" aria-current={isVietnamese ? undefined : 'page'} aria-label="English">EN</a>
+        </div>
+        <a class="header-download" href="#download">{copy.download} <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">{copy.heroBrand}</p>
+          <h1 id="hero-title">{copy.heroTitle} <span>{copy.heroAccent}</span></h1>
+          <p class="lead">{copy.heroBody}</p>
+          <div class="store-links">
+            {storeLinks.map(({ name, href, icon }) => (
+              <a class:list={['store-link', { primary: icon === 'apple' }]} href={href}>
+                {icon === 'apple' ? (
+                  <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d={appleIcon} /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M4 3.34c0-.8.86-1.3 1.56-.92l15.24 8.66a1.06 1.06 0 0 1 0 1.84L5.56 21.58A1.05 1.05 0 0 1 4 20.66V3.34Z" /></svg>
+                )}
+                <span><small>{copy.storeAction}</small><strong>{name}</strong></span>
+              </a>
+            ))}
+          </div>
+          <a class="text-link" href="#squad">{copy.heroLink} <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="hero-art">
+          <div class="year-orbit" aria-hidden="true"></div>
+          <img
+            class="hero-screen hero-squad"
+            src={heroImage('squad', 420)}
+            srcset={heroSources('squad')}
+            sizes="(min-width: 960px) 272px, (min-width: 701px) 25vw, 43vw"
+            width="420" height="762"
+            alt={squad.alt}
+            decoding="async"
+          />
+          <img
+            class="hero-screen hero-year"
+            src={heroImage('year', 420)}
+            srcset={heroSources('year')}
+            sizes="(min-width: 960px) 304px, (min-width: 701px) 28vw, 49vw"
+            width="420" height="762"
+            alt={year.alt}
+            fetchpriority="high"
+          />
+          <div class="year-count" data-year-count hidden>
+            <strong data-days-left></strong>
+            <span>{copy.yearLabel}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ritual" class="container ritual" aria-labelledby="ritual-title">
+      <p class="eyebrow">{copy.ritual.label}</p>
+      <div>
+        <h2 id="ritual-title">{copy.ritual.title}</h2>
+        <p>{copy.ritual.body}</p>
+      </div>
+    </section>
+
+    <section id="goals" class="section container" aria-labelledby="goals-title">
+      <h2 id="goals-title">{copy.goals.title}</h2>
+      <div class="goals-grid">
+        {copy.goals.items.map(({ title, body }, index) => (
+          <article class:list={['goal-card', ['green', 'amber', 'blue'][index]]}>
+            <div class="goal-icon" aria-hidden="true">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                {index === 0 && <path d="m20 6-11 11-5-5M9 17l-2-2" />}
+                {index === 1 && <path d="M3 18h18M6 15v-3m6 3V9m6 6V5" />}
+                {index === 2 && <path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01" />}
+              </svg>
+            </div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="today" class="section container" aria-labelledby="today-title">
+      <div class="feature-panel green">
+        <div class="feature-copy">
+          <p class="eyebrow">{copy.today.label}</p>
+          <h2 id="today-title">{copy.today.title}</h2>
+          <p>{copy.today.body}</p>
+          <div class="feature-list">
+            <p class="preview-label">{copy.preview}</p>
+            {copy.today.items.map(({ title, body }) => <div><h3>{title}</h3><p>{body}</p></div>)}
+          </div>
+        </div>
+        <div class="feature-media solo">
+          <img src={today.src} width="560" height="1214" loading="lazy" decoding="async" alt={today.alt} />
+        </div>
+      </div>
+    </section>
+
+    <section id="squad" class="section container" aria-labelledby="squad-title">
+      <div class="feature-panel blue squad-panel">
+        <div class="feature-copy">
+          <p class="eyebrow">{copy.squad.label}</p>
+          <h2 id="squad-title">{copy.squad.title}</h2>
+          <p>{copy.squad.body}</p>
+          <div class="feature-list">
+            {copy.squad.items.map(({ title, body }) => <div><h3>{title}</h3><p>{body}</p></div>)}
+          </div>
+        </div>
+        <div class="feature-media duo">
+          <img src={squad.src} width="560" height="1214" loading="lazy" decoding="async" alt={squad.alt} />
+          <img src={invite.src} width="560" height="1214" loading="lazy" decoding="async" alt={invite.alt} />
+        </div>
+      </div>
+    </section>
+
+    <section id="sharing" class="section container" aria-labelledby="sharing-title">
+      <div class="feature-panel amber">
+        <div class="feature-copy">
+          <p class="eyebrow">{copy.sharing.label}</p>
+          <h2 id="sharing-title">{copy.sharing.title}</h2>
+          <p class="preview-label">{copy.preview}</p>
+          <p>{copy.sharing.body}</p>
+          <p>{copy.sharing.detail}</p>
+          <a class="text-link" href="#museum">{copy.sharing.museumLink} <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="feature-media solo">
+          <img src={sharing.src} width="560" height="1214" loading="lazy" decoding="async" alt={sharing.alt} />
+        </div>
+      </div>
+    </section>
+
+    <div class="section container supporting-grid">
+      <section id="widget" class="supporting-card green" aria-labelledby="widget-title">
+        <div><h2 id="widget-title">{copy.widget.title}</h2><p>{copy.widget.body}</p></div>
+        <img src={widget.src} width="560" height="1214" loading="lazy" decoding="async" alt={widget.alt} />
+      </section>
+      <section id="museum" class="supporting-card amber" aria-labelledby="museum-title">
+        <div><h2 id="museum-title">{copy.museum.title}</h2><p>{copy.museum.body}</p></div>
+        <img src={museum.src} width="560" height="1214" loading="lazy" decoding="async" alt={museum.alt} />
+      </section>
+    </div>
+
+    <section id="gallery" class="section container gallery" aria-labelledby="gallery-title">
+      <div class="gallery-header">
+        <h2 id="gallery-title">{copy.gallery.title}</h2>
+        <div class="gallery-controls" data-gallery-controls hidden>
+          <button type="button" data-gallery-step="-1" aria-controls="gallery-track" aria-label={copy.gallery.previous}>←</button>
+          <button type="button" data-gallery-step="1" aria-controls="gallery-track" aria-label={copy.gallery.next}>→</button>
+        </div>
+      </div>
+      <ul id="gallery-track" class="gallery-track" role="list" tabindex="0" aria-labelledby="gallery-title">
+        {screenshots.map(({ src, alt, label }) => (
+          <li><figure>
+            <img src={src} width="560" height="1214" loading="lazy" decoding="async" alt={alt} />
+            <figcaption>{label}</figcaption>
+          </figure></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="faq" class="section container faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">{copy.faqTitle}</h2>
+      <div class="faq-list">
+        {copy.faq.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section id="download" class="section container" aria-labelledby="download-title">
+      <div class="download-panel">
+        <img src={appIcon} width="64" height="64" alt="" loading="lazy" />
+        <h2 id="download-title">{copy.closing}</h2>
+        <p>{copy.closingBody}</p>
+        <div class="store-links">
+          {storeLinks.map(({ name, href, icon }) => (
+            <a class:list={['store-link', { primary: icon === 'apple' }]} href={href}>
+              <span><small>{copy.storeAction}</small><strong>{name}</strong></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span data-footer-year>{new Date().getFullYear()}</span> <a href="/">DoIT Studio</a></p>
+      <ul role="list">
+        <li><a href="/apps/">{copy.footer.apps}</a></li>
+        <li><a href="/pledgo/legal/#privacy">{copy.footer.privacy}</a></li>
+        <li><a href="/pledgo/legal/#terms">{copy.footer.terms}</a></li>
+        <li><a href="mailto:thanhlh.developer@gmail.com">{copy.footer.contact}</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const legacyLanguage = new URLSearchParams(window.location.search).get('lang');
+    if (legacyLanguage === 'en' && document.documentElement.lang === 'vi') {
+      const url = new URL('/pledgo/en/', window.location.origin);
+      url.search = window.location.search;
+      url.searchParams.delete('lang');
+      url.hash = window.location.hash;
+      window.location.replace(url);
+    }
+
+    const now = new Date();
+    const year = now.getFullYear();
+    const daysLeft = (Date.UTC(year, 11, 31) - Date.UTC(year, now.getMonth(), now.getDate())) / 86400000;
+    const countdown = document.querySelector<HTMLElement>('[data-year-count]');
+    const countdownValue = countdown?.querySelector('[data-days-left]');
+    if (countdown && countdownValue) {
+      countdownValue.textContent = String(daysLeft);
+      countdown.hidden = false;
+    }
+    const footerYear = document.querySelector('[data-footer-year]');
+    if (footerYear) footerYear.textContent = String(year);
+
+    const gallery = document.querySelector<HTMLElement>('#gallery-track');
+    const controls = document.querySelector<HTMLElement>('[data-gallery-controls]');
+    if (gallery && controls) {
+      const firstItem = gallery.firstElementChild;
+      const secondItem = firstItem?.nextElementSibling;
+      if (firstItem && secondItem) {
+        controls.hidden = false;
+        controls.querySelectorAll<HTMLButtonElement>('[data-gallery-step]').forEach((button) => {
+          button.addEventListener('click', () => {
+            const step = secondItem.getBoundingClientRect().left - firstItem.getBoundingClientRect().left;
+            gallery.scrollBy({ left: Number(button.dataset.galleryStep) * step });
+          });
+        });
+      }
+    }
+  </script>
+</body>
+</html>
