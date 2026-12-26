@@ -6,6 +6,12 @@ import { getSoftwareAppSchema } from '../../utils/seoSchemas';
 
 const appsSchemas = [
   getSoftwareAppSchema({
+    name: "Recall3",
+    description: "Trò chơi luyện trí nhớ gói gọn trong 3 phút mỗi ngày. Mỗi ngày một đề mới, ai cũng chung một đề, gồm 3 vòng chơi, mẹo nhớ dùng ngoài đời và Chế độ bé an toàn. Không quảng cáo, không tài khoản, chơi offline.",
+    applicationCategory: "GameApplication",
+    url: "https://doitstudio.tech/recall3/"
+  }),
+  getSoftwareAppSchema({
     name: "ThyroMate (An Giáp)",
     description: "Công cụ kỹ thuật số thông minh hỗ trợ bệnh nhân tuyến giáp theo dõi lịch uống thuốc bụng đói, đồng hồ đếm ngược trước ăn sáng, an toàn Canxi 4h và biểu đồ TSH/FT4 chuẩn y khoa.",
     applicationCategory: "HealthApplication",
@@ -54,6 +60,15 @@ const appsSchemas = [
 ];
 
 const appIdeas = [
+  {
+    slug: '/recall3/',
+    title: 'Recall3',
+    description: 'Trò chơi luyện trí nhớ gói gọn trong 3 phút mỗi ngày: 3 vòng 9 màn chơi chung đề toàn cầu, mẹo nhớ dùng ngoài đời và Chế độ bé an toàn. 100% offline, không quảng cáo, không thu thập dữ liệu.',
+    date: '26/12/2026',
+    status: 'Thử nghiệm (Beta)',
+    tags: ['Memory Game', 'Daily Puzzle', 'Kids Mode', 'Offline-First', 'Zero Ads'],
+    icon: '/recall3/images/icon.webp'
+  },
   {
     slug: '/thyromate/',
     title: 'ThyroMate (An Giáp)',

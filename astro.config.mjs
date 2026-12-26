@@ -33,6 +33,7 @@ const EXCLUDED_SITEMAP_ROUTES = [
   '/sample-mdx',
   '/apps/nhata',
   '/apps/pledgo',
+  '/apps/recall3',
   '/apps/tevy',
   '/apps/thyromate',
   '/apps/yopolo',
