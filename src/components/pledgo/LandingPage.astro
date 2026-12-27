@@ -1,5 +1,6 @@
 ---
 import SEO from '../SEO.astro';
+import AdSense from '../AdSense.astro';
 import StructuredData from '../StructuredData.astro';
 import { landingCopy, landingPaths, screenIds, type LandingLanguage } from '../../lib/pledgo/landing-copy';
 import '../../styles/pledgo-landing.css';
@@ -102,6 +103,7 @@ const schema = {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500..800&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet" />
   <StructuredData schema={schema} />
+  <AdSense />
 </head>
 <body>
   <a class="skip-link" href="#main">{copy.skip}</a>

@@ -1,5 +1,6 @@
 ---
 import '../../styles/tevy-landing.css';
+import AdSense from '../AdSense.astro';
 import { copy, landingPaths, type CopyKey, type Language } from '../../lib/tevy/landing-copy';
 
 interface Props {
@@ -82,6 +83,7 @@ const schema = {
   <meta name="theme-color" content="#FFF6E5">
   <link rel="icon" type="image/png" href="/tevy/v2/assets/favicon.png">
   <link rel="preload" href="/tevy/v2/fonts/baloo2_extrabold.woff2" as="font" type="font/woff2" crossorigin>
+  <AdSense />
   <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
   {import.meta.env.PROD && (
     <>

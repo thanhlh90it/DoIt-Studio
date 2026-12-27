@@ -1,6 +1,7 @@
 ---
 // Tevy Legal & Safety Hub Page - DoIT Studio
 // Route: /tevy/legal
+import AdSense from "../../components/AdSense.astro";
 ---
 <!DOCTYPE html>
 <html lang="vi">
@@ -44,6 +45,7 @@
 
   <!-- Design Tokens -->
   <link rel="stylesheet" href="/tevy/css/tokens.css">
+  <AdSense />
 
   <!-- Google Analytics 4 (Only loaded in Production) -->
   {import.meta.env.PROD && (

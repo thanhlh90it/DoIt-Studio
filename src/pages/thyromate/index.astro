@@ -1,6 +1,7 @@
 ---
 // ThyroMate (An Giáp) Landing Page - DoIT Studio
 // Route: /thyromate/
+import AdSense from "../../components/AdSense.astro";
 const APP_STORE_URL = "https://apps.apple.com/us/app/thyromate-nhắc-thuốc-giáp/id6834292501";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.doitstudio.thyromate.app";
 ---
@@ -58,6 +59,7 @@ const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.doits
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/thyromate/css/design-tokens.css">
   <link rel="stylesheet" href="/thyromate/css/style.css">
+  <AdSense />
 
   <!-- Google Analytics 4 (Only loaded in Production) -->
   {import.meta.env.PROD && (

@@ -1,6 +1,7 @@
 ---
 // Yopolo Landing Page - DoIT Studio
 // Route: /yopolo/
+import AdSense from "../../components/AdSense.astro";
 const APP_STORE_URL = "https://apps.apple.com/us/app/yopolo-luyện-ngoại-ngữ-ai/id6829576014";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.doitstudio.yopolo";
 ---
@@ -58,6 +59,7 @@ const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.doits
   <!-- Stylesheets -->
   <link rel="stylesheet" href="/yopolo/assets/design-tokens.css">
   <link rel="stylesheet" href="/yopolo/assets/yopolo-landing.css">
+  <AdSense />
 
   <!-- Google Analytics 4 (Only loaded in Production) -->
   {import.meta.env.PROD && (

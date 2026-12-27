@@ -2,6 +2,7 @@
 // Pledgo Squad Pledge invite page - DoIT Studio
 // Route: /pledgo/join?code=XXXXXX
 // Opens the app via pledgo://join?code=... (Android auto-opens via intent URL), else shows store links.
+import AdSense from "../../components/AdSense.astro";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.doitstudio.pledgo";
 const APP_STORE_URL = "https://apps.apple.com/us/app/pledgo-m%E1%BB%A5c-ti%C3%AAu-th%C3%B3i-quen/id6824138142";
 ---
@@ -29,6 +30,7 @@ const APP_STORE_URL = "https://apps.apple.com/us/app/pledgo-m%E1%BB%A5c-ti%C3%AA
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <AdSense />
 
   <style is:global>
     :root {
