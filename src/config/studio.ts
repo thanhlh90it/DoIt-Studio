@@ -4,7 +4,8 @@ export const CONTACT_EMAIL = 'thanhlh.developer@gmail.com';
 
 export const PINGSELL_ORIGIN = 'https://app.pingsell.vn';
 /** Khoá công khai của cửa hàng "DoIT Studio" trong PingSell. Rỗng thì trang chỉ hiện email. */
-export const PINGSELL_WIDGET_KEY: string = import.meta.env.PUBLIC_PINGSELL_WIDGET_KEY ?? '';
+export const PINGSELL_WIDGET_KEY: string =
+  import.meta.env.PUBLIC_PINGSELL_WIDGET_KEY ?? 'pk_b8RcZuP3DtkWvweQ8nO8W2MModw7OnhP';
 
 /** Bản xem thử (`npm run preview:studio`): hiện bài nháp, tắt đo lường và quảng cáo. */
 export const IS_PREVIEW: boolean = import.meta.env.PUBLIC_PREVIEW === 'true';
