@@ -1,0 +1,17 @@
+---
+// Khung chat PingSell. Mọi nút `data-open-chat` là link tới form liên hệ,
+// nên vẫn dùng được khi widget bị chặn hoặc chưa tải xong.
+import { PINGSELL_ORIGIN, PINGSELL_WIDGET_KEY } from '../../config/studio';
+---
+{PINGSELL_WIDGET_KEY && (
+  <script is:inline defer src={`${PINGSELL_ORIGIN}/widget.js`} data-store-key={PINGSELL_WIDGET_KEY}></script>
+)}
+
+<script>
+  document.addEventListener('click', (event) => {
+    const widget = (window as Window & { PingSellWidget?: { open(): void } }).PingSellWidget;
+    if (!widget || !(event.target as Element).closest('[data-open-chat]')) return;
+    event.preventDefault();
+    widget.open();
+  });
+</script>

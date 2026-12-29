@@ -1,0 +1,27 @@
+---
+import { CONTACT_EMAIL } from '../config/studio';
+import StudioLayout from '../layouts/StudioLayout.astro';
+---
+<StudioLayout
+  title="Quyền riêng tư"
+  description="DoIT Studio nhận thông tin gì khi bạn liên hệ, dùng vào việc gì và cách yêu cầu xoá."
+>
+  <div class="wrap page-head">
+    <h1>Quyền riêng tư</h1>
+    <p class="lead">Trang này nói về thông tin bạn gửi cho mình trên doitstudio.tech. Mỗi ứng dụng của DoIT Studio có chính sách riêng trên trang của ứng dụng đó.</p>
+  </div>
+  <div class="wrap section prose-wrap">
+    <div class="prose">
+      <h2>Mình nhận thông tin gì</h2>
+      <p>Khi bạn điền form liên hệ, mình nhận tên, số Zalo hoặc email, việc bạn kể và trang bạn đang xem. Khi bạn dùng khung chat, mình nhận tin nhắn và tên nếu bạn ghi. Trình duyệt của bạn giữ một mã để lần sau mở lại vẫn thấy cuộc trò chuyện.</p>
+      <h2>Dùng vào việc gì</h2>
+      <p>Thông tin chỉ dùng để liên hệ lại và tư vấn cho bạn. Mình không bán và không chuyển cho bên khác để quảng cáo.</p>
+      <h2>Lưu ở đâu</h2>
+      <p>Tin nhắn và form được lưu trong PingSell, hệ thống quản lý tin nhắn mà DoIT Studio dùng để trả lời khách.</p>
+      <h2>Đo lường và quảng cáo</h2>
+      <p>Trang dùng Google Analytics để đếm lượt xem và Google AdSense để hiển thị quảng cáo. Hai dịch vụ này có thể dùng cookie. Bạn xem thêm ở trang <a href="https://policies.google.com/technologies/partner-sites?hl=vi">cách Google dùng thông tin từ các trang đối tác</a>.</p>
+      <h2>Xem, sửa hoặc xoá thông tin</h2>
+      <p>Bạn gửi email tới <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, kèm số Zalo hoặc email đã dùng để liên hệ, mình sẽ xử lý.</p>
+    </div>
+  </div>
+</StudioLayout>

@@ -1,0 +1,53 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/studio.css';
+import AdSense from '../components/AdSense.astro';
+import SEO from '../components/SEO.astro';
+import StructuredData from '../components/StructuredData.astro';
+import ChatWidget from '../components/studio/ChatWidget.astro';
+import Footer from '../components/studio/Footer.astro';
+import Header from '../components/studio/Header.astro';
+import { AUTHOR, IS_PREVIEW, SITE_NAME } from '../config/studio';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  schema?: Record<string, any> | Array<Record<string, any>>;
+}
+
+const { title, description, ogImage = '/studio/og.jpg', ogType, publishedTime, schema } = Astro.props;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#B5DEFF" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <Font cssVariable="--font-lexend" preload />
+    <Font cssVariable="--font-be-vietnam-pro" preload={[{ weight: 400 }]} />
+    <SEO
+      title={title}
+      description={description}
+      siteName={SITE_NAME}
+      author={AUTHOR}
+      ogImage={ogImage}
+      ogType={ogType}
+      publishedTime={publishedTime}
+      noindex={IS_PREVIEW}
+    />
+    {schema && <StructuredData schema={schema} />}
+    <AdSense />
+  </head>
+  <body>
+    <a class="skip" href="#noi-dung">Tới nội dung chính</a>
+    <div class="sky" aria-hidden="true"></div>
+    <Header />
+    <main id="noi-dung"><slot /></main>
+    <Footer />
+    <ChatWidget />
+  </body>
+</html>

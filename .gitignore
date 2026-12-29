@@ -26,3 +26,11 @@ pnpm-debug.log*
 # internal documentation & design briefs
 /DOCS/
 !public/DOCS/
+
+# local builds for comparison, preview and browser tests
+dist-before/
+dist-preview/
+dist-test/
+
+# agent scratch
+.superpowers/

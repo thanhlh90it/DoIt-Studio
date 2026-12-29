@@ -1,0 +1,399 @@
+/* Giao diện sáng của các trang DoIT Studio. Tách khỏi global.css (nền tối) mà
+   landing page NhàTa và SecureVault còn dùng. */
+:root {
+  --ink: #12284c;
+  --ink-soft: #456083;
+  --brand: #2563eb;
+  --brand-dark: #1d4fc4;
+  --sky: #b5deff;
+  --sky-soft: #ddf0ff;
+  --sun: #ffe48f;
+  --tint: #eff8ff;
+  --line: #dcebfa;
+  --error: #b42318;
+  --display: var(--font-lexend), system-ui, sans-serif;
+  --body: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  position: relative;
+  margin: 0;
+  overflow-x: clip;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.4rem, 5.4vw, 4.25rem);
+  line-height: 1.14;
+}
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.875rem);
+  line-height: 1.2;
+  max-width: 20ch;
+}
+h3 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+p {
+  margin: 0;
+}
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+[id] {
+  scroll-margin-top: 24px;
+}
+
+.wrap {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+.section {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+.lead {
+  max-width: 38em;
+  margin-top: 14px;
+  color: var(--ink-soft);
+}
+.page-head {
+  padding-block: clamp(40px, 6vw, 80px) clamp(24px, 4vw, 48px);
+}
+.page-head h1 {
+  max-width: 16ch;
+}
+.page-head .lead {
+  margin-top: 20px;
+  color: #365078;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 28px;
+}
+.text-link {
+  color: var(--brand);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  z-index: 10;
+  top: -80px;
+  left: 16px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+}
+.skip:focus {
+  top: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  box-shadow: 0 10px 24px -10px rgb(37 99 235 / 0.7);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease),
+    background 0.2s;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--brand-dark);
+}
+.btn:disabled {
+  transform: none;
+  opacity: 0.7;
+  cursor: progress;
+}
+.btn-small {
+  min-height: 46px;
+  padding: 8px 20px;
+  font-size: 0.9375rem;
+}
+
+/* Nền trời đầu trang */
+.sky {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 760px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-soft) 58%, #fff 100%);
+}
+.sky::before {
+  content: '';
+  position: absolute;
+  top: -260px;
+  right: -120px;
+  width: 760px;
+  height: 760px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sun) 0%, rgb(255 228 143 / 0.55) 32%, rgb(255 228 143 / 0) 68%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translate(-90px, 50px);
+  }
+}
+@media (max-width: 700px) {
+  .sky::before {
+    top: -200px;
+    right: -260px;
+    width: 560px;
+    height: 560px;
+  }
+}
+
+/* Đầu trang */
+.site-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-block: 18px;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 1.25rem/1 var(--display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo svg {
+  width: 34px;
+  height: 34px;
+}
+.site-header nav {
+  margin-inline: auto;
+}
+.site-header nav ul {
+  display: flex;
+  gap: 4px;
+}
+.site-header nav a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.site-header nav a:hover {
+  background: rgb(255 255 255 / 0.55);
+}
+.site-header nav a[aria-current] {
+  background: rgb(255 255 255 / 0.8);
+  font-weight: 600;
+}
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.7);
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .site-header .btn {
+    margin-left: auto;
+  }
+  .menu-toggle {
+    display: grid;
+  }
+  .site-header nav {
+    display: none;
+    position: absolute;
+    top: calc(100% - 4px);
+    inset-inline: clamp(20px, 4vw, 40px);
+    padding: 12px;
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 30px 60px -24px rgb(24 78 150 / 0.45);
+  }
+  .site-header nav[data-open] {
+    display: block;
+  }
+  .site-header nav ul {
+    flex-direction: column;
+  }
+  .site-header nav a {
+    padding: 14px 18px;
+    font-size: 1.0625rem;
+  }
+  .site-header nav a:hover,
+  .site-header nav a[aria-current] {
+    background: var(--tint);
+  }
+}
+@media (max-width: 420px) {
+  .site-header {
+    gap: 8px;
+  }
+  .site-header .btn {
+    padding-inline: 16px;
+  }
+  .logo {
+    font-size: 1.0625rem;
+    gap: 8px;
+  }
+  .logo svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Chân trang */
+.site-footer {
+  padding-block: 40px 112px;
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px 40px;
+}
+.site-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.site-footer ul a {
+  display: inline-block;
+  padding-block: 6px;
+}
+.site-footer a {
+  text-decoration: none;
+}
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.site-footer p {
+  color: var(--ink-soft);
+}
+
+/* Văn bản dài: bài viết, trang quyền riêng tư */
+.prose {
+  max-width: 44rem;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  max-width: none;
+  margin-top: 1.9em;
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+}
+.prose h3 {
+  margin-top: 1.6em;
+}
+.prose a {
+  color: var(--brand);
+  text-underline-offset: 3px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose li::marker {
+  color: var(--brand);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  @view-transition {
+    navigation: none;
+  }
+}

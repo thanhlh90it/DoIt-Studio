@@ -75,7 +75,7 @@ const ogImageURL = ogImage.startsWith("http") ? ogImage : new URL(normalizedOgIm
 <meta name="twitter:image" content={ogImageURL} />
 
 <!-- Google Analytics 4 (Only loaded in Production) -->
-{import.meta.env.PROD && (
+{import.meta.env.PROD && import.meta.env.PUBLIC_PREVIEW !== 'true' && (
   <>
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-64YJ3QLMEM"></script>
     <script is:inline>

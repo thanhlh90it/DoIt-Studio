@@ -9,7 +9,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test \"tests/unit/*.test.ts\"",
+    "test:build": "npm run build && node --test \"tests/build/*.test.ts\"",
+    "test:browser": "DOIT_OUT_DIR=./dist-test PUBLIC_PREVIEW=true PUBLIC_PINGSELL_WIDGET_KEY=pk_test_doitstudio astro build && node --test \"tests/browser/*.test.ts\"",
+    "test:launch": "npm run build && node --test \"tests/launch/*.test.ts\"",
+    "preview:studio": "DOIT_OUT_DIR=./dist-preview PUBLIC_PREVIEW=true astro build && DOIT_OUT_DIR=./dist-preview astro preview --host"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.5",
@@ -20,5 +25,8 @@
     "astro": "^7.2.2",
     "qrcode": "^1.5.4",
     "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }

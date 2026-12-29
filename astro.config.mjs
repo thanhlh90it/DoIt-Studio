@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -60,6 +60,25 @@ export default defineConfig({
   site: 'https://doitstudio.tech',
   base: '/',
   output: 'static',
+  outDir: process.env.DOIT_OUT_DIR ?? './dist',
+  fonts: [
+    {
+      name: 'Lexend',
+      cssVariable: '--font-lexend',
+      provider: fontProviders.google(),
+      weights: [600],
+      styles: ['normal'],
+      subsets: ['latin', 'vietnamese'],
+    },
+    {
+      name: 'Be Vietnam Pro',
+      cssVariable: '--font-be-vietnam-pro',
+      provider: fontProviders.google(),
+      weights: [400, 600],
+      styles: ['normal'],
+      subsets: ['latin', 'vietnamese'],
+    },
+  ],
   vite: {
     plugins: [tailwindcss()]
   },
