@@ -15,28 +15,8 @@ const googlePlay = (id: string, label = 'Google Play') => ({
   url: `https://play.google.com/store/apps/details?id=${id}`,
 });
 
-/** Các sản phẩm đã phát hành, mới nhất trước. */
+/** Các sản phẩm đã phát hành theo thứ tự hiển thị. */
 export const products: Product[] = [
-  {
-    name: 'ThyroMate',
-    href: '/thyromate/',
-    icon: '/thyromate/assets/icons/app-icon.svg',
-    tagline: 'Nhắc uống thuốc tuyến giáp',
-    description:
-      'Nhắc uống thuốc lúc bụng đói, đếm ngược tới giờ ăn sáng và vẽ biểu đồ xét nghiệm cho người bệnh tuyến giáp.',
-    category: 'HealthApplication',
-    stores: [appStore('id6834292501'), googlePlay('com.doitstudio.thyromate.app')],
-  },
-  {
-    name: 'Yopolo',
-    href: '/yopolo/',
-    icon: '/yopolo/assets/yopolo-icon.svg',
-    tagline: 'Luyện nói ngoại ngữ với AI',
-    description:
-      'Mỗi ngày một chủ đề để trò chuyện với AI, được sửa lỗi ngay khi nói và lưu từ mới thành thẻ ghi nhớ.',
-    category: 'EducationalApplication',
-    stores: [appStore('id6829576014'), googlePlay('com.doitstudio.yopolo')],
-  },
   {
     name: 'Pledgo',
     href: '/pledgo/',
@@ -69,6 +49,26 @@ export const products: Product[] = [
       'Cả nhà chung một lịch, chia việc nhà, theo dõi sức khoẻ của con và giữ lại album kỷ niệm.',
     category: 'LifestyleApplication',
     stores: [appStore('id6804749534'), googlePlay('com.doitstudio.nhata.app')],
+  },
+  {
+    name: 'ThyroMate',
+    href: '/thyromate/',
+    icon: '/thyromate/assets/icons/app-icon.svg',
+    tagline: 'Nhắc uống thuốc tuyến giáp',
+    description:
+      'Nhắc uống thuốc lúc bụng đói, đếm ngược tới giờ ăn sáng và vẽ biểu đồ xét nghiệm cho người bệnh tuyến giáp.',
+    category: 'HealthApplication',
+    stores: [appStore('id6834292501'), googlePlay('com.doitstudio.thyromate.app')],
+  },
+  {
+    name: 'Yopolo',
+    href: '/yopolo/',
+    icon: '/yopolo/assets/yopolo-icon.svg',
+    tagline: 'Luyện nói ngoại ngữ với AI',
+    description:
+      'Mỗi ngày một chủ đề để trò chuyện với AI, được sửa lỗi ngay khi nói và lưu từ mới thành thẻ ghi nhớ.',
+    category: 'EducationalApplication',
+    stores: [appStore('id6829576014'), googlePlay('com.doitstudio.yopolo')],
   },
   {
     name: 'SecureVault',
