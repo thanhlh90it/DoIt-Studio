@@ -34,9 +34,9 @@ export const products: Product[] = [
     featured: true,
     href: '/tevy/',
     icon: '/tevy/assets/tevy-app-icon.svg',
-    tagline: 'Quản lý giờ xem TV của bé',
+    tagline: 'Game & Giờ Xem Cho Bé',
     description:
-      'Bố mẹ dùng điện thoại để khoá màn hình TV, đặt giờ xem và nhắc bé nghỉ mắt.',
+      'Cùng chơi game gia đình bằng điện thoại và điều khiển giờ xem TV cho bé từ xa.',
     category: 'LifestyleApplication',
     stores: [
       googlePlay('com.doitstudio.tevy.parent', 'Google Play cho điện thoại'),
