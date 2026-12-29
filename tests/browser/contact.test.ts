@@ -119,6 +119,20 @@ describe('form liên hệ', { concurrency: 4 }, () => {
     assert.deepEqual(await leads(), []);
   });
 
+  test('trình đọc màn hình chỉ nghe câu báo lỗi khi ô sai', async () => {
+    const { form, submit } = await openForm();
+    const contact = form.getByLabel('Số Zalo hoặc email');
+    assert.equal(await contact.getAttribute('aria-required'), 'true');
+    assert.equal(await contact.getAttribute('aria-describedby'), null);
+
+    await submit.click();
+    const id = await contact.getAttribute('aria-describedby');
+    assert.ok(await form.locator(`[id="${id}"]`).isVisible());
+
+    await contact.fill('0912345678');
+    assert.equal(await contact.getAttribute('aria-describedby'), null);
+  });
+
   test('sự kiện studio:need điền sẵn ô kể việc', async () => {
     const { form } = await openForm();
     await form.evaluate((el) => el.dispatchEvent(new CustomEvent('studio:need', { detail: 'Làm slide' })));
@@ -129,7 +143,13 @@ describe('form liên hệ', { concurrency: 4 }, () => {
     const { page, form } = await openForm();
     await page.locator('header [data-open-chat]').click();
     await page.waitForURL(`${site.url}${PATH}#lien-he`);
-    await form.waitFor();
+    const formInView = () => form.evaluate((el) => el.getBoundingClientRect().top < innerHeight);
+    assert.ok(await formInView(), 'bấm lần đầu');
+
+    await page.evaluate(() => scrollTo(0, 0));
+    assert.equal(await formInView(), false);
+    await page.locator('header [data-open-chat]').click();
+    assert.ok(await formInView(), 'bấm lần thứ hai');
   });
 
   test('tắt JavaScript: vẫn thấy email, nút gửi không đẩy thông tin lên thanh địa chỉ', async () => {

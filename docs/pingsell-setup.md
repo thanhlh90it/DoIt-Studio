@@ -23,7 +23,7 @@ Làm một lần, khoảng 15 phút. Xong bước 1 là gửi được key để
 | Mục | Đặt | Vì sao |
 |---|---|---|
 | Bật Automation | Bật | |
-| Nhận diện số điện thoại | Bật | Khách để lại số là bạn được báo |
+| Nhận diện số điện thoại | Bật | Báo bạn khi khách gửi riêng một số, hoặc viết "sđt 0912...", "liên hệ 0912..." |
 | Trả lời câu hỏi thường gặp | Bật | Dùng các quy tắc ở bước 3 |
 | Tra cứu sản phẩm | **Tắt** | PingSell xét mục này trước câu hỏi thường gặp, để bật thì bot có thể trả lời giá và tồn kho |
 | Nhận diện địa chỉ | Tắt | Không giao hàng |
@@ -37,14 +37,14 @@ Mình nhận được rồi, cảm ơn bạn. Mình sẽ đọc và nhắn lại
 **Khi khách cần nhân viên hỗ trợ**, dán câu này:
 
 ```
-Câu này để mình trả lời trực tiếp cho chính xác. Bạn để lại số Zalo hoặc email, mình nhắn lại nhé.
+Câu này để mình trả lời trực tiếp cho chính xác. Nếu bạn chưa để lại số Zalo hoặc email thì gửi giúp mình ngay tại đây nhé.
 ```
 
 ## 3. Thêm quy tắc
 
 Mỗi cụm từ một dòng. PingSell phân biệt có dấu và không dấu, nên mỗi cụm đều có cả hai kiểu.
 
-### Quy tắc báo có khách (bắt buộc)
+### Quy tắc báo có khách: đăng ký (bắt buộc)
 
 - **Loại quy tắc:** Nhận diện chốt đơn
 - **Tên quy tắc:** Đăng ký coaching
@@ -62,6 +62,38 @@ Mỗi cụm từ một dòng. PingSell phân biệt có dấu và không dấu, 
   ```
 
 Form trên web luôn gửi tin bắt đầu bằng "Đăng ký coaching". Thiếu quy tắc này thì khách chỉ để lại email sẽ không tạo thông báo cho bạn.
+
+### Quy tắc báo có khách: để lại liên hệ (bắt buộc)
+
+Khách hay viết "zalo mình 0912...", PingSell không tự nhận ra kiểu này nếu thiếu quy tắc.
+
+- **Loại quy tắc:** Nhận diện chốt đơn
+- **Tên quy tắc:** Để lại liên hệ
+- **Cụm từ:**
+
+  ```
+  zalo
+  số mình
+  so minh
+  số của mình
+  so cua minh
+  số em
+  so em
+  số anh
+  so anh
+  số chị
+  so chi
+  email mình
+  email của mình
+  email cua minh
+  gmail com
+  yahoo com
+  outlook com
+  hotmail com
+  icloud com
+  ```
+
+Vẫn có kiểu viết lọt lưới, ví dụ "0912345678 nhé" hoặc email tên miền công ty. Những tin đó **không có thông báo**, chỉ nằm trong Inbox ở trạng thái chờ nhân viên, nên mỗi ngày bạn mở Inbox xem một lần.
 
 ### Năm câu hỏi thường gặp
 
@@ -160,4 +192,9 @@ Nên dùng ít nhất một trong hai. Form trên web không hứa thời gian t
 
 ## 5. Kiểm tra trước khi ra mắt
 
-Sau khi key đã gắn vào trang, gửi thử hai lần từ form ở trang Coaching: một lần để số điện thoại, một lần để email. Cả hai phải có trong hộp thư PingSell và phải có thông báo.
+Sau khi key đã gắn vào trang, thử bốn lần. Cả bốn phải có trong Inbox và phải có thông báo.
+
+1. Gửi form ở trang Coaching, để số điện thoại.
+2. Gửi form ở trang Coaching, để email.
+3. Trong khung chat, nhắn "zalo mình 0912345678".
+4. Trong khung chat, nhắn một địa chỉ Gmail.

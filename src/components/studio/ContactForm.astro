@@ -23,7 +23,7 @@ const id = (name: string) => `${variant}-${name}`;
           maxlength={LIMITS.need}
           placeholder={example}
           data-example={example}
-          aria-describedby={id('need-error')}
+          aria-required="true"
         ></textarea>
         {example && (
           <script is:inline>
@@ -43,7 +43,7 @@ const id = (name: string) => `${variant}-${name}`;
             type="text"
             maxlength={LIMITS.name}
             autocomplete="name"
-            aria-describedby={id('name-error')}
+            aria-required="true"
           />
           <p class="field-error" id={id('name-error')} hidden>Bạn cho mình biết tên nhé.</p>
         </div>
@@ -57,7 +57,7 @@ const id = (name: string) => `${variant}-${name}`;
             autocomplete="tel"
             autocapitalize="none"
             spellcheck="false"
-            aria-describedby={id('contact-error')}
+            aria-required="true"
           />
           <p class="field-error" id={id('contact-error')} hidden>Bạn kiểm tra lại số Zalo hoặc email nhé.</p>
         </div>

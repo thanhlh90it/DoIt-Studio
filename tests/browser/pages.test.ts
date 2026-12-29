@@ -58,3 +58,26 @@ describe('mọi trang Studio', { concurrency: 4 }, () => {
       assert.deepEqual(errors, []);
     });
 });
+
+/** Tỉ lệ tương phản giữa màu chữ `rgb(...)` và nền, theo công thức WCAG. */
+function contrast(color: string, background: [number, number, number]): number {
+  const luminance = (rgb: number[]) => {
+    const [r, g, b] = rgb.map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [light, dark] = [luminance(color.match(/\d+/g)!.slice(0, 3).map(Number)), luminance(background)].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+test('link trên nền trời đạt tương phản 4,5', async () => {
+  const SKY: [number, number, number] = [0xb5, 0xde, 0xff]; // chỗ đậm nhất của nền trời
+  const { page } = await openPage(browser, site.url);
+  for (const path of ['/coaching/', '/bai-viet/bat-dau-voi-ai/', '/bai-viet/bat-dau-voi-ai/chon-cong-cu-ai/']) {
+    await page.goto(site.url + path);
+    const colors = await page
+      .locator('.page-head a:not(.btn), .article-head a')
+      .evaluateAll((links) => links.map((link) => getComputedStyle(link).color));
+    assert.ok(colors.length > 0, path);
+    for (const color of colors) assert.ok(contrast(color, SKY) >= 4.5, `${path}: ${color} chỉ đạt ${contrast(color, SKY).toFixed(2)}`);
+  }
+});

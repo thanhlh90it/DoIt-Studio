@@ -127,7 +127,7 @@ textarea {
   margin-top: 28px;
 }
 .text-link {
-  color: var(--brand);
+  color: var(--brand-dark);
   font-weight: 600;
   text-underline-offset: 4px;
 }
@@ -920,7 +920,7 @@ textarea {
   margin-bottom: 14px;
 }
 .crumb a {
-  color: var(--brand);
+  color: var(--brand-dark);
   font-weight: 600;
   text-underline-offset: 4px;
 }

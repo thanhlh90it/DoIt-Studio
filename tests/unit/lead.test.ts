@@ -17,6 +17,14 @@ for (const input of [
   'sdt: 0912345678',
   'ĐT 0912345678',
   'Số điện thoại: 0912345678',
+  '0912345678 (zalo)',
+  'zalo mình 0912345678',
+  'số mình là 0912345678 nhé',
+  'Zalo: 0912345678.',
+  '+84 0912345678',
+  '0084 912 345 678',
+  'Lan sinh 1990, zalo 0912345678',
+  '0912345678, 0912 345 678',
 ])
   test(`nhận số: ${input}`, () => assert.deepEqual(parseContact(input), phone('0912345678')));
 
@@ -24,6 +32,16 @@ test('nhận số máy bàn', () => assert.deepEqual(parseContact('024 3825 1234
 
 test('nhận email', () =>
   assert.deepEqual(parseContact(' Ten@Example.com '), { kind: 'email', value: 'ten@example.com' }));
+
+for (const input of ['email: ten@example.com', 'email:ten@example.com', 'ten@example.com.', 'mail mình là ten@example.com nhé', '<ten@example.com>'])
+  test(`nhận email trong câu: ${input}`, () =>
+    assert.deepEqual(parseContact(input), { kind: 'email', value: 'ten@example.com' }));
+
+test('có cả số và email thì lấy số', () =>
+  assert.deepEqual(parseContact('0912345678, ten@example.com'), phone('0912345678')));
+
+test('số nằm trong email không bị coi là số điện thoại', () =>
+  assert.deepEqual(parseContact('lan0912345678@example.com'), { kind: 'email', value: 'lan0912345678@example.com' }));
 
 for (const input of [
   '',
@@ -33,6 +51,7 @@ for (const input of [
   'ten@',
   'ten@example',
   '0912345678 0987654321',
+  '0912345678, 0987654321',
   'ten@example.com, ban@example.com',
   `${'a'.repeat(300)}@example.com`,
 ])

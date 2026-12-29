@@ -15,9 +15,14 @@ import { PINGSELL_ORIGIN, PINGSELL_WIDGET_KEY } from '../../config/studio';
     if (widget) {
       event.preventDefault();
       widget.open();
-    } else if (document.getElementById('lien-he')) {
+      return;
+    }
+    const section = document.getElementById('lien-he');
+    if (section) {
       event.preventDefault();
       location.hash = 'lien-he';
+      // Địa chỉ đã là #lien-he thì trình duyệt không tự cuộn nữa.
+      section.scrollIntoView();
     }
   });
 </script>

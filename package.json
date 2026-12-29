@@ -14,7 +14,7 @@
     "test:build": "npm run build && node --test \"tests/build/*.test.ts\"",
     "test:browser": "DOIT_OUT_DIR=./dist-test PUBLIC_PREVIEW=true PUBLIC_PINGSELL_WIDGET_KEY=pk_test_doitstudio astro build && node --test \"tests/browser/*.test.ts\"",
     "test:launch": "npm run build && node --test \"tests/launch/*.test.ts\"",
-    "preview:studio": "DOIT_OUT_DIR=./dist-preview PUBLIC_PREVIEW=true astro build && DOIT_OUT_DIR=./dist-preview astro preview --host"
+    "preview:studio": "DOIT_OUT_DIR=./dist-preview PUBLIC_PREVIEW=true astro build && DOIT_OUT_DIR=./dist-preview astro preview --host --port 4330"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.5",

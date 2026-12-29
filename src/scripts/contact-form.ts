@@ -35,9 +35,16 @@ function setup(form: HTMLFormElement) {
   }
 
   function setValid(input: Field, valid: boolean) {
-    if (valid) input.removeAttribute('aria-invalid');
-    else input.setAttribute('aria-invalid', 'true');
-    document.getElementById(`${input.id}-error`)!.hidden = valid;
+    const error = document.getElementById(`${input.id}-error`)!;
+    error.hidden = valid;
+    // Chỉ gắn câu báo lỗi khi ô sai, nếu không trình đọc màn hình sẽ đọc nó ngay từ đầu.
+    if (valid) {
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    } else {
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', error.id);
+    }
   }
 
   /** Báo lỗi các ô đang hiện, đưa con trỏ về ô sai đầu tiên. */
