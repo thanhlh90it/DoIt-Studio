@@ -980,6 +980,43 @@ textarea {
   line-height: 1.6;
   overflow-x: auto;
 }
+.prose pre[data-language='text'] {
+  background: var(--tint) !important;
+  color: var(--ink) !important;
+  font-family: var(--body);
+  font-size: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.prose pre[data-language='text'] span {
+  color: inherit !important;
+}
+.prose pre[data-language='text'] code {
+  font-family: inherit;
+}
+.prompt {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+.prompt pre {
+  width: 100%;
+  margin: 0;
+}
+.prompt button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.prompt button:hover {
+  background: var(--tint);
+}
 .prose table {
   display: block;
   border-collapse: collapse;

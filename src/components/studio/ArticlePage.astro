@@ -69,3 +69,28 @@ const schema = getArticleSchema({
     </aside>
   </div>
 </StudioLayout>
+
+<script>
+  // Thêm nút sao chép cho câu lệnh mẫu (khối ```text trong bài).
+  for (const block of document.querySelectorAll<HTMLElement>('.prose pre[data-language="text"]')) {
+    const box = document.createElement('div');
+    box.className = 'prompt';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Sao chép';
+    block.replaceWith(box);
+    box.append(block, button);
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(block.innerText.trim());
+        button.textContent = 'Đã chép';
+      } catch {
+        // Trình duyệt trong app Zalo, Facebook có thể chặn: bôi đen để người đọc tự chép.
+        getSelection()?.selectAllChildren(block);
+        button.textContent = 'Đã bôi đen, bạn chép nhé';
+      }
+      setTimeout(() => (button.textContent = 'Sao chép'), 2500);
+    });
+  }
+</script>

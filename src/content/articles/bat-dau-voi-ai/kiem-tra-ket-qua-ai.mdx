@@ -1,0 +1,83 @@
+---
+title: "AI hay sai ở đâu và cách kiểm tra lại"
+description: "Năm chỗ AI dễ sai nhất, một quy trình kiểm tra trong vài phút, và những việc bạn đừng để AI quyết định thay."
+date: "2026-12-29"
+readTime: "6 phút đọc"
+order: 3
+draft: true
+---
+
+Bạn cần chọn nhà cung cấp phần mềm bán hàng và có ba báo giá. Bên A tính 1,2 triệu đồng một tháng. Bên B tính 3,3 triệu một quý. Bên C tính 12,6 triệu một năm. Bạn nhờ AI lập bảng so sánh, và nó trả về một bảng đẹp, kèm kết luận bên A rẻ nhất.
+
+Kết luận đó sai. Quy ra một năm, A là 14,4 triệu, B là 13,2 triệu, C là 12,6 triệu. Nếu AI so thẳng 1,2 với 3,3 và 12,6 mà quên đổi cùng đơn vị, bảng vẫn đẹp và lời văn vẫn chắc chắn.
+
+Đây là điều cần nhớ nhất khi dùng AI: nó viết câu đúng và câu sai bằng cùng một giọng tự tin. Bạn không phân biệt được qua cách nói, chỉ phân biệt được khi kiểm tra.
+
+## Năm chỗ dễ sai
+
+**Con số và phép tính.** Cộng một cột dài, đổi đơn vị, tính phần trăm. Kết quả thường gần đúng, và gần đúng thì khó phát hiện hơn sai hẳn.
+
+**Nguồn trích dẫn.** AI có thể đưa ra tên sách, tên tác giả, số điều luật hoặc đường link nghe rất thật nhưng không tồn tại. Sinh viên làm bài luận hay gặp nhất.
+
+**Chuyện mới xảy ra.** Giá cả, quy định, lịch làm việc, phiên bản phần mềm. Nếu công cụ không tìm trên web, nó trả lời theo những gì đã học từ trước.
+
+**Chuyện riêng của bạn.** AI không biết công ty bạn có mấy chi nhánh hay khách này từng khiếu nại. Bạn không nói thì nó tự điền vào chỗ trống.
+
+**Đồng ý với bạn quá nhanh.** Hỏi "kế hoạch này ổn đúng không?", bạn dễ nhận được một lời khen. Hỏi "ba lý do kế hoạch này có thể thất bại là gì?", bạn nhận được thứ có ích hơn.
+
+## Kiểm tra trong vài phút
+
+Bạn không cần soát từng chữ. Hãy dành thời gian cho những chỗ mà sai thì có hậu quả.
+
+**Bước 1: gạch chân điều có thể kiểm chứng.** Con số, ngày tháng, tên riêng, nguồn, câu nào có chữ "theo quy định". Phần còn lại là văn phong, sai cũng không hại.
+
+**Bước 2: nhờ AI tự chỉ ra chỗ yếu.** Dán câu lệnh này ngay sau câu trả lời của nó:
+
+```text
+Đọc lại câu trả lời vừa rồi và lập bảng các thông tin có thể kiểm chứng (con số, ngày, tên, nguồn). Với mỗi dòng, ghi:
+- Lấy từ đâu: tài liệu mình đưa, tìm trên web, hay bạn tự suy ra
+- Nếu lấy từ tài liệu mình đưa, trích nguyên văn câu gốc
+- Mức chắc chắn: cao, vừa, thấp
+
+Dòng nào bạn tự suy ra thì nói rõ. Không sửa câu trả lời cũ.
+```
+
+Bảng này không phải bằng chứng, vì AI vẫn có thể tự chấm sai. Nó giúp bạn biết nên soát chỗ nào trước.
+
+**Bước 3: đối chiếu với nguồn gốc.** Mở tài liệu của bạn, dò câu trích nguyên văn. Có link thì bấm vào, xem trang đó có thật và có nói đúng điều được trích không.
+
+**Bước 4: tính lại bằng bảng tính.** Số nào dùng để ra quyết định thì tự tính trong Excel hoặc Google Sheets. Với ba báo giá ở đầu bài, bạn chỉ cần một cột "giá một năm" là thấy ngay chỗ sai.
+
+**Bước 5: hỏi lại ở một cuộc trò chuyện mới.** Đưa cùng dữ liệu, hỏi theo cách khác. Hai lần ra hai kết quả thì chắc chắn có chỗ phải xem lại. Hai lần giống nhau thì đáng tin hơn một chút, chưa phải là đúng.
+
+## Giảm sai ngay từ lúc giao việc
+
+Ba câu thêm vào cuối câu lệnh sẽ bớt được khá nhiều việc soát lại:
+
+```text
+Chỉ dùng thông tin trong tài liệu mình đưa. Thông tin nào không có, ghi "không thấy trong tài liệu".
+Khi có phép tính, viết từng bước và đưa mọi số về cùng đơn vị trước khi so sánh.
+Cuối câu trả lời, liệt kê những điều bạn đã giả định.
+```
+
+Dòng thứ hai là thứ đã thiếu ở ví dụ ba báo giá.
+
+## Việc nào đừng để AI quyết
+
+Có những việc AI giúp chuẩn bị được, nhưng người quyết phải là bạn hoặc người có chuyên môn:
+
+- **Sức khoẻ.** Dùng AI để soạn câu hỏi trước khi đi khám thì tốt. Đổi liều thuốc thì hỏi bác sĩ.
+- **Pháp lý và thuế.** AI giải thích điều khoản cho dễ hiểu được, nhưng trước khi ký thì cần người có chuyên môn đọc.
+- **Tiền bạc lớn.** Vay, đầu tư, mua nhà. Tự tính lại từng con số.
+- **Đánh giá con người.** Tuyển ai, cho ai nghỉ, chấm điểm ai. Người bị ảnh hưởng cần một người thật chịu trách nhiệm.
+
+Một câu hỏi giúp bạn chọn mức kiểm tra: nếu chỗ này sai, chuyện gì xảy ra? Sai một câu chúc trong thiệp thì cười xoà. Sai con số trong báo giá thì mất tiền. Soát kỹ theo đúng mức đó.
+
+## Thử ngay
+
+1. Mở lại một câu trả lời AI bạn đã dùng gần đây, tốt nhất là loại có con số hoặc có nguồn.
+2. Dán câu lệnh ở bước 2.
+3. Chọn ba dòng quan trọng nhất trong bảng và tự đối chiếu với nguồn gốc.
+4. Ghi lại lỗi bạn tìm thấy, nếu có. Lần sau giao việc tương tự, thêm một dòng để phòng đúng lỗi đó.
+
+Đó là hết series dành cho người mới. Bạn đã có công cụ, biết cách giao việc và biết cách soát lại, đủ để bắt đầu với việc thật của mình ngay hôm nay.

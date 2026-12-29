@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { page, text } from './helpers.ts';
 
@@ -39,3 +40,17 @@ test('trang series xếp bài theo thứ tự đọc, bài giữa có bài trư�
   assert.match(middle, new RegExp(`<a[^>]*href="/philosophy/${legacy[0]}/"[^>]*rel="prev"`));
   assert.match(middle, new RegExp(`<a[^>]*href="/philosophy/${legacy[2]}/"[^>]*rel="next"`));
 });
+
+const NEWCOMER = 'src/content/articles/bat-dau-voi-ai';
+
+test('bài nháp không lọt vào bản production', () => {
+  for (const file of readdirSync(NEWCOMER)) {
+    const draft = /^draft:\s*true/m.test(readFileSync(join(NEWCOMER, file), 'utf8'));
+    const url = `/bai-viet/bat-dau-voi-ai/${file.replace('.mdx', '')}/`;
+    assert.equal(existsSync(join('dist', url, 'index.html')), !draft, file);
+    assert.equal(page('bai-viet').includes(url), !draft, file);
+    assert.equal(readFileSync('dist/sitemap-0.xml', 'utf8').includes(url), !draft, file);
+  }
+});
+
+test('có đủ ba bài', () => assert.equal(readdirSync(NEWCOMER).length, 3));
