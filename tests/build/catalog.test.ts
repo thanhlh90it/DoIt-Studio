@@ -13,8 +13,9 @@ test('/apps/ có đúng 7 sản phẩm đã golive', () => {
 
 test('/games/ mở đúng web chơi game ở tab mới', () => {
   const html = page('games');
-  for (const url of ['https://chibiworld.doitstudio.tech/', 'https://phaothu.doitstudio.tech/'])
+  for (const url of ['/games/recall3/', 'https://chibiworld.doitstudio.tech/', 'https://phaothu.doitstudio.tech/'])
     assert.match(html, new RegExp(`<a[^>]*href="${url}"[^>]*target="_blank"[^>]*rel="noopener`));
-  assert.match(html, /Sắp ra mắt[\s\S]*href="\/recall3\/vi\/"/);
+  assert.doesNotMatch(html, /Sắp ra mắt/);
+  assert.match(page('games/recall3'), /<canvas id="game"/);
   assert.doesNotMatch(html, /Shake Duel/);
 });
