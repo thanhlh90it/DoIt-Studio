@@ -1,217 +1,29 @@
 ---
-import MainLayout from '../../layouts/MainLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import StructuredData from '../../components/StructuredData.astro';
+import ProductGrid from '../../components/studio/ProductGrid.astro';
+import { products } from '../../data/products';
+import StudioLayout from '../../layouts/StudioLayout.astro';
 import { getSoftwareAppSchema } from '../../utils/seoSchemas';
 
-const appsSchemas = [
+const schema = products.map((product) =>
   getSoftwareAppSchema({
-    name: "Recall3",
-    description: "Trò chơi luyện trí nhớ gói gọn trong 3 phút mỗi ngày. Mỗi ngày một đề mới, ai cũng chung một đề, gồm 3 vòng chơi, mẹo nhớ dùng ngoài đời và Chế độ bé an toàn. Không quảng cáo, không tài khoản, chơi offline.",
-    applicationCategory: "GameApplication",
-    url: "https://doitstudio.tech/recall3/"
+    name: product.name,
+    description: product.description,
+    applicationCategory: product.category,
+    url: new URL(product.href, Astro.site).href,
+    downloadUrl: product.stores[0].url,
   }),
-  getSoftwareAppSchema({
-    name: "ThyroMate (An Giáp)",
-    description: "Công cụ kỹ thuật số thông minh hỗ trợ bệnh nhân tuyến giáp theo dõi lịch uống thuốc bụng đói, đồng hồ đếm ngược trước ăn sáng, an toàn Canxi 4h và biểu đồ TSH/FT4 chuẩn y khoa.",
-    applicationCategory: "HealthApplication",
-    url: "https://doitstudio.tech/thyromate/",
-    downloadUrl: "https://apps.apple.com/us/app/thyromate-nhắc-thuốc-giáp/id6834292501"
-  }),
-  getSoftwareAppSchema({
-    name: "SecureVault",
-    description: "Két sắt cá nhân bảo mật cao trên di động - 100% local-first privacy, không máy chủ, mã hóa AES-256-GCM.",
-    applicationCategory: "SecurityApplication",
-    url: "https://doitstudio.tech/apps/securevault",
-    downloadUrl: "https://apps.apple.com/us/app/securevault-ẩn-ảnh-mật-khẩu/id6800250737"
-  }),
-  getSoftwareAppSchema({
-    name: "NhàTa",
-    description: "Không gian số ấm áp, riêng tư cho tổ ấm gia đình: Theo dõi sức khỏe & BMI của con, lịch biểu chung & TKB, phân chia việc nhà, tích sao đổi quà.",
-    applicationCategory: "LifestyleApplication",
-    url: "https://doitstudio.tech/nhata"
-  }),
-  getSoftwareAppSchema({
-    name: "NoduleTrack",
-    description: "Ứng dụng di động y tế cá nhân chuyên biệt hỗ trợ số hóa hồ sơ siêu âm, theo dõi tốc độ tăng trưởng của nang, nhân, hạch chuẩn TI-RADS.",
-    applicationCategory: "HealthApplication",
-    url: "https://doitstudio.tech/noduletrack"
-  }),
-  getSoftwareAppSchema({
-    name: "Tevy",
-    description: "Hệ sinh thái giám sát thời gian xem TV cho trẻ em thông minh: Khóa màn hình tức thì từ xa qua điện thoại, tự động ngắt nghỉ 30 phút bảo vệ mắt trẻ chuẩn y khoa.",
-    applicationCategory: "LifestyleApplication",
-    url: "https://doitstudio.tech/tevy/"
-  }),
-  getSoftwareAppSchema({
-    name: "Pledgo",
-    description: "App theo dõi thói quen & ứng dụng quản lý mục tiêu 365 ngày: Nghi thức tuyên thệ khóa chỉ tiêu, đồng hồ đếm ngược dòng thời gian thực và widget iOS 1-chạm.",
-    applicationCategory: "LifestyleApplication",
-    url: "https://doitstudio.tech/pledgo/",
-    downloadUrl: "https://apps.apple.com/us/app/pledgo-mục-tiêu-thói-quen/id6824138142"
-  }),
-  getSoftwareAppSchema({
-    name: "Yopolo",
-    description: "Trợ lý luyện giao tiếp ngoại ngữ AI đa nền tảng (Gemini AI): Khởi tạo chủ đề hàng ngày, bóc tách từ vựng, sửa lỗi ngữ pháp tức thì và sổ tay flashcards 1 chạm.",
-    applicationCategory: "EducationalApplication",
-    url: "https://doitstudio.tech/yopolo/",
-    downloadUrl: "https://apps.apple.com/us/app/yopolo-luyện-ngoại-ngữ-ai/id6829576014"
-  })
-];
-
-const appIdeas = [
-  {
-    slug: '/recall3/',
-    title: 'Recall3',
-    description: 'Trò chơi luyện trí nhớ gói gọn trong 3 phút mỗi ngày: 3 vòng 9 màn chơi chung đề toàn cầu, mẹo nhớ dùng ngoài đời và Chế độ bé an toàn. 100% offline, không quảng cáo, không thu thập dữ liệu.',
-    date: '26/12/2026',
-    status: 'Thử nghiệm (Beta)',
-    tags: ['Memory Game', 'Daily Puzzle', 'Kids Mode', 'Offline-First', 'Zero Ads'],
-    icon: '/recall3/images/icon.webp'
-  },
-  {
-    slug: '/thyromate/',
-    title: 'ThyroMate (An Giáp)',
-    description: 'Ứng dụng hỗ trợ bệnh nhân tuyến giáp theo dõi lịch uống thuốc hormone bụng đói, đếm ngược trước ăn sáng, cảnh báo an toàn Canxi 4h, biểu đồ TSH/FT4 và phân loại u hạch TIRADS chuẩn y khoa.',
-    date: '13/11/2026',
-    status: 'Đã phát hành (App Store & Google Play)',
-    tags: ['React Native', 'Endocrinology', 'Zen UI', 'HealthTech', 'Offline-First'],
-    icon: '/thyromate/assets/icons/app-icon.svg'
-  },
-  {
-    slug: '/yopolo/',
-    title: 'Yopolo',
-    description: 'Trợ lý luyện giao tiếp ngoại ngữ AI đa nền tảng: Khởi tạo chủ đề đàm thoại mỗi ngày, bóc tách từ vựng, sửa lỗi ngữ pháp tức thì và lưu flashcards 1 chạm cùng Gemini AI.',
-    date: '01/11/2026',
-    status: 'Đã phát hành (App Store & Google Play)',
-    tags: ['React Native', 'Gemini AI', 'Language Learning', 'Deep Tech'],
-    icon: '/yopolo/assets/yopolo-icon.svg'
-  },
-  {
-    slug: '/pledgo/',
-    title: 'Pledgo',
-    description: 'App theo dõi thói quen & ứng dụng quản lý mục tiêu 365 ngày: Habit tracker tiếng Việt, tuyên thệ khóa chỉ tiêu, bản đồ nhiệt và widget iOS tiện lợi.',
-    date: '18/10/2026',
-    status: 'Đã phát hành (App Store & Google Play)',
-    tags: ['React Native', 'Firebase', 'Habit Tracker', 'Goal Setting', 'Discipline'],
-    icon: '/pledgo/assets/brand/app-icon.svg'
-  },
-  {
-    slug: '/tevy/',
-    title: 'Tevy',
-    description: 'Tevy đã chính thức go-live trên Google Play: ứng dụng Tevy Parent cho Android và Tevy TV Client cho Android TV.',
-    date: '25/09/2026',
-    status: 'Đã phát hành (Google Play)',
-    tags: ['Android TV', 'Android', 'Google Play', 'Parental Control', 'React Native'],
-    icon: '/tevy/assets/tevy-app-icon.svg'
-  },
-  {
-    slug: '/nhata',
-    title: 'NhàTa',
-    description: 'Không gian số ấm áp, riêng tư cho tổ ấm gia đình: Theo dõi sức khỏe cả nhà & tăng trưởng của con (BMI tự động), phân chia việc nhà tích sao đổi quà rèn luyện tính tự lập, album kỷ niệm và quản lý chi tiêu.',
-    date: '04/09/2026',
-    status: 'Đã phát hành (App Store & Google Play)',
-    tags: ['React Native', 'Expo', 'Firebase', 'Family', 'Gamification', 'Health'],
-    icon: '/nhata/icons/app-icon.svg'
-  },
-  {
-    slug: '/apps/securevault',
-    title: 'SecureVault',
-    description: 'Két sắt cá nhân đa năng bảo vệ ảnh, video riêng tư và quản lý mật khẩu mã hóa AES-256-GCM. 100% cục bộ, Face ID, Blur Shield, tự động xóa clipboard. Không máy chủ.',
-    date: '08/09/2026',
-    status: 'Đã phát hành (App Store & Google Play)',
-    tags: ['React Native', 'Expo', 'AES-256', 'Privacy', 'iOS', 'Android'],
-    icon: '/securevault/app-icon.webp'
-  },
-  {
-    slug: '/noduletrack',
-    title: 'NoduleTrack',
-    description: 'Ứng dụng di động y tế cá nhân chuyên biệt hỗ trợ số hóa hồ sơ siêu âm, theo dõi tốc độ tăng trưởng của nang, nhân, hạch và nhắc lịch tái khám chuẩn TI-RADS/BI-RADS.',
-    date: '18/08/2026',
-    status: 'Đã phát hành (Google Play)',
-    tags: ['HealthTech', 'TI-RADS', 'Google Play', 'Mobile'],
-    icon: '/noduletrack/assets/brand/app-icon.svg'
-  },
-  {
-    slug: 'dotask-minimalist',
-    title: 'DoTask Minimalist',
-    description: 'Ứng dụng quản lý công việc theo phương pháp Kanban kết hợp Pomodoro tối giản, giúp tập trung cao độ.',
-    date: '14/08/2026',
-    status: 'Đang phát triển',
-    tags: ['Astro', 'Tailwind', 'TypeScript']
-  },
-  {
-    slug: 'mindspace-notes',
-    title: 'MindSpace Notes',
-    description: 'Công cụ ghi chú liên kết dạng mạng lưới (Bi-directional linking) dành cho việc quản lý tri thức cá nhân (PKM).',
-    date: '10/08/2026',
-    status: 'Ý tưởng',
-    tags: ['MDX', 'React', 'LocalFirst']
-  },
-  {
-    slug: 'ambient-focus-audio',
-    title: 'Ambient Focus Audio',
-    description: 'Trình phát âm thanh tiếng ồn trắng (White noise) và âm thanh thiên nhiên giúp tăng cường khả năng sáng tạo khi lập trình.',
-    date: '05/08/2026',
-    status: 'Thử nghiệm (Beta)',
-    tags: ['Web Audio API', 'Astro']
-  },
-  {
-    slug: 'budgetlite-tracker',
-    title: 'BudgetLite Tracker',
-    description: 'Sổ thu chi tối giản không cần đăng nhập, lưu trữ dữ liệu an toàn trực tiếp trên trình duyệt của người dùng.',
-    date: '28/07/2026',
-    status: 'Ý tưởng',
-    tags: ['IndexedDB', 'Tailwind CSS']
-  }
-];
+);
 ---
-
-<MainLayout title="Ý Tưởng Ứng Dụng | DoIT-Studio Telemetry" description="Bộ sưu tập các ý tưởng và dự án ứng dụng phần mềm đang được phát triển tại DoIT-Studio.">
-  <StructuredData schema={appsSchemas} />
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 w-full">
-    <!-- Header HUD -->
-    <div class="max-w-4xl mb-14 font-mono">
-      <span class="px-4 py-1.5 rounded-lg bg-blue-600/20 text-cyan-300 border border-cyan-400/35 text-xs sm:text-sm font-bold">
-        // SHOWCASE_MODULES & APPS
-      </span>
-      <h1 class="font-tech text-4xl sm:text-6xl font-black text-white mt-4 mb-5 tracking-tight">
-        Ý Tưởng & Dự Án Ứng Dụng
-      </h1>
-      <p class="text-slate-300 text-base sm:text-[19px] leading-relaxed font-['Plus_Jakarta_Sans',sans-serif]">
-        Nơi tổng hợp các ý tưởng sản phẩm số, thiết kế giao diện thử nghiệm và các dự án tiện ích cá nhân do DoIT-Studio nghiên cứu & phát triển.
-      </p>
-
-      <!-- Status Indicator Pills HUD -->
-      <div class="flex flex-wrap gap-2.5 mt-8 font-mono">
-        <span class="px-4 py-1.5 rounded-lg bg-black text-slate-200 text-xs sm:text-sm font-bold border border-slate-800">
-          ALL (6)
-        </span>
-        <span class="px-4 py-1.5 rounded-lg bg-blue-500/20 text-cyan-300 text-xs sm:text-sm font-bold border border-blue-500/40">
-          ● IN_DEV (1)
-        </span>
-        <span class="px-4 py-1.5 rounded-lg bg-sky-500/20 text-sky-200 text-xs sm:text-sm font-bold border border-sky-500/40">
-          ● CONCEPT (2)
-        </span>
-        <span class="px-4 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-200 text-xs sm:text-sm font-bold border border-cyan-400/50">
-          ● BETA (3)
-        </span>
-      </div>
-    </div>
-
-    <!-- App Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-      {appIdeas.map((app) => (
-        <ProjectCard
-          title={app.title}
-          description={app.description}
-          date={app.date}
-          slug={app.slug}
-          status={app.status}
-          tags={app.tags}
-          icon={app.icon}
-        />
-      ))}
-    </div>
+<StudioLayout
+  title="Sản phẩm đã ra mắt"
+  description="Bảy ứng dụng của DoIT Studio trên App Store và Google Play: sức khoẻ, gia đình, học ngoại ngữ, thói quen và riêng tư."
+  schema={schema}
+>
+  <div class="wrap page-head">
+    <h1>Bảy sản phẩm đã ra mắt</h1>
+    <p class="lead">Mình tự lên ý tưởng, thiết kế và phát hành từng ứng dụng, có AI làm cùng. Bấm vào để xem trang giới thiệu.</p>
   </div>
-</MainLayout>
+  <div class="wrap section-end">
+    <ProductGrid variant="full" />
+  </div>
+</StudioLayout>

@@ -1,0 +1,21 @@
+---
+import type { Game } from '../../data/games';
+
+interface Props {
+  game: Game;
+  heading?: 'h2' | 'h3';
+}
+const { game, heading: Heading = 'h3' } = Astro.props;
+---
+<a class="game-card" href={game.url} target="_blank" rel="noopener">
+  <div class="game-image">
+    <img src={game.image} alt="" width="1200" height="630" loading="lazy" />
+  </div>
+  <div class="game-text">
+    <div>
+      <Heading>{game.name}</Heading>
+      <p>{game.tagline}</p>
+    </div>
+    <span>Chơi ngay</span>
+  </div>
+</a>

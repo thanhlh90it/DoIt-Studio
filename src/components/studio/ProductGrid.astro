@@ -1,0 +1,39 @@
+---
+import { products } from '../../data/products';
+
+interface Props {
+  /** `compact`: hàng icon ở trang chủ. `full`: danh sách có mô tả và link cửa hàng. */
+  variant: 'compact' | 'full';
+}
+const { variant } = Astro.props;
+---
+{variant === 'compact' ? (
+  <ul class="app-rail">
+    {products.map((product) => (
+      <li data-product={product.name}>
+        <a href={product.href}>
+          <img src={product.icon} alt="" width="76" height="76" loading="lazy" />
+          <h3>{product.name}</h3>
+          <p>{product.tagline}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+) : (
+  <ul class="app-list">
+    {products.map((product) => (
+      <li class="link-card" data-product={product.name}>
+        <img src={product.icon} alt="" width="88" height="88" loading="lazy" />
+        <div>
+          <h2><a href={product.href}>{product.name}</a></h2>
+          <p>{product.description}</p>
+        </div>
+        <p class="stores">
+          {product.stores.map((store) => (
+            <a href={store.url} target="_blank" rel="noopener">{store.label}</a>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ul>
+)}

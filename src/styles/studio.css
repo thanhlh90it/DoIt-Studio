@@ -100,6 +100,9 @@ textarea {
 .section {
   padding-block: clamp(48px, 7vw, 96px);
 }
+.section-end {
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
 .lead {
   max-width: 38em;
   margin-top: 14px;
@@ -345,6 +348,177 @@ textarea {
 }
 .site-footer p {
   color: var(--ink-soft);
+}
+
+/* Sản phẩm và game */
+.app-rail {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 36px;
+}
+.app-rail a {
+  display: block;
+  height: 100%;
+  padding: 20px 8px;
+  border-radius: 24px;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background 0.3s,
+    transform 0.3s var(--ease);
+}
+.app-rail a:hover {
+  background: var(--tint);
+  transform: translateY(-4px);
+}
+.app-rail img {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 16px;
+  border-radius: 20px;
+  box-shadow: 0 14px 24px -14px rgb(18 40 76 / 0.5);
+}
+.app-rail h3 {
+  font-size: 1.0625rem;
+}
+.app-rail p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+@media (max-width: 1080px) {
+  .app-rail {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 620px) {
+  .app-rail {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.app-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  gap: 8px 28px;
+  align-items: center;
+  padding: 28px 20px;
+  margin-inline: -20px;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s;
+}
+.app-list li:last-child {
+  border-bottom: 0;
+}
+.app-list li:hover {
+  background: var(--tint);
+}
+.app-list img {
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  box-shadow: 0 14px 24px -14px rgb(18 40 76 / 0.5);
+}
+.app-list h2,
+.app-list h3 {
+  font-size: 1.5rem;
+}
+.app-list p {
+  max-width: 34em;
+  margin-top: 4px;
+  color: var(--ink-soft);
+}
+.app-list .stores {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+.stores a {
+  position: relative;
+  z-index: 1;
+  padding-block: 6px;
+  color: var(--brand);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.stores a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Cả thẻ bấm được qua link ở tiêu đề, link khác vẫn đứng riêng. */
+.link-card :is(h2, h3) a {
+  text-decoration: none;
+}
+.link-card :is(h2, h3) a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+@media (max-width: 700px) {
+  .app-list li {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 18px;
+    align-items: start;
+  }
+  .app-list img {
+    width: 64px;
+    height: 64px;
+    border-radius: 17px;
+  }
+  .app-list .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    grid-column: 2;
+  }
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+}
+.game-card {
+  text-decoration: none;
+}
+.game-image {
+  overflow: hidden;
+  border-radius: 28px;
+}
+.game-image img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.7s var(--ease);
+}
+.game-card:hover img {
+  transform: scale(1.04);
+}
+.game-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 6px;
+}
+.game-text h2 {
+  font-size: 1.25rem;
+}
+.game-text p {
+  color: var(--ink-soft);
+}
+.game-text span {
+  color: var(--brand);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Văn bản dài: bài viết, trang quyền riêng tư */

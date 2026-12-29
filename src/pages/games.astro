@@ -1,0 +1,35 @@
+---
+import GameCard from '../components/studio/GameCard.astro';
+import { games, upcomingGames } from '../data/games';
+import StudioLayout from '../layouts/StudioLayout.astro';
+---
+<StudioLayout
+  title="Game chơi ngay trên web"
+  description="Khu Phố Chibi, Pháo Thủ Đảo AR và các game do DoIT Studio làm. Mở trình duyệt là chơi, không cần cài đặt."
+>
+  <div class="wrap page-head">
+    <h1>Nghỉ tay chơi một ván</h1>
+    <p class="lead">Game do DoIT Studio làm, mở trình duyệt là chơi, không cần cài đặt.</p>
+  </div>
+  <div class="wrap">
+    <div class="game-grid">
+      {games.map((game) => <GameCard game={game} heading="h2" />)}
+    </div>
+    {/* Chỗ dành cho quảng cáo, bật trong trang quản trị AdSense khi cần. */}
+    <div data-ad-slot-area hidden></div>
+  </div>
+  <section class="wrap section">
+    <h2>Sắp ra mắt</h2>
+    <ul class="app-list">
+      {upcomingGames.map((game) => (
+        <li class="link-card">
+          <img src={game.icon} alt="" width="88" height="88" loading="lazy" />
+          <div>
+            <h3><a href={game.href}>{game.name}</a></h3>
+            <p>{game.tagline}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</StudioLayout>
