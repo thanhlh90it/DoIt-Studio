@@ -35,18 +35,18 @@ export function getOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "DoIT-Studio",
+    "name": "DoIT Studio",
+    "alternateName": "DoIT-Studio",
     "url": "https://doitstudio.tech",
     "logo": "https://doitstudio.tech/brand/developer-icon-512x512.jpg",
-    "description": "Solo Venture Studio & Tech Mentorship Lab - Cybernetic Product Venture.",
+    "description": "Coaching ứng dụng AI vào công việc và đời sống, cùng các ứng dụng và game do Thành Lê phát triển.",
     "founder": {
       "@type": "Person",
       "name": "Thành Lê",
-      "jobTitle": "Founder & Principal Engineer",
-      "url": "https://doitstudio.tech/profile"
+      "jobTitle": "Founder",
+      "url": "https://doitstudio.tech/profile/"
     },
     "sameAs": [
-      "https://github.com/thanhle",
       "https://facebook.com/doitstudio"
     ]
   };
@@ -56,9 +56,10 @@ export function getWebSiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "DoIT-Studio",
+    "name": "DoIT Studio",
+    "alternateName": "DoIT-Studio",
     "url": "https://doitstudio.tech",
-    "description": "Không gian nghiên cứu, phát triển sản phẩm công nghệ và chia sẻ tri thức lập trình thực chiến."
+    "description": "Coaching ứng dụng AI, bài viết cho người mới, các ứng dụng và game của DoIT Studio."
   };
 }
 

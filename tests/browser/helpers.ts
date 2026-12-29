@@ -66,3 +66,30 @@ export async function openPage(
   );
   return { page, external };
 }
+
+interface Api {
+  sessions: Record<string, unknown>[];
+  messages: Record<string, unknown>[];
+}
+
+/** API PingSell giả. `messageStatus` lấy lần lượt, hết thì trả 201. */
+export async function fakePingSell(page: Page, { messageStatus = [] as number[], delayMs = 0 } = {}): Promise<Api> {
+  const api: Api = { sessions: [], messages: [] };
+  await page.route('https://app.pingsell.vn/api/**', async (route) => {
+    const request = route.request();
+    const headers = {
+      'access-control-allow-origin': '*',
+      'access-control-allow-headers': 'content-type, x-pingsell-visitor-token',
+    };
+    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    await new Promise((done) => setTimeout(done, delayMs));
+    if (request.url().endsWith('/session')) {
+      api.sessions.push(request.postDataJSON());
+      return route.fulfill({ status: 201, headers, json: { visitorToken: 'token-1' } });
+    }
+    api.messages.push(request.postDataJSON());
+    const status = messageStatus.shift() ?? 201;
+    return route.fulfill({ status, headers, json: status === 201 ? { message: { id: 'm1' } } : {} });
+  });
+  return api;
+}

@@ -2,7 +2,7 @@
 import type { ArticleSummary } from '../../lib/articles.ts';
 
 interface Props {
-  articles: ArticleSummary[];
+  articles: Pick<ArticleSummary, 'title' | 'description' | 'url' | 'draft'>[];
   heading?: 'h2' | 'h3';
 }
 const { articles, heading: Heading = 'h3' } = Astro.props;

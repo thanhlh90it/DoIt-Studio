@@ -61,6 +61,7 @@ function setup(form: HTMLFormElement) {
     if (who.hidden) {
       if (!check([[need, need.value.trim() !== '']])) return;
       who.hidden = false;
+      form.dataset.step = 'contact';
       name.focus();
       return;
     }

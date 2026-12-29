@@ -5,8 +5,10 @@ import { LIMITS } from '../../lib/contact/lead.ts';
 interface Props {
   /** `full`: ba trường hiện sẵn. `hero`: chỉ hiện ô kể việc, bấm gửi mới hỏi tên và liên hệ. */
   variant: 'hero' | 'full';
+  /** Câu ví dụ mờ trong ô kể việc. */
+  example?: string;
 }
-const { variant } = Astro.props;
+const { variant, example } = Astro.props;
 const id = (name: string) => `${variant}-${name}`;
 ---
 {PINGSELL_WIDGET_KEY ? (
@@ -19,8 +21,17 @@ const id = (name: string) => `${variant}-${name}`;
           name="need"
           rows={variant === 'hero' ? 2 : 4}
           maxlength={LIMITS.need}
+          placeholder={example}
+          data-example={example}
           aria-describedby={id('need-error')}
         ></textarea>
+        {example && (
+          <script is:inline>
+            // Xoá câu ví dụ trước khi trang hiện ra để script tự gõ lại từ đầu, không bị nháy chữ.
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+              document.currentScript.previousElementSibling.placeholder = '';
+          </script>
+        )}
         <p class="field-error" id={id('need-error')} hidden>Bạn kể một việc nhé.</p>
       </div>
       <div class="field-pair" data-who hidden={variant === 'hero'}>

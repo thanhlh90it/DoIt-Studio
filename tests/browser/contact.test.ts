@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
-import type { Browser, Page } from 'playwright-core';
-import { launch, openPage, startSite } from './helpers.ts';
+import type { Browser } from 'playwright-core';
+import { fakePingSell, launch, openPage, startSite } from './helpers.ts';
 
 let site: Awaited<ReturnType<typeof startSite>>;
 let browser: Browser;
@@ -16,33 +16,6 @@ after(async () => {
 
 const PATH = '/coaching/';
 const THANKS = 'Mình nhận được rồi. Mình sẽ nhắn lại cho bạn qua 0912345678.';
-
-interface Api {
-  sessions: Record<string, unknown>[];
-  messages: Record<string, unknown>[];
-}
-
-/** API PingSell giả. `messageStatus` lấy lần lượt, hết thì trả 201. */
-async function fakePingSell(page: Page, { messageStatus = [] as number[], delayMs = 0 } = {}): Promise<Api> {
-  const api: Api = { sessions: [], messages: [] };
-  await page.route('https://app.pingsell.vn/api/**', async (route) => {
-    const request = route.request();
-    const headers = {
-      'access-control-allow-origin': '*',
-      'access-control-allow-headers': 'content-type, x-pingsell-visitor-token',
-    };
-    if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    await new Promise((done) => setTimeout(done, delayMs));
-    if (request.url().endsWith('/session')) {
-      api.sessions.push(request.postDataJSON());
-      return route.fulfill({ status: 201, headers, json: { visitorToken: 'token-1' } });
-    }
-    api.messages.push(request.postDataJSON());
-    const status = messageStatus.shift() ?? 201;
-    return route.fulfill({ status, headers, json: status === 201 ? { message: { id: 'm1' } } : {} });
-  });
-  return api;
-}
 
 async function openForm(options?: Parameters<typeof fakePingSell>[1]) {
   const { page } = await openPage(browser, site.url);

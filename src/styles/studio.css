@@ -350,6 +350,71 @@ textarea {
   color: var(--ink-soft);
 }
 
+/* Đầu trang chủ */
+.hero {
+  padding-block: clamp(44px, 8vw, 104px) clamp(56px, 8vw, 104px);
+  text-align: center;
+}
+.hero h1 {
+  max-width: 13ch;
+  margin-inline: auto;
+  font-size: clamp(2.5rem, 6.6vw, 5.25rem);
+  line-height: 1.12;
+}
+.hero > .lead {
+  max-width: 36em;
+  margin: 22px auto 36px;
+  color: #365078;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+.chip {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.7);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.chip:hover {
+  background: #fff;
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.about.has-photo {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+.about img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .about.has-photo {
+    grid-template-columns: 1fr;
+  }
+  .about img {
+    max-width: 220px;
+  }
+}
+
 /* Sản phẩm và game */
 .app-rail {
   display: grid;
@@ -607,6 +672,63 @@ textarea {
 }
 .contact-form > .btn {
   margin-top: 18px;
+}
+/* Bản ở đầu trang chủ: một ô bo tròn, bấm gửi mới mở thêm tên và liên hệ */
+.contact-hero {
+  position: relative;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 12px;
+  box-shadow: 0 30px 60px -28px rgb(24 78 150 / 0.45);
+}
+.contact-hero textarea {
+  min-height: 0;
+  padding: 10px 16px;
+  background: none;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+  max-height: 14rem;
+}
+@media (max-width: 620px) {
+  .contact-hero textarea {
+    min-height: 6.6rem;
+    font-size: 1.0625rem;
+  }
+}
+.contact-hero textarea::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+.contact-hero .field-need label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.contact-hero .field-need .field-error {
+  padding-inline: 16px;
+}
+.contact-hero .form-note,
+.contact-hero .form-status > :not([hidden]) {
+  margin: 14px 16px 8px;
+}
+.contact-hero:is(form):not([data-step]) .form-note {
+  display: none;
+}
+.contact-hero noscript .form-note {
+  display: block !important;
+}
+@media (min-width: 621px) {
+  .contact-hero:not([data-step]) .fields {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}
+.contact-hero[data-step] .field-pair {
+  padding-inline: 16px;
 }
 .contact-section {
   background: linear-gradient(180deg, #fff, #cde8ff);
