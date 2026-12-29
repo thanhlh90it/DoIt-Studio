@@ -402,8 +402,8 @@ textarea {
 .about img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
   object-fit: cover;
 }
 @media (max-width: 760px) {
