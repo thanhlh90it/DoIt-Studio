@@ -55,6 +55,9 @@ const EXCLUDED_SITEMAP_ROUTES = [
   '/yopolo/terms'
 ];
 
+// Trang chuyển hướng mà các trang con vẫn phải nằm trong sitemap, nên chỉ so khớp chính xác
+const EXCLUDED_SITEMAP_EXACT = ['/philosophy', '/about'];
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://doitstudio.tech',
@@ -90,7 +93,7 @@ export default defineConfig({
         try {
           const url = new URL(page);
           const cleanPath = url.pathname.replace(/\/$/, '');
-          return !EXCLUDED_SITEMAP_ROUTES.some(
+          return !EXCLUDED_SITEMAP_EXACT.includes(cleanPath) && !EXCLUDED_SITEMAP_ROUTES.some(
             (excluded) => cleanPath === excluded || cleanPath.startsWith(`${excluded}/`)
           );
         } catch {

@@ -1,0 +1,27 @@
+---
+import { getEntry, render } from 'astro:content';
+import ArticlePage from '../../../components/studio/ArticlePage.astro';
+import type { ArticleSummary, SeriesGroup } from '../../../lib/articles.ts';
+import { loadSeriesGroups } from '../../../lib/articles-source';
+
+// Lấy từ loadSeriesGroups nên bản production không sinh trang cho bài nháp.
+export async function getStaticPaths() {
+  const groups = await loadSeriesGroups();
+  return groups.flatMap((group) =>
+    group.articles
+      .filter((article) => article.url.startsWith('/bai-viet/'))
+      .map((article) => {
+        const [, , series, slug] = article.url.split('/');
+        return { params: { series, slug }, props: { article, group } };
+      }),
+  );
+}
+
+const { article, group } = Astro.props as { article: ArticleSummary; group: SeriesGroup };
+const entry = await getEntry('articles', `${Astro.params.series}/${Astro.params.slug}`);
+if (!entry) throw new Error(`Không thấy nội dung của ${article.url}`);
+const { Content, headings } = await render(entry);
+---
+<ArticlePage article={article} group={group} headings={headings} ogImage={entry.data.ogImage}>
+  <Content />
+</ArticlePage>

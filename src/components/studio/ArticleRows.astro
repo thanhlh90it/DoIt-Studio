@@ -1,0 +1,20 @@
+---
+import type { ArticleSummary } from '../../lib/articles.ts';
+
+interface Props {
+  articles: ArticleSummary[];
+  heading?: 'h2' | 'h3';
+}
+const { articles, heading: Heading = 'h3' } = Astro.props;
+---
+<ol class="rows">
+  {articles.map((article) => (
+    <li>
+      <a href={article.url}>
+        <Heading>{article.title}</Heading>
+        <p>{article.draft && <span class="draft">Bản nháp</span>}{article.description}</p>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+      </a>
+    </li>
+  ))}
+</ol>

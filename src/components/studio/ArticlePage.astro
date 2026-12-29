@@ -1,0 +1,71 @@
+---
+// Khung chung cho bài mới (/bai-viet/...) và ba bài cũ (/philosophy/...).
+import type { MarkdownHeading } from 'astro';
+import { AUTHOR } from '../../config/studio';
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import { neighbors, type ArticleSummary, type SeriesGroup } from '../../lib/articles.ts';
+import { getArticleSchema } from '../../utils/seoSchemas';
+
+interface Props {
+  article: ArticleSummary;
+  group: SeriesGroup;
+  headings: MarkdownHeading[];
+  ogImage?: string;
+}
+const { article, group, headings, ogImage } = Astro.props;
+const { prev, next } = neighbors(group.articles, article.url);
+const toc = headings.filter((heading) => heading.depth === 2);
+const date = article.date.split('-').reverse().join('/');
+
+const schema = getArticleSchema({
+  title: article.title,
+  description: article.description,
+  url: new URL(article.url, Astro.site).href,
+  datePublished: article.date,
+  author: AUTHOR,
+  image: ogImage && new URL(ogImage, Astro.site).href,
+});
+---
+<StudioLayout
+  title={article.title}
+  description={article.description}
+  ogType="article"
+  ogImage={ogImage}
+  publishedTime={article.date}
+  schema={schema}
+>
+  <article class="wrap article">
+    <header class="article-head">
+      <p class="crumb"><a href={`/bai-viet/${group.series.slug}/`}>{group.series.title}</a></p>
+      <h1>{article.title}</h1>
+      <p class="lead">{article.description}</p>
+      <p class="meta">
+        {article.draft && <span class="draft">Bản nháp</span>}
+        <span>{AUTHOR}</span>
+        <time datetime={article.date}>{date}</time>
+        <span>{article.readTime}</span>
+      </p>
+    </header>
+    {toc.length > 1 && (
+      <nav class="toc" aria-labelledby="muc-luc">
+        <h2 id="muc-luc">Trong bài này</h2>
+        <ol>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>
+      </nav>
+    )}
+    <div class="prose"><slot /></div>
+  </article>
+
+  <div class="wrap section article-end">
+    {(prev || next) && (
+      <nav class="siblings" aria-label="Bài khác trong series">
+        {prev && <a href={prev.url} rel="prev"><span>Bài trước</span>{prev.title}</a>}
+        {next && <a href={next.url} rel="next"><span>Bài sau</span>{next.title}</a>}
+      </nav>
+    )}
+    <aside class="invite">
+      <h2>Muốn thử với việc của bạn?</h2>
+      <p>Kể cho mình một việc đang tốn thời gian, mình chỉ bạn cách làm cùng AI.</p>
+      <a class="btn" href="/coaching/">Xem coaching AI</a>
+    </aside>
+  </div>
+</StudioLayout>

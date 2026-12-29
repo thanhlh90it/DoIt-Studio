@@ -1,0 +1,23 @@
+---
+import ArticleRows from '../../components/studio/ArticleRows.astro';
+import StudioLayout from '../../layouts/StudioLayout.astro';
+import { loadSeriesGroups } from '../../lib/articles-source';
+
+const groups = await loadSeriesGroups();
+---
+<StudioLayout
+  title="Bài viết về ứng dụng AI"
+  description="Các series bài viết của DoIT Studio về dùng AI trong công việc và đời sống, và góc kỹ thuật cho người làm phần mềm."
+>
+  <div class="wrap page-head">
+    <h1>Đọc một bài, làm thử một việc</h1>
+    <p class="lead">Các bài viết xếp theo series, đọc lần lượt từ trên xuống.</p>
+  </div>
+  {groups.map(({ series, articles }) => (
+    <section class="wrap series-block">
+      <h2><a href={`/bai-viet/${series.slug}/`}>{series.title}</a></h2>
+      <p class="lead">{series.description}</p>
+      <ArticleRows articles={articles} />
+    </section>
+  ))}
+</StudioLayout>

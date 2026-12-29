@@ -1,0 +1,26 @@
+---
+import ArticleRows from '../../../components/studio/ArticleRows.astro';
+import StudioLayout from '../../../layouts/StudioLayout.astro';
+import type { SeriesGroup } from '../../../lib/articles.ts';
+import { loadSeriesGroups } from '../../../lib/articles-source';
+
+export async function getStaticPaths() {
+  const groups = await loadSeriesGroups();
+  return groups.map((group) => ({ params: { series: group.series.slug }, props: { group } }));
+}
+
+const { group } = Astro.props as { group: SeriesGroup };
+---
+<StudioLayout
+  title={group.series.title}
+  description={`${group.series.description} Series ${group.articles.length} bài viết của Thành Lê, DoIT Studio.`}
+>
+  <div class="wrap page-head">
+    <p class="crumb"><a href="/bai-viet/">Tất cả bài viết</a></p>
+    <h1>{group.series.title}</h1>
+    <p class="lead">{group.series.description}</p>
+  </div>
+  <div class="wrap section-end">
+    <ArticleRows articles={group.articles} heading="h2" />
+  </div>
+</StudioLayout>

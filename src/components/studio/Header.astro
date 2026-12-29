@@ -2,7 +2,8 @@
 import { NAV } from '../../config/studio';
 import Logo from './Logo.astro';
 
-const path = Astro.url.pathname;
+// Ba bài cũ ở /philosophy cũng thuộc mục Bài viết.
+const path = Astro.url.pathname.replace(/^\/philosophy\//, '/bai-viet/');
 ---
 <header class="site-header wrap">
   <Logo />
