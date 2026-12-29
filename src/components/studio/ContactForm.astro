@@ -1,0 +1,83 @@
+---
+import { CONTACT_EMAIL, PINGSELL_WIDGET_KEY } from '../../config/studio';
+import { LIMITS } from '../../lib/contact/lead.ts';
+
+interface Props {
+  /** `full`: ba trường hiện sẵn. `hero`: chỉ hiện ô kể việc, bấm gửi mới hỏi tên và liên hệ. */
+  variant: 'hero' | 'full';
+}
+const { variant } = Astro.props;
+const id = (name: string) => `${variant}-${name}`;
+---
+{PINGSELL_WIDGET_KEY ? (
+  <form class={`contact-form contact-${variant}`} data-contact-form={variant} novalidate>
+    <div class="fields">
+      <div class="field field-need">
+        <label for={id('need')}>Bạn muốn AI giúp việc gì?</label>
+        <textarea
+          id={id('need')}
+          name="need"
+          rows={variant === 'hero' ? 2 : 4}
+          maxlength={LIMITS.need}
+          aria-describedby={id('need-error')}
+        ></textarea>
+        <p class="field-error" id={id('need-error')} hidden>Bạn kể một việc nhé.</p>
+      </div>
+      <div class="field-pair" data-who hidden={variant === 'hero'}>
+        <div class="field">
+          <label for={id('name')}>Tên của bạn</label>
+          <input
+            id={id('name')}
+            name="name"
+            type="text"
+            maxlength={LIMITS.name}
+            autocomplete="name"
+            aria-describedby={id('name-error')}
+          />
+          <p class="field-error" id={id('name-error')} hidden>Bạn cho mình biết tên nhé.</p>
+        </div>
+        <div class="field">
+          <label for={id('contact')}>Số Zalo hoặc email</label>
+          <input
+            id={id('contact')}
+            name="contact"
+            type="text"
+            maxlength="254"
+            autocomplete="tel"
+            autocapitalize="none"
+            spellcheck="false"
+            aria-describedby={id('contact-error')}
+          />
+          <p class="field-error" id={id('contact-error')} hidden>Bạn kiểm tra lại số Zalo hoặc email nhé.</p>
+        </div>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label for={id('website')}>Để trống ô này</label>
+        <input id={id('website')} name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      {/* Khoá sẵn cho tới khi script chạy, để trình duyệt không tự gửi form lên thanh địa chỉ. */}
+      <button class="btn" type="submit" disabled>Gửi cho Thành</button>
+    </div>
+    <div class="form-status" role="status" tabindex="-1">
+      <p data-message="error" hidden>
+        Chưa gửi được. Bạn bấm Thử lại, hoặc viết cho mình qua <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      </p>
+      <p data-message="sent" hidden></p>
+    </div>
+    <p class="form-note">
+      Thông tin chỉ dùng để mình liên hệ lại với bạn. <a href="/quyen-rieng-tu/">Xem quyền riêng tư</a>
+    </p>
+    <noscript>
+      <p class="form-note">Form cần JavaScript. Bạn viết cho mình qua <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> nhé.</p>
+    </noscript>
+  </form>
+) : (
+  <div class={`contact-form contact-${variant}`}>
+    <p>Bạn kể việc muốn AI giúp qua email này nhé.</p>
+    <a class="btn" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+  </div>
+)}
+
+<script>
+  import '../../scripts/contact-form.ts';
+</script>

@@ -1,0 +1,118 @@
+---
+import ContactForm from '../components/studio/ContactForm.astro';
+import StudioLayout from '../layouts/StudioLayout.astro';
+import { getCoachingServiceSchema } from '../utils/seoSchemas';
+
+const groups = [
+  {
+    name: 'Người đi làm',
+    examples: [
+      'Gom số liệu và viết báo cáo tuần',
+      'Tóm tắt cuộc họp thành danh sách việc cần làm',
+      'Soạn email khó nói cho gọn và lịch sự',
+    ],
+  },
+  {
+    name: 'Chủ kinh doanh',
+    examples: [
+      'Soạn sẵn câu trả lời cho những câu khách hỏi mỗi ngày',
+      'Viết mô tả sản phẩm và bài đăng bán hàng',
+      'Đọc đánh giá của khách để biết nên sửa gì trước',
+    ],
+  },
+  {
+    name: 'Sinh viên',
+    examples: [
+      'Lên dàn ý bài luận và tìm chỗ lập luận còn yếu',
+      'Biến giáo trình dài thành câu hỏi ôn tập',
+      'Tập trả lời phỏng vấn xin thực tập',
+    ],
+  },
+  {
+    name: 'Gia đình',
+    examples: [
+      'Kèm con học: giải thích lại bài theo cách con dễ hiểu',
+      'Lên thực đơn cả tuần và danh sách đi chợ',
+      'Lên lịch chuyến đi chơi vừa túi tiền',
+    ],
+  },
+];
+---
+<StudioLayout
+  title="Coaching ứng dụng AI"
+  description="Học dùng AI bằng chính việc của bạn cùng Thành Lê, DoIT Studio. Cho người đi làm, chủ kinh doanh, sinh viên và gia đình, không cần biết công nghệ."
+  schema={getCoachingServiceSchema()}
+>
+  <div class="wrap page-head">
+    <h1>Học dùng AI bằng chính việc của bạn</h1>
+    <p class="lead">Bạn mang tới một việc đang tốn thời gian. Mình chỉ bạn cách giao việc đó cho AI, kiểm tra lại kết quả, rồi tự làm được ở những lần sau.</p>
+    <div class="actions">
+      <a class="btn" href="#lien-he">Liên hệ tư vấn</a>
+      <a class="text-link" href="#lien-he" data-open-chat>Chat hỏi thử</a>
+    </div>
+  </div>
+
+  <section class="wrap section">
+    <h2>AI giúp được gì cho bạn</h2>
+    <div class="who-grid">
+      {groups.map((group) => (
+        <div>
+          <h3>{group.name}</h3>
+          <ul>{group.examples.map((example) => <li>{example}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="also">
+      <p><strong>Đội nhóm và công ty:</strong> mình nhận training theo việc thật của cả nhóm.</p>
+      <p><strong>Dân IT:</strong> mình cũng nhận coaching dùng AI khi lập trình.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <h2>Bắt đầu thế nào</h2>
+      <ol class="steps">
+        <li><h3>Bạn kể việc của mình</h3><p>Qua form bên dưới hoặc khung chat. Kể càng cụ thể càng tốt.</p></li>
+        <li><h3>Mình nhắn lại</h3><p>Mình hỏi thêm để hiểu bạn cần gì và đang dùng công cụ nào.</p></li>
+        <li><h3>Mình và bạn chốt cách học</h3><p>Nội dung và cách học được thống nhất trước khi bắt đầu.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <h2>Ai hướng dẫn bạn</h2>
+    <div>
+      <p>Mình là Thành Lê, người làm DoIT Studio. Mình đã tự làm và phát hành bảy ứng dụng trên App Store và Google Play, cùng vài game chơi ngay trên web.</p>
+      <p>Mình chỉ bạn cả cách giao việc lẫn cách kiểm tra lại, vì AI vẫn có lúc sai.</p>
+      <p><a class="text-link" href="/apps/">Xem các sản phẩm</a></p>
+    </div>
+  </section>
+
+  <section class="wrap section split">
+    <h2>Câu hỏi thường gặp</h2>
+    <div class="faq">
+      <details>
+        <summary>Mình không rành công nghệ, có học được không?</summary>
+        <p>Được. Nếu bạn nhắn tin và gõ được văn bản thì bạn dùng được AI. Mình đi từ việc của bạn, không đi từ thuật ngữ.</p>
+      </details>
+      <details>
+        <summary>Cần chuẩn bị gì?</summary>
+        <p>Một máy tính hoặc điện thoại có mạng, và một việc bạn muốn làm nhanh hơn. Chưa có tài khoản AI nào cũng không sao.</p>
+      </details>
+      <details>
+        <summary>Học phí thế nào?</summary>
+        <p>Tuỳ nhu cầu của bạn, liên hệ để mình tư vấn.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="contact-section" id="lien-he">
+    <div class="wrap section">
+      <div>
+        <h2>Kể mình nghe việc của bạn</h2>
+        <p class="lead">Bạn để lại số Zalo hoặc email, mình đọc rồi nhắn lại để hiểu thêm.</p>
+      </div>
+      <ContactForm variant="full" />
+    </div>
+  </section>
+</StudioLayout>

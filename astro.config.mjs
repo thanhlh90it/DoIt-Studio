@@ -61,6 +61,8 @@ export default defineConfig({
   base: '/',
   output: 'static',
   outDir: process.env.DOIT_OUT_DIR ?? './dist',
+  // Bản build phụ dùng cache riêng để chạy song song với bản chính.
+  cacheDir: process.env.DOIT_OUT_DIR ? './node_modules/.astro-alt' : './node_modules/.astro',
   fonts: [
     {
       name: 'Lexend',

@@ -40,13 +40,20 @@ export async function startSite(dir: string): Promise<{ url: string; close(): Pr
 
 export const launch = (): Promise<Browser> => chromium.launch({ channel: 'chrome' });
 
-/** Trang mới, mọi request ra ngoài site bị chặn và ghi lại trong `external`. */
+/**
+ * Trang mới, mọi request ra ngoài site bị chặn và ghi lại trong `external`.
+ * Mặc định giảm chuyển động để khỏi chờ cuộn mượt sau mỗi cú bấm.
+ */
 export async function openPage(
   browser: Browser,
   site: string,
   options: BrowserContextOptions = {},
 ): Promise<{ page: Page; external: string[] }> {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: 'reduce',
+    ...options,
+  });
   context.setDefaultTimeout(5_000);
   const page = await context.newPage();
   const external: string[] = [];

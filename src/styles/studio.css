@@ -521,6 +521,209 @@ textarea {
   }
 }
 
+/* Form liên hệ */
+.contact-form {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 30px 60px -36px rgb(24 78 150 / 0.5);
+  text-align: left;
+}
+.contact-form .fields {
+  display: grid;
+  gap: 18px;
+}
+.contact-form [hidden] {
+  display: none;
+}
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.contact-form :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 16px;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background: #eef6fe;
+  transition: border-color 0.2s;
+}
+.contact-form textarea {
+  resize: vertical;
+}
+.contact-form :is(input, textarea):focus {
+  border-color: var(--brand);
+  outline: 2px solid var(--brand);
+  outline-offset: 0;
+  border-radius: 16px;
+}
+.contact-form [aria-invalid] {
+  border-color: var(--error);
+}
+.field-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+@media (max-width: 560px) {
+  .field-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.field-error {
+  margin-top: 6px;
+  color: var(--error);
+  font-size: 0.9375rem;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.form-status {
+  outline: none;
+}
+.form-status [data-message='error'] {
+  margin-top: 14px;
+  color: var(--error);
+}
+.form-status a,
+.form-note a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.form-note {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.contact-form[data-state='sent'] :is(.fields, .form-note) {
+  display: none;
+}
+.form-status [data-message='sent'] {
+  font: 600 1.375rem/1.45 var(--display);
+}
+.contact-form > .btn {
+  margin-top: 18px;
+}
+.contact-section {
+  background: linear-gradient(180deg, #fff, #cde8ff);
+}
+.contact-section .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+/* Coaching */
+.who-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px clamp(32px, 6vw, 88px);
+  margin-top: 36px;
+}
+.who-grid h3 {
+  font-size: 1.5rem;
+}
+.who-grid li {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+}
+.who-grid li:last-child {
+  border-bottom: 0;
+}
+.also {
+  display: grid;
+  gap: 10px;
+  max-width: 44rem;
+  margin-top: 28px;
+  color: var(--ink-soft);
+}
+.also strong {
+  color: var(--ink);
+}
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px clamp(24px, 4vw, 56px);
+  margin-top: 36px;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+}
+.steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 8px;
+  color: var(--brand);
+  font: 600 2.5rem/1.1 var(--display);
+}
+.steps p {
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+.band {
+  background: var(--tint);
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 28px clamp(28px, 5vw, 72px);
+}
+.split > div > p {
+  color: var(--ink-soft);
+}
+.split > div > * + p {
+  margin-top: 1em;
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 20px;
+  font: 600 1.1875rem/1.4 var(--display);
+  letter-spacing: -0.015em;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: solid var(--brand);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  transition: transform 0.25s var(--ease);
+}
+.faq [open] summary::after {
+  transform: rotate(-135deg);
+}
+.faq details p {
+  padding-bottom: 22px;
+  color: var(--ink-soft);
+}
+@media (max-width: 820px) {
+  .who-grid,
+  .steps,
+  .split,
+  .contact-section .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Văn bản dài: bài viết, trang quyền riêng tư */
 .prose {
   max-width: 44rem;

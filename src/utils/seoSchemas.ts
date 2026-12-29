@@ -149,6 +149,22 @@ export function getCourseAndServiceSchema() {
   ];
 }
 
+export function getCoachingServiceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Coaching ứng dụng AI vào công việc và đời sống",
+    "serviceType": "Coaching và training ứng dụng AI",
+    "description": "Hướng dẫn dùng AI bằng chính việc của người học, dành cho người đi làm, chủ kinh doanh, sinh viên và gia đình.",
+    "url": "https://doitstudio.tech/coaching/",
+    "provider": {
+      "@type": "Organization",
+      "name": "DoIT Studio",
+      "url": "https://doitstudio.tech"
+    }
+  };
+}
+
 export function getArticleSchema(article: ArticleSchemaOptions) {
   return {
     "@context": "https://schema.org",
