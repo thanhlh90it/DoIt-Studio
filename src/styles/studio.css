@@ -803,6 +803,9 @@ textarea {
 .split > div > * + p {
   margin-top: 1em;
 }
+.split .next-topic {
+  margin-top: 36px;
+}
 .faq details {
   border-bottom: 1px solid var(--line);
 }

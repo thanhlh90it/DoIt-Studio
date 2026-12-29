@@ -110,46 +110,6 @@ export function getSoftwareAppSchema(app: AppSchemaOptions) {
   };
 }
 
-export function getCourseAndServiceSchema() {
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Thành Lê",
-      "jobTitle": "Founder & Principal Engineer",
-      "url": "https://doitstudio.tech/profile",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "DoIT-Studio",
-        "url": "https://doitstudio.tech"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Course",
-      "name": "IT & AI Coaching 1-on-1: AI-Augmented Developer Workflows",
-      "description": "Đào tạo kỹ sư phần mềm làm chủ AI-assisted coding (Cursor, Claude, Gemini, Antigravity), tư duy kiến trúc và nhân bản năng suất thực tế.",
-      "provider": {
-        "@type": "Organization",
-        "name": "DoIT-Studio",
-        "sameAs": "https://doitstudio.tech"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      "name": "Tư Vấn Kiến Trúc & Phát Triển Phần Mềm May Đo Cho SME",
-      "provider": {
-        "@type": "Organization",
-        "name": "DoIT-Studio",
-        "url": "https://doitstudio.tech"
-      },
-      "serviceType": "Software Development & Architecture Consultation",
-      "description": "Tư vấn kiến trúc công nghệ, phát triển web/app theo đơn đặt hàng và tự động hóa quy trình nghiệp vụ nội bộ."
-    }
-  ];
-}
-
 export function getCoachingServiceSchema() {
   return {
     "@context": "https://schema.org",
