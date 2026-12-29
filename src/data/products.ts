@@ -4,6 +4,7 @@ export interface Product {
   icon: string;
   tagline: string;
   description: string;
+  featured?: boolean;
   /** `applicationCategory` trong schema SoftwareApplication. */
   category: string;
   stores: { label: string; url: string }[];
@@ -19,6 +20,7 @@ const googlePlay = (id: string, label = 'Google Play') => ({
 export const products: Product[] = [
   {
     name: 'Pledgo',
+    featured: true,
     href: '/pledgo/',
     icon: '/pledgo/assets/brand/app-icon.svg',
     tagline: 'Mục tiêu và thói quen 365 ngày',
@@ -29,6 +31,7 @@ export const products: Product[] = [
   },
   {
     name: 'Tevy',
+    featured: true,
     href: '/tevy/',
     icon: '/tevy/assets/tevy-app-icon.svg',
     tagline: 'Quản lý giờ xem TV của bé',
@@ -42,6 +45,7 @@ export const products: Product[] = [
   },
   {
     name: 'NhàTa',
+    featured: true,
     href: '/nhata/',
     icon: '/nhata/icons/app-icon.svg',
     tagline: 'Việc nhà, lịch, sức khoẻ cả nhà',
