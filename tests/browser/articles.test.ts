@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import type { Browser } from 'playwright-core';
 import { launch, openPage, startSite } from './helpers.ts';
@@ -16,10 +17,11 @@ after(async () => {
 
 const PATH = '/bai-viet/bat-dau-voi-ai/giao-viec-cho-ai/';
 
-test('bản xem thử hiện bài nháp kèm nhãn, có bài trước và bài sau', async () => {
+test('nhãn Bản nháp khớp với trạng thái của bài, có bài trước và bài sau', async () => {
   const { page } = await openPage(browser, site.url);
   await page.goto(site.url + PATH);
-  assert.ok(await page.getByText('Bản nháp', { exact: true }).isVisible());
+  const source = readFileSync('src/content/articles/bat-dau-voi-ai/giao-viec-cho-ai.mdx', 'utf8');
+  assert.equal(await page.getByText('Bản nháp', { exact: true }).isVisible(), /^draft:\s*true/m.test(source));
   assert.ok(await page.locator('a[rel=prev]').isVisible());
   assert.ok(await page.locator('a[rel=next]').isVisible());
 });
