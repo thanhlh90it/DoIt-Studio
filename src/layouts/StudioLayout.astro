@@ -16,9 +16,10 @@ interface Props {
   ogType?: 'website' | 'article';
   publishedTime?: string;
   schema?: Record<string, any> | Array<Record<string, any>>;
+  thirdPartyScripts?: boolean;
 }
 
-const { title, description, ogImage = '/studio/og.jpg', ogType, publishedTime, schema } = Astro.props;
+const { title, description, ogImage = '/studio/og.jpg', ogType, publishedTime, schema, thirdPartyScripts = true } = Astro.props;
 ---
 <!doctype html>
 <html lang="vi">
@@ -38,9 +39,11 @@ const { title, description, ogImage = '/studio/og.jpg', ogType, publishedTime, s
       ogType={ogType}
       publishedTime={publishedTime}
       noindex={IS_PREVIEW}
+      analytics={thirdPartyScripts}
     />
     {schema && <StructuredData schema={schema} />}
-    <AdSense />
+    <slot name="head" />
+    {thirdPartyScripts && <AdSense />}
   </head>
   <body>
     <a class="skip" href="#noi-dung">Tới nội dung chính</a>
@@ -48,6 +51,6 @@ const { title, description, ogImage = '/studio/og.jpg', ogType, publishedTime, s
     <Header />
     <main id="noi-dung"><slot /></main>
     <Footer />
-    <ChatWidget />
+    {thirdPartyScripts && <ChatWidget />}
   </body>
 </html>

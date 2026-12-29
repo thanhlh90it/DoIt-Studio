@@ -12,6 +12,7 @@ export interface Props {
   author?: string;
   keywords?: string;
   noindex?: boolean;
+  analytics?: boolean;
 }
 
 const {
@@ -27,6 +28,7 @@ const {
   author = "Justin Le",
   keywords,
   noindex = false,
+  analytics = true,
 } = Astro.props;
 
 const siteUrl = Astro.site ? Astro.site.origin : "https://doitstudio.tech";
@@ -75,7 +77,7 @@ const ogImageURL = ogImage.startsWith("http") ? ogImage : new URL(normalizedOgIm
 <meta name="twitter:image" content={ogImageURL} />
 
 <!-- Google Analytics 4 (Only loaded in Production) -->
-{import.meta.env.PROD && import.meta.env.PUBLIC_PREVIEW !== 'true' && (
+{analytics && import.meta.env.PROD && import.meta.env.PUBLIC_PREVIEW !== 'true' && (
   <>
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-64YJ3QLMEM"></script>
     <script is:inline>

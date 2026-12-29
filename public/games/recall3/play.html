@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Recall3: a 3-minute memory puzzle every day</title>
+    <meta
+      name="description"
+      content="A memory game that fits in three minutes a day. One new puzzle every day, the same one for everyone. No ads, no account, no data collection."
+    />
+    <meta name="theme-color" content="#1E1C49" />
+    <meta name="robots" content="noindex" />
+    <meta name="apple-mobile-web-app-title" content="Recall3" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="preload" href="fonts/inter-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=ff7d0d2f" />
+    <script src="game.js?v=ff7d0d2f" defer></script>
+  </head>
+  <body>
+    <img id="wait" src="icons/icon-192.png" width="96" height="96" alt="" />
+    <main>
+      <canvas id="game" aria-hidden="true"></canvas>
+      <div id="keys"></div>
+    </main>
+    <div id="safe"></div>
+    <noscript><p>Recall3 needs JavaScript. Please turn it on. / Recall3 cần JavaScript, bạn hãy bật lên nhé.</p></noscript>
+  </body>
+</html>

@@ -23,6 +23,7 @@ const PATHS = [
   '/philosophy/ky-nghe-zero-bloat-tu-duy-phan-mem-toi-gian/',
   '/apps/',
   '/games/',
+  '/games/recall3/',
   '/profile/',
   '/quyen-rieng-tu/',
 ];
