@@ -100,7 +100,7 @@ export const landingCopy = {
     ],
     closing: 'Bắt đầu với một lời cam kết.',
     closingBody: 'Chọn một thói quen, một mục tiêu năm hoặc một thử thách cùng bạn bè.',
-    footer: { apps: 'Ứng dụng', privacy: 'Quyền riêng tư', terms: 'Điều khoản', contact: 'Liên hệ' },
+    footer: { apps: 'Ứng dụng', coaching: 'Coaching AI', privacy: 'Quyền riêng tư', terms: 'Điều khoản', contact: 'Liên hệ' },
     breadcrumbs: ['Trang chủ', 'Ứng dụng'],
   },
   en: {
@@ -192,7 +192,7 @@ export const landingCopy = {
     ],
     closing: 'Start with one pledge.',
     closingBody: 'Choose a habit, a yearly goal or a challenge to take on with friends.',
-    footer: { apps: 'Apps', privacy: 'Privacy', terms: 'Terms', contact: 'Contact' },
+    footer: { apps: 'Apps', coaching: 'AI coaching (in Vietnamese)', privacy: 'Privacy', terms: 'Terms', contact: 'Contact' },
     breadcrumbs: ['Home', 'Apps'],
   },
 } as const;

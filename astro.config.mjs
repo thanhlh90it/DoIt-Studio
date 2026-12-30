@@ -58,6 +58,20 @@ const EXCLUDED_SITEMAP_ROUTES = [
 // Trang chuyển hướng mà các trang con vẫn phải nằm trong sitemap, nên chỉ so khớp chính xác
 const EXCLUDED_SITEMAP_EXACT = ['/philosophy', '/about'];
 
+/** Ngày ghi trong từng bài viết, theo URL. Trang khác không có ngày đáng tin nên sitemap để trống. */
+function articleDates() {
+  const dates = new Map();
+  for (const [dir, base] of [['src/content/articles', '/bai-viet/'], ['src/content/philosophy', '/philosophy/']]) {
+    for (const file of fs.readdirSync(dir, { recursive: true, encoding: 'utf8' })) {
+      if (!/\.mdx?$/.test(file)) continue;
+      const date = fs.readFileSync(path.join(dir, file), 'utf8').match(/^date:\s*"(\d{4}-\d{2}-\d{2})"/m)?.[1];
+      if (date) dates.set(`${base}${file.replace(/\.mdx?$/, '')}/`, date);
+    }
+  }
+  return dates;
+}
+const ARTICLE_DATES = articleDates();
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://doitstudio.tech',
@@ -97,6 +111,10 @@ export default defineConfig({
         } catch {
           return !EXCLUDED_SITEMAP_ROUTES.some((excluded) => page.includes(excluded));
         }
+      },
+      serialize: (item) => {
+        const date = ARTICLE_DATES.get(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date } : item;
       },
     }),
     sitemapXmlAlias(),
