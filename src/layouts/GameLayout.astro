@@ -1,0 +1,161 @@
+---
+import GameCard from '../components/studio/GameCard.astro';
+import ProductGrid from '../components/studio/ProductGrid.astro';
+import { games } from '../data/games';
+import { getBreadcrumbSchema } from '../utils/seoSchemas';
+import StudioLayout from './StudioLayout.astro';
+
+interface Props {
+  /** `intro` của game trong `src/data/games.ts`. Ảnh chia sẻ nằm ở `/studio<path>og.jpg`. */
+  path: string;
+  title: string;
+  description: string;
+  /** Mã ngôn ngữ của game. Có `en` thì hiện link tới bản tiếng Anh ở `<url>en/`. */
+  languages: string[];
+  lead: string;
+  motto?: string;
+  hero: { src: string; alt: string; width: number; height: number };
+  controls: {
+    heading: string;
+    /** Ảnh chụp dọc trên điện thoại, 780 × 1560. */
+    phone: { src: string; alt: string };
+    topics: { title: string; text: string }[];
+  };
+}
+const { path, title, description, languages, lead, motto, hero, controls } = Astro.props;
+
+const game = games.find(({ intro }) => intro === path);
+if (!game) throw new Error(`Chưa có game nào trong src/data/games.ts với intro "${path}"`);
+const otherGames = games.filter((other) => other !== game);
+const ogImage = `/studio${path}og.jpg`;
+---
+<StudioLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  schema={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'VideoGame',
+      name: game.name,
+      description,
+      url: `https://doitstudio.tech${path}`,
+      image: `https://doitstudio.tech${ogImage}`,
+      inLanguage: languages,
+      gamePlatform: 'Web browser',
+      playMode: 'SinglePlayer',
+      isAccessibleForFree: true,
+      publisher: { '@type': 'Organization', name: 'DoIT Studio', url: 'https://doitstudio.tech' },
+    },
+    getBreadcrumbSchema([
+      { name: 'Game', url: 'https://doitstudio.tech/games/' },
+      { name: game.name, url: `https://doitstudio.tech${path}` },
+    ]),
+  ]}
+>
+  <div class="wrap page-head intro">
+    <div>
+      <h1>{game.name}</h1>
+      <p class="lead">{lead}</p>
+      {motto && <p class="motto" lang="en">{motto}</p>}
+      <p class="actions">
+        <a class="btn" href={game.url} target="_blank" rel="noopener">Chơi ngay</a>
+        {languages.includes('en') && (
+          <a class="text-link" href={`${game.url}en/`} target="_blank" rel="noopener" lang="en">Play now in English</a>
+        )}
+      </p>
+      <p class="note">Miễn phí, mở trình duyệt là chơi, trên cả điện thoại và máy tính.</p>
+    </div>
+    <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} fetchpriority="high" />
+  </div>
+
+  <slot />
+
+  <section class="band">
+    <div class="wrap section controls">
+      <img src={controls.phone.src} alt={controls.phone.alt} width="780" height="1560" loading="lazy" />
+      <div>
+        <h2>{controls.heading}</h2>
+        {controls.topics.map((topic) => (
+          <Fragment>
+            <h3>{topic.title}</h3>
+            <p>{topic.text}</p>
+          </Fragment>
+        ))}
+        <p class="actions"><a class="btn" href={game.url} target="_blank" rel="noopener">Chơi ngay</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <h2>Chơi thêm game khác</h2>
+    <div class="game-grid other-games">{otherGames.map((other) => <GameCard game={other} />)}</div>
+  </section>
+
+  <section class="wrap section-end">
+    <h2>Ứng dụng của DoIT Studio</h2>
+    <ProductGrid variant="compact" />
+    <p class="actions"><a class="text-link" href="/apps/">Xem chi tiết từng ứng dụng</a></p>
+  </section>
+</StudioLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .intro img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+  }
+  .intro .motto {
+    margin-top: 4px;
+    color: #365078;
+  }
+  .note {
+    margin-top: 18px;
+    color: #365078;
+    font-size: 0.9375rem;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: clamp(28px, 7vw, 104px);
+    align-items: center;
+  }
+  .controls img {
+    width: 100%;
+    height: auto;
+    border-radius: 32px;
+  }
+  .controls h3 {
+    margin-top: 28px;
+  }
+  .controls div > p {
+    max-width: 34em;
+    margin-top: 6px;
+    color: var(--ink-soft);
+  }
+  .controls div > .actions {
+    margin-top: 32px;
+  }
+
+  @media (min-width: 900px) {
+    .other-games {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .intro,
+    .controls {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .controls img {
+      max-width: 220px;
+    }
+  }
+</style>

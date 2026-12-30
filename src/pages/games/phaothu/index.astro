@@ -1,0 +1,64 @@
+---
+import GameSteps from '../../../components/studio/GameSteps.astro';
+import GameLayout from '../../../layouts/GameLayout.astro';
+
+const IMAGES = '/studio/games/phaothu';
+---
+<GameLayout
+  path="/games/phaothu/"
+  title="Pháo Thủ Đảo AR, game bắn máy bay 3D"
+  description="Chơi Pháo Thủ Đảo AR miễn phí trên trình duyệt: xoay nòng pháo, bắn đón đầu máy bay và chặn bom. Ngắm bằng camera điện thoại hoặc chơi trên máy tính."
+  languages={['vi']}
+  lead="Máy bay địch vào từ mọi hướng. Xoay nòng pháo, bắn đón đầu và chặn bom trước khi chúng chạm đảo."
+  hero={{
+    src: `${IMAGES}/ban-ha.webp`,
+    alt: 'Pháo 20mm trên đảo vừa bắn hạ một tiêm kích, được cộng 120 điểm',
+    width: 1200,
+    height: 750,
+  }}
+  controls={{
+    heading: 'Xoay người là ngắm được',
+    phone: {
+      src: `${IMAGES}/dien-thoai.webp`,
+      alt: 'Pháo Thủ Đảo AR trên màn hình điện thoại dọc, nút BẮN ở góc dưới bên phải',
+    },
+    topics: [
+      {
+        title: 'Trên điện thoại',
+        text: 'Bật Camera AR để thấy máy bay lao tới ngay trên bầu trời chỗ bạn đứng: xoay người và ngẩng máy để ngắm, giữ nút BẮN để bắn liên thanh. Không muốn dùng camera thì chọn Mô phỏng 360° và vuốt để ngắm.',
+      },
+      {
+        title: 'Trên máy tính',
+        text: 'Dùng chuột, phím W A S D hoặc phím mũi tên để xoay nòng. Space hoặc chuột trái để bắn, Shift hoặc chuột phải để mở ống ngắm, phím 1, 2, 3 để đổi pháo.',
+      },
+      {
+        title: 'Về camera',
+        text: 'Hình từ camera chỉ hiện trên màn hình của bạn. Game không gửi đi đâu.',
+      },
+    ],
+  }}
+>
+  <GameSteps
+    heading="Ba điều giúp bạn giữ đảo"
+    steps={[
+      {
+        title: 'Bắn đón đầu',
+        text: 'Đạn cần thời gian để bay tới nơi, nên đừng bắn vào thân máy bay. Đưa tâm vào vòng xanh phía trước nó rồi bắn. Mục tiêu ở xa thì mở ống ngắm cho dễ giữ tâm.',
+        src: `${IMAGES}/ban-don-dau.webp`,
+        alt: 'Tâm ngắm nằm trong vòng xanh phía trước một tiêm kích cách đảo 119 mét',
+      },
+      {
+        title: 'Chọn đúng pháo',
+        text: 'Súng 20mm bắn liên thanh, hợp với tiêm kích, nhưng giữ lâu thì nòng quá nhiệt. Đạn 40mm tự nổ khi tới gần, hợp với trực thăng và để chặn bom. Pháo 105mm nổ rộng nhưng nạp lâu, để dành cho máy bay ném bom.',
+        src: `${IMAGES}/chon-phao.webp`,
+        alt: 'Pháo 105mm vừa bắn nổ một máy bay ném bom, được cộng 300 điểm',
+      },
+      {
+        title: 'Chặn bom trước',
+        text: 'Nghe còi và thấy vòng đỏ là có bom hoặc tên lửa đang lao vào. Bắn nổ nó trước, rồi hãy quay lại máy bay. Hạ hết một đợt, bạn được hồi một phần máu.',
+        src: `${IMAGES}/chan-bom.webp`,
+        alt: 'Cảnh báo tên lửa đang tới, pháo 40mm ngắm vào vòng đỏ để bắn chặn',
+      },
+    ]}
+  />
+</GameLayout>

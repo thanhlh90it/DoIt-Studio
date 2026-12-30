@@ -4,7 +4,7 @@ import { page } from './helpers.ts';
 
 test('trang chủ đủ các phần', () => {
   const html = page('');
-  for (const t of ['Bạn muốn AI giúp việc gì?', 'data-product=', 'chibiworld.doitstudio.tech', 'phaothu.doitstudio.tech', 'id="lien-he"'])
+  for (const t of ['Bạn muốn AI giúp việc gì?', 'data-product=', '/games/chibiworld/', '/games/phaothu/', '/games/mochirain/', 'id="lien-he"'])
     assert.ok(html.includes(t), t);
   assert.equal(html.match(/data-product=/g)?.length, 7);
   assert.doesNotMatch(html, /SYS\.|CYBERNETIC|github\.com\/thanhle|Outsourcing/i);

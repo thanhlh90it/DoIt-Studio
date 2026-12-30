@@ -17,8 +17,8 @@ test('/games/ xếp Recall3 thứ ba, Mochi Rain thứ tư', () => {
   assert.deepEqual(
     cards.map(([, href, newTab]) => [href, Boolean(newTab)]),
     [
-      ['https://chibiworld.doitstudio.tech/', true],
-      ['https://phaothu.doitstudio.tech/', true],
+      ['/games/chibiworld/', false],
+      ['/games/phaothu/', false],
       ['/games/recall3/', true],
       ['/games/mochirain/', false],
     ],
@@ -26,21 +26,48 @@ test('/games/ xếp Recall3 thứ ba, Mochi Rain thứ tư', () => {
   assert.doesNotMatch(page('games'), /Sắp ra mắt|Shake Duel/);
 });
 
-test('trang Mochi Rain giải thích bằng ảnh, có nút chơi, dẫn sang game và ứng dụng khác', () => {
-  const html = page('games/mochirain');
-  assert.match(html, /<h1[^>]*>Mochi Rain<\/h1>/);
-  assert.match(html, /<a class="btn"[^>]*href="https:\/\/mochirain\.doitstudio\.tech\/"[^>]*>\s*Chơi ngay/);
-  assert.match(html, /href="https:\/\/mochirain\.doitstudio\.tech\/en\/"/);
-  for (const image of ['hung-mochi', 'giu-thap', 'nem-hop'])
-    assert.match(html, new RegExp(`<img src="/studio/games/mochirain/${image}\\.webp" alt="[^"]{20,}"`), image);
-  assert.match(html, /property="og:image" content="https:\/\/doitstudio\.tech\/studio\/games\/mochirain\/og\.jpg"/);
-  assert.deepEqual(
-    [...html.matchAll(/<a class="game-card" href="([^"]+)"/g)].map(([, href]) => href),
-    ['https://chibiworld.doitstudio.tech/', 'https://phaothu.doitstudio.tech/', '/games/recall3/'],
-  );
-  for (const href of LANDING_PAGES) assert.ok(html.includes(`href="${href}"`), href);
-  assert.match(readFileSync('dist/sitemap-0.xml', 'utf8'), /\/games\/mochirain\//);
-});
+const INTROS = [
+  {
+    path: 'games/chibiworld',
+    name: 'Khu Phố Chibi',
+    game: 'https://chibiworld.doitstudio.tech/',
+    english: true,
+    images: ['tiem-makeup', 'tiem-mochi', 'tiem-ma-hong', 'lo-mochi', 'tiem-do-hop'],
+  },
+  {
+    path: 'games/phaothu',
+    name: 'Pháo Thủ Đảo AR',
+    game: 'https://phaothu.doitstudio.tech/',
+    english: false,
+    images: ['ban-don-dau', 'chon-phao', 'chan-bom'],
+  },
+  {
+    path: 'games/mochirain',
+    name: 'Mochi Rain',
+    game: 'https://mochirain.doitstudio.tech/',
+    english: true,
+    images: ['hung-mochi', 'giu-thap', 'nem-hop'],
+  },
+];
+const CARDS = ['/games/chibiworld/', '/games/phaothu/', '/games/recall3/', '/games/mochirain/'];
+
+for (const { path, name, game, english, images } of INTROS)
+  test(`trang ${name} giải thích bằng ảnh, có nút chơi, dẫn sang game và ứng dụng khác`, () => {
+    const html = page(path);
+    assert.match(html, new RegExp(`<h1[^>]*>${name}</h1>`));
+    const play = [...html.matchAll(/<a class="btn"[^>]*href="([^"]+)"[^>]*>\s*Chơi ngay/g)].map(([, href]) => href);
+    assert.deepEqual(play, [game, game]);
+    assert.equal(html.includes(`href="${game}en/"`), english, 'bản tiếng Anh');
+    for (const image of images)
+      assert.match(html, new RegExp(`<img src="/studio/${path}/${image}\\.webp" alt="[^"]{20,}"`), image);
+    assert.ok(html.includes(`property="og:image" content="https://doitstudio.tech/studio/${path}/og.jpg"`), 'og:image');
+    assert.deepEqual(
+      [...html.matchAll(/<a class="game-card" href="([^"]+)"/g)].map(([, href]) => href),
+      CARDS.filter((href) => href !== `/${path}/`),
+    );
+    for (const href of LANDING_PAGES) assert.ok(html.includes(`href="${href}"`), href);
+    assert.ok(readFileSync('dist/sitemap-0.xml', 'utf8').includes(`https://doitstudio.tech/${path}/`), 'sitemap');
+  });
 
 test('Recall3 nằm giữa header và footer của DoIT Studio', () => {
   assert.match(page('games/recall3'), /<header\b[\s\S]*<iframe[^>]*src="\/games\/recall3\/play\.html"[\s\S]*<footer\b/);

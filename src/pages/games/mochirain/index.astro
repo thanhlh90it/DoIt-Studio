@@ -1,222 +1,66 @@
 ---
-import GameCard from '../../../components/studio/GameCard.astro';
-import ProductGrid from '../../../components/studio/ProductGrid.astro';
-import { games } from '../../../data/games';
-import StudioLayout from '../../../layouts/StudioLayout.astro';
-import { getBreadcrumbSchema } from '../../../utils/seoSchemas';
+import GameSteps from '../../../components/studio/GameSteps.astro';
+import GameLayout from '../../../layouts/GameLayout.astro';
 
-const PAGE = '/games/mochirain/';
 const IMAGES = '/studio/games/mochirain';
-const game = games.find(({ intro }) => intro === PAGE)!;
-const otherGames = games.filter((other) => other !== game);
-const description =
-  'Chơi Mochi Rain miễn phí trên trình duyệt: hứng 10 chiếc mochi, giữ cả tháp đứng vững trong gió rồi ném trúng hộp. Có chế độ AR trên điện thoại.';
-
-const rounds = [
-  {
-    title: 'Hứng mochi',
-    text: 'Đưa đĩa vào dưới luồng sáng để đón từng chiếc rơi xuống. Hứng càng gần giữa đĩa, tháp càng thẳng và điểm càng cao. Bạn được rớt ba chiếc, rớt chiếc thứ tư là hết lượt.',
-    image: 'hung-mochi',
-    alt: 'Bảy chiếc mochi xếp thành tháp trên đĩa, chiếc thứ tám đang rơi xuống',
-  },
-  {
-    title: 'Giữ tháp',
-    text: 'Đủ 10 chiếc thì gió nổi lên. Bạn đẩy ngược phía tháp đang đổ và giữ cả tháp đứng vững 5 giây. Màn trước hứng lệch thì tháp nghiêng sẵn, nên khó hơn.',
-    image: 'giu-thap',
-    alt: 'Tháp mười chiếc mochi nghiêng sang trái khi gió thổi, đồng hồ còn 2,8 giây',
-  },
-  {
-    title: 'Ném trúng hộp',
-    text: 'Ngắm, giữ để lấy lực rồi thả tay. Hộp gần được 100 điểm, hộp trung 200 điểm, hộp xa có nắp lúc đóng lúc mở được 350 điểm. Ném trúng liên tiếp thì có thêm điểm combo.',
-    image: 'nem-hop',
-    alt: 'Một chiếc mochi vừa rơi trúng hộp gần, được cộng 100 điểm',
-  },
-];
 ---
-<StudioLayout
+<GameLayout
+  path="/games/mochirain/"
   title="Mochi Rain, game hứng và xếp mochi"
-  description={description}
-  ogImage={`${IMAGES}/og.jpg`}
-  schema={[
-    {
-      '@context': 'https://schema.org',
-      '@type': 'VideoGame',
-      name: game.name,
-      description,
-      url: `https://doitstudio.tech${PAGE}`,
-      image: `https://doitstudio.tech${IMAGES}/og.jpg`,
-      inLanguage: ['vi', 'en', 'ja', 'ko'],
-      gamePlatform: 'Web browser',
-      playMode: 'SinglePlayer',
-      isAccessibleForFree: true,
-      publisher: { '@type': 'Organization', name: 'DoIT Studio', url: 'https://doitstudio.tech' },
+  description="Chơi Mochi Rain miễn phí trên trình duyệt: hứng 10 chiếc mochi, giữ cả tháp đứng vững trong gió rồi ném trúng hộp. Có chế độ AR trên điện thoại."
+  languages={['vi', 'en', 'ja', 'ko']}
+  lead="Hứng mochi. Giữ tháp. Ném trúng hộp."
+  motto="Catch. Balance. Toss."
+  hero={{
+    src: `${IMAGES}/dung-vung.webp`,
+    alt: 'Tháp mười chiếc mochi đứng vững giữa căn bếp kẹo, pháo giấy bắn lên',
+    width: 1200,
+    height: 750,
+  }}
+  controls={{
+    heading: 'Cầm máy lên là chơi được',
+    phone: {
+      src: `${IMAGES}/dien-thoai.webp`,
+      alt: 'Mochi Rain trên màn hình điện thoại dọc, tháp mochi đang nghiêng trong gió',
     },
-    getBreadcrumbSchema([
-      { name: 'Game', url: 'https://doitstudio.tech/games/' },
-      { name: game.name, url: `https://doitstudio.tech${PAGE}` },
-    ]),
-  ]}
+    topics: [
+      {
+        title: 'Trên điện thoại',
+        text: 'Bật chế độ AR để xếp mochi ngay giữa phòng bạn: nghiêng máy để đưa đĩa, xoay máy để ngắm, giữ nút NÉM để lấy lực. Không muốn dùng camera thì chạm và kéo.',
+      },
+      {
+        title: 'Trên máy tính',
+        text: 'Dùng chuột, hoặc phím A D để đưa đĩa và W A S D để ngắm. Giữ rồi thả phím Space hoặc chuột trái để ném.',
+      },
+      {
+        title: 'Về camera',
+        text: 'Hình từ camera chỉ hiện trên màn hình của bạn. Game không ghi lại và không gửi đi đâu.',
+      },
+    ],
+  }}
 >
-  <div class="wrap page-head intro">
-    <div>
-      <h1>{game.name}</h1>
-      <p class="lead">{game.tagline}</p>
-      <p class="motto" lang="en">Catch. Balance. Toss.</p>
-      <p class="actions">
-        <a class="btn" href={game.url} target="_blank" rel="noopener">Chơi ngay</a>
-        <a class="text-link" href={`${game.url}en/`} target="_blank" rel="noopener" lang="en">Play now in English</a>
-      </p>
-      <p class="note">Miễn phí, mở trình duyệt là chơi, trên cả điện thoại và máy tính.</p>
-    </div>
-    <img
-      src={`${IMAGES}/dung-vung.webp`}
-      alt="Tháp mười chiếc mochi đứng vững giữa căn bếp kẹo, pháo giấy bắn lên"
-      width="1200"
-      height="750"
-      fetchpriority="high"
-    />
-  </div>
-
-  <section class="wrap section">
-    <h2>Một chồng mochi, ba màn chơi</h2>
-    <ol class="rounds">
-      {rounds.map((round) => (
-        <li>
-          <img src={`${IMAGES}/${round.image}.webp`} alt={round.alt} width="1200" height="750" loading="lazy" />
-          <div>
-            <h3>{round.title}</h3>
-            <p>{round.text}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="band">
-    <div class="wrap section controls">
-      <img
-        src={`${IMAGES}/dien-thoai.webp`}
-        alt="Mochi Rain trên màn hình điện thoại dọc, tháp mochi đang nghiêng trong gió"
-        width="780"
-        height="1560"
-        loading="lazy"
-      />
-      <div>
-        <h2>Cầm máy lên là chơi được</h2>
-        <h3>Trên điện thoại</h3>
-        <p>Bật chế độ AR để xếp mochi ngay giữa phòng bạn: nghiêng máy để đưa đĩa, xoay máy để ngắm, giữ nút NÉM để lấy lực. Không muốn dùng camera thì chạm và kéo.</p>
-        <h3>Trên máy tính</h3>
-        <p>Dùng chuột, hoặc phím A D để đưa đĩa và W A S D để ngắm. Giữ rồi thả phím Space hoặc chuột trái để ném.</p>
-        <h3>Về camera</h3>
-        <p>Hình từ camera chỉ hiện trên màn hình của bạn. Game không ghi lại và không gửi đi đâu.</p>
-        <p class="actions"><a class="btn" href={game.url} target="_blank" rel="noopener">Chơi ngay</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap section">
-    <h2>Chơi thêm game khác</h2>
-    <div class="game-grid other-games">{otherGames.map((other) => <GameCard game={other} />)}</div>
-  </section>
-
-  <section class="wrap section-end">
-    <h2>Ứng dụng của DoIT Studio</h2>
-    <ProductGrid variant="compact" />
-    <p class="actions"><a class="text-link" href="/apps/">Xem chi tiết từng ứng dụng</a></p>
-  </section>
-</StudioLayout>
-
-<style>
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-    gap: clamp(28px, 5vw, 64px);
-    align-items: center;
-  }
-  .intro img,
-  .rounds img {
-    width: 100%;
-    height: auto;
-    border-radius: 28px;
-  }
-  .intro .motto {
-    margin-top: 4px;
-    color: #365078;
-  }
-  .note {
-    margin-top: 18px;
-    color: #365078;
-    font-size: 0.9375rem;
-  }
-
-  .rounds {
-    display: grid;
-    gap: clamp(36px, 5vw, 64px);
-    margin-top: clamp(28px, 4vw, 48px);
-    counter-reset: round;
-  }
-  .rounds li {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    gap: clamp(20px, 5vw, 64px);
-    align-items: center;
-    counter-increment: round;
-  }
-  .rounds li:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  }
-  .rounds li:nth-child(even) img {
-    order: 1;
-  }
-  .rounds div::before {
-    content: counter(round);
-    display: block;
-    margin-bottom: 8px;
-    color: var(--brand);
-    font: 600 2.5rem/1.1 var(--display);
-  }
-  .rounds p,
-  .controls div > p {
-    max-width: 34em;
-    margin-top: 6px;
-    color: var(--ink-soft);
-  }
-
-  .controls {
-    display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: clamp(28px, 7vw, 104px);
-    align-items: center;
-  }
-  .controls img {
-    width: 100%;
-    height: auto;
-    border-radius: 32px;
-  }
-  .controls h3 {
-    margin-top: 28px;
-  }
-  .controls div > .actions {
-    margin-top: 32px;
-  }
-
-  @media (min-width: 900px) {
-    .other-games {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-  @media (max-width: 760px) {
-    .intro,
-    .rounds li,
-    .rounds li:nth-child(even),
-    .controls {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .rounds li:nth-child(even) img {
-      order: 0;
-    }
-    .controls img {
-      max-width: 220px;
-    }
-  }
-</style>
+  <GameSteps
+    heading="Một chồng mochi, ba màn chơi"
+    numbered
+    steps={[
+      {
+        title: 'Hứng mochi',
+        text: 'Đưa đĩa vào dưới luồng sáng để đón từng chiếc rơi xuống. Hứng càng gần giữa đĩa, tháp càng thẳng và điểm càng cao. Bạn được rớt ba chiếc, rớt chiếc thứ tư là hết lượt.',
+        src: `${IMAGES}/hung-mochi.webp`,
+        alt: 'Bảy chiếc mochi xếp thành tháp trên đĩa, chiếc thứ tám đang rơi xuống',
+      },
+      {
+        title: 'Giữ tháp',
+        text: 'Đủ 10 chiếc thì gió nổi lên. Bạn đẩy ngược phía tháp đang đổ và giữ cả tháp đứng vững 5 giây. Màn trước hứng lệch thì tháp nghiêng sẵn, nên khó hơn.',
+        src: `${IMAGES}/giu-thap.webp`,
+        alt: 'Tháp mười chiếc mochi nghiêng sang trái khi gió thổi, đồng hồ còn 2,8 giây',
+      },
+      {
+        title: 'Ném trúng hộp',
+        text: 'Ngắm, giữ để lấy lực rồi thả tay. Hộp gần được 100 điểm, hộp trung 200 điểm, hộp xa có nắp lúc đóng lúc mở được 350 điểm. Ném trúng liên tiếp thì có thêm điểm combo.',
+        src: `${IMAGES}/nem-hop.webp`,
+        alt: 'Một chiếc mochi vừa rơi trúng hộp gần, được cộng 100 điểm',
+      },
+    ]}
+  />
+</GameLayout>

@@ -1,0 +1,132 @@
+---
+import GameLayout from '../../../layouts/GameLayout.astro';
+
+const IMAGES = '/studio/games/chibiworld';
+
+const shops = [
+  {
+    name: 'Tiệm Makeup',
+    text: 'Đổi màu da, tóc, mắt, môi, trang phục và trang sức cho sáu bạn chibi, rồi đặt tên và lời chào cho từng bạn. Diện xong, các bạn mặc bộ mới đi khắp phố.',
+    image: 'tiem-makeup',
+    alt: 'Sáu bạn chibi đã trang điểm, mỗi bạn một bộ đồ riêng, vẫy tay trước gương',
+    width: 1232,
+    height: 816,
+  },
+  {
+    name: 'Tiệm Mochi',
+    text: 'In ảnh của bạn lên sáu loại bánh, bày khay, dán sticker. Hoặc xếp hộp quà bốn bánh với ảnh cả hội bạn.',
+    image: 'tiem-mochi',
+    alt: 'Hộp quà bốn bánh mochi in hình các bạn chibi, chân mèo đang nắn một chiếc',
+  },
+  {
+    name: 'Tiệm Má Hồng Mochi',
+    text: 'Khoanh má, giữ rồi kéo cho giãn như mochi. Bấm Tự động véo là có ngay một clip ngắn có tiếng.',
+    image: 'tiem-ma-hong',
+    alt: 'Hai bàn tay véo má một bạn chibi giãn sang hai bên như bánh mochi',
+  },
+  {
+    name: 'Lò Mochi',
+    text: 'Đấu chộp bánh với máy. Nắp lò bật mở là chộp, nắp mới rung mà đã chộp thì bỏng tay.',
+    image: 'lo-mochi',
+    alt: 'Bạn chibi chộp được bánh từ lò trước bạn thỏ, tỉ số 1 – 0',
+  },
+  {
+    name: 'Tiệm Đồ Hộp',
+    text: 'Đưa ảnh lên lon, chai, lọ hoặc hộp giấy, đặt tên món và in chỉ số vui kiểu “Độ vô tri: 100%”.',
+    image: 'tiem-do-hop',
+    alt: 'Hộp giấy Cá Má Đào in hình bạn chibi, cạnh bảng thành phần dinh dưỡng vui',
+  },
+];
+---
+<GameLayout
+  path="/games/chibiworld/"
+  title="Khu Phố Chibi, game chơi với ảnh của bạn"
+  description="Chơi Khu Phố Chibi miễn phí trên trình duyệt: trang điểm cho sáu bạn chibi, in ảnh lên bánh mochi, véo má và thi chộp bánh. Ảnh không rời máy bạn."
+  languages={['vi', 'en', 'ja', 'ko']}
+  lead="Trang điểm cho các bạn chibi, in ảnh của bạn lên bánh mochi và đồ hộp, véo má giãn như mochi, rồi đấu chộp bánh với máy."
+  hero={{
+    src: '/studio/games/khu-pho-chibi.webp',
+    alt: 'Khu Phố Chibi với năm cửa tiệm nối nhau và các bạn chibi đứng trước cửa',
+    width: 1200,
+    height: 630,
+  }}
+  controls={{
+    heading: 'Ghé tiệm nào trước cũng được',
+    phone: {
+      src: `${IMAGES}/dien-thoai.webp`,
+      alt: 'Khu Phố Chibi trên màn hình điện thoại dọc, nút Vào phố ở giữa',
+    },
+    topics: [
+      {
+        title: 'Trên điện thoại',
+        text: 'Chạm cửa tiệm để vào, kéo ảnh và sticker bằng một ngón, phóng và xoay ảnh bằng hai ngón. Ưng rồi thì lưu ảnh hoặc video về máy.',
+      },
+      {
+        title: 'Trên máy tính',
+        text: 'Phím mũi tên trái, phải để đi dọc phố, Enter để vào tiệm. Trong tiệm, kéo bằng chuột và lăn chuột để phóng.',
+      },
+      {
+        title: 'Về ảnh của bạn',
+        text: 'Ảnh được mở và vẽ ngay trên máy bạn, game không tải lên đâu cả. Không muốn dùng ảnh mình thì có sẵn sáu bạn chibi. Đóng trang là mất hết, nên nhớ lưu món bạn thích.',
+      },
+    ],
+  }}
+>
+  <section class="wrap section">
+    <h2>Năm cửa tiệm trên một con phố</h2>
+    <ul class="shops">
+      {shops.map((shop) => (
+        <li>
+          <img src={`${IMAGES}/${shop.image}.webp`} alt={shop.alt} width={shop.width ?? 800} height={shop.height ?? 800} loading="lazy" />
+          <div>
+            <h3>{shop.name}</h3>
+            <p>{shop.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</GameLayout>
+
+<style>
+  .shops {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 56px);
+    margin-top: clamp(28px, 4vw, 48px);
+  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+  /* Tiệm đầu tiên chiếm cả hàng, bốn tiệm còn lại xếp hai cột. */
+  li:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 56px);
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+  }
+  p {
+    max-width: 34em;
+    margin-top: 6px;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 900px) {
+    .shops {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    li,
+    li:first-child {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+</style>

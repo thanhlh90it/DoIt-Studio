@@ -1,0 +1,73 @@
+---
+interface Props {
+  heading: string;
+  /** Ảnh ngang 1200 × 750. */
+  steps: { title: string; text: string; src: string; alt: string }[];
+  /** Đánh số khi các bước phải đi theo thứ tự. */
+  numbered?: boolean;
+}
+const { heading, steps, numbered = false } = Astro.props;
+const List = numbered ? 'ol' : 'ul';
+---
+<section class="wrap section">
+  <h2>{heading}</h2>
+  <List class:list={['game-steps', { numbered }]}>
+    {steps.map((step) => (
+      <li>
+        <img src={step.src} alt={step.alt} width="1200" height="750" loading="lazy" />
+        <div>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </div>
+      </li>
+    ))}
+  </List>
+</section>
+
+<style>
+  .game-steps {
+    display: grid;
+    gap: clamp(36px, 5vw, 64px);
+    margin-top: clamp(28px, 4vw, 48px);
+    counter-reset: step;
+  }
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: clamp(20px, 5vw, 64px);
+    align-items: center;
+    counter-increment: step;
+  }
+  li:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  }
+  li:nth-child(even) img {
+    order: 1;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    border-radius: 28px;
+  }
+  .numbered div::before {
+    content: counter(step);
+    display: block;
+    margin-bottom: 8px;
+    color: var(--brand);
+    font: 600 2.5rem/1.1 var(--display);
+  }
+  p {
+    max-width: 34em;
+    margin-top: 6px;
+    color: var(--ink-soft);
+  }
+  @media (max-width: 760px) {
+    li,
+    li:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    li:nth-child(even) img {
+      order: 0;
+    }
+  }
+</style>

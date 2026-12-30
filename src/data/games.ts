@@ -12,12 +12,14 @@ export const games: Game[] = [
   {
     name: 'Khu Phố Chibi',
     url: 'https://chibiworld.doitstudio.tech/',
+    intro: '/games/chibiworld/',
     image: '/studio/games/khu-pho-chibi.webp',
     tagline: 'Trang điểm, làm bánh mochi với ảnh của bạn',
   },
   {
     name: 'Pháo Thủ Đảo AR',
     url: 'https://phaothu.doitstudio.tech/',
+    intro: '/games/phaothu/',
     image: '/studio/games/phao-thu-dao-ar.webp',
     tagline: 'Bắn máy bay 3D bằng camera điện thoại',
   },

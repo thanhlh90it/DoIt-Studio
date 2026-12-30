@@ -9,7 +9,7 @@ const children = (dir: string) =>
 
 const series = children('bai-viet');
 const PATHS = [
-  '', 'coaching', 'apps', 'games', 'games/mochirain', 'profile', 'quyen-rieng-tu', 'bai-viet',
+  '', 'coaching', 'apps', 'games', 'games/chibiworld', 'games/phaothu', 'games/mochirain', 'profile', 'quyen-rieng-tu', 'bai-viet',
   ...series, ...series.flatMap(children), ...children('philosophy'),
 ];
 
