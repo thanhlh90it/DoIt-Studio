@@ -39,11 +39,11 @@ test('NoduleTrack có chữ cho link chân trang ở cả hai ngôn ngữ', () =
   }
 });
 
-test('mỗi bài mới có ảnh chia sẻ riêng, đúng cỡ 1200×630', async () => {
+test('trang game, trang ứng dụng và mỗi bài mới có ảnh chia sẻ riêng, đúng cỡ 1200×630', async () => {
   const seen = new Set<string>();
   const articles = entries.filter(({ path }) => /^\/bai-viet\/[^/]+\/[^/]+\/$/.test(path));
   assert.ok(articles.length > 0);
-  for (const { path } of articles) {
+  for (const { path } of [{ path: '/games/' }, { path: '/apps/' }, ...articles]) {
     const image = page(path).match(/property="og:image" content="([^"]+)"/)![1].replace(SITE, '');
     assert.notEqual(image, '/studio/og.jpg', path);
     assert.ok(!seen.has(image), `${path} dùng lại ${image}`);
