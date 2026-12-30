@@ -240,6 +240,8 @@ const translations = {
     "footer.terms": "Điều khoản sử dụng",
     "footer.privacy": "Chính sách quyền riêng tư",
     "footer.disclaimer": "Miễn trừ y tế",
+    "footer.studio": "Sản phẩm của DoIT Studio",
+    "footer.coaching": "Coaching AI của DoIT Studio",
     "footer.copyright": "© 2026 NoduleTrack. Đã đăng ký bản quyền. Được xây dựng vì sức khỏe cộng đồng."
   },
 
@@ -479,6 +481,8 @@ const translations = {
     "footer.terms": "Terms of Service",
     "footer.privacy": "Privacy Policy",
     "footer.disclaimer": "Medical Disclaimer",
+    "footer.studio": "Made by DoIT Studio",
+    "footer.coaching": "AI coaching by DoIT Studio (in Vietnamese)",
     "footer.copyright": "© 2026 NoduleTrack. All rights reserved. Built for patient reassurance and health clarity."
   }
 };
