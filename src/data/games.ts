@@ -1,6 +1,8 @@
 export interface Game {
   name: string;
   url: string;
+  /** Trang giới thiệu trong site. Có thì thẻ game mở trang này trước, nút chơi nằm trên trang đó. */
+  intro?: string;
   image: string;
   tagline: string;
 }
@@ -24,5 +26,12 @@ export const games: Game[] = [
     url: '/games/recall3/',
     image: '/studio/games/recall3.webp',
     tagline: 'Luyện trí nhớ 3 phút mỗi ngày',
+  },
+  {
+    name: 'Mochi Rain',
+    url: 'https://mochirain.doitstudio.tech/',
+    intro: '/games/mochirain/',
+    image: '/studio/games/mochi-rain.webp',
+    tagline: 'Hứng mochi. Giữ tháp. Ném trúng hộp.',
   },
 ];

@@ -12,14 +12,34 @@ test('/apps/ có đúng 7 sản phẩm đã golive', () => {
   assert.doesNotMatch(text('apps'), /DoTask|MindSpace|Ambient Focus|BudgetLite|React Native|Beta/);
 });
 
-test('/games/ xếp Recall3 thứ ba và mở đúng game ở tab mới', () => {
-  const html = page('games');
+test('/games/ xếp Recall3 thứ ba, Mochi Rain thứ tư', () => {
+  const cards = [...page('games').matchAll(/<a class="game-card" href="([^"]+)"( target="_blank" rel="noopener")?/g)];
   assert.deepEqual(
-    [...html.matchAll(/<a class="game-card" href="([^"]+)" target="_blank" rel="noopener"/g)].map(([, href]) => href),
+    cards.map(([, href, newTab]) => [href, Boolean(newTab)]),
+    [
+      ['https://chibiworld.doitstudio.tech/', true],
+      ['https://phaothu.doitstudio.tech/', true],
+      ['/games/recall3/', true],
+      ['/games/mochirain/', false],
+    ],
+  );
+  assert.doesNotMatch(page('games'), /Sắp ra mắt|Shake Duel/);
+});
+
+test('trang Mochi Rain giải thích bằng ảnh, có nút chơi, dẫn sang game và ứng dụng khác', () => {
+  const html = page('games/mochirain');
+  assert.match(html, /<h1[^>]*>Mochi Rain<\/h1>/);
+  assert.match(html, /<a class="btn"[^>]*href="https:\/\/mochirain\.doitstudio\.tech\/"[^>]*>\s*Chơi ngay/);
+  assert.match(html, /href="https:\/\/mochirain\.doitstudio\.tech\/en\/"/);
+  for (const image of ['hung-mochi', 'giu-thap', 'nem-hop'])
+    assert.match(html, new RegExp(`<img src="/studio/games/mochirain/${image}\\.webp" alt="[^"]{20,}"`), image);
+  assert.match(html, /property="og:image" content="https:\/\/doitstudio\.tech\/studio\/games\/mochirain\/og\.jpg"/);
+  assert.deepEqual(
+    [...html.matchAll(/<a class="game-card" href="([^"]+)"/g)].map(([, href]) => href),
     ['https://chibiworld.doitstudio.tech/', 'https://phaothu.doitstudio.tech/', '/games/recall3/'],
   );
-  assert.doesNotMatch(html, /Sắp ra mắt/);
-  assert.doesNotMatch(html, /Shake Duel/);
+  for (const href of LANDING_PAGES) assert.ok(html.includes(`href="${href}"`), href);
+  assert.match(readFileSync('dist/sitemap-0.xml', 'utf8'), /\/games\/mochirain\//);
 });
 
 test('Recall3 nằm giữa header và footer của DoIT Studio', () => {

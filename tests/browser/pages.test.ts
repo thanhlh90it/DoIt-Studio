@@ -24,6 +24,7 @@ const PATHS = [
   '/apps/',
   '/games/',
   '/games/recall3/',
+  '/games/mochirain/',
   '/profile/',
   '/quyen-rieng-tu/',
 ];
