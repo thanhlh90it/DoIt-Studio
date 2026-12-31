@@ -16,7 +16,7 @@ test('ba bài cũ giữ URL, có khung mới, dẫn về coaching', () => {
     assert.match(html, /href="\/coaching\/"/);
     assert.doesNotMatch(html, /1-on-1|Justin Le|class="dark/i);
     assert.match(html, /<link rel="canonical" href="https:\/\/doitstudio\.tech\/philosophy\//);
-    assert.ok(text(`philosophy/${id}`).includes('Thành Lê'));
+    assert.ok(text(`philosophy/${id}`).includes('Thanh Lê'));
     assert.match(html, /<a href="\/bai-viet\/" aria-current="page"/);
   }
 });

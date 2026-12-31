@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-test('ảnh của Thành hiện ở trang chủ và trang giới thiệu, đúng tỉ lệ', () => {
+test('ảnh của Thanh hiện ở trang chủ và trang giới thiệu, đúng tỉ lệ', () => {
   for (const file of ['dist/index.html', 'dist/profile/index.html']) {
     const img = readFileSync(file, 'utf8').match(/<img[^>]*thanh-le\.webp[^>]*>/)?.[0] ?? '';
-    assert.match(img, /alt="Thành Lê"/, file);
+    assert.match(img, /alt="Thanh Lê"/, file);
     assert.match(img, /width="320" height="400"/, file);
   }
 });

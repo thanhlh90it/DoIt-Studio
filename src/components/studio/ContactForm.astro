@@ -1,5 +1,5 @@
 ---
-import { CONTACT_EMAIL, PINGSELL_WIDGET_KEY } from '../../config/studio';
+import { AUTHOR_GIVEN_NAME, CONTACT_EMAIL, PINGSELL_WIDGET_KEY } from '../../config/studio';
 import { LIMITS } from '../../lib/contact/lead.ts';
 
 interface Props {
@@ -67,7 +67,7 @@ const id = (name: string) => `${variant}-${name}`;
         <input id={id('website')} name="website" type="text" tabindex="-1" autocomplete="off" />
       </div>
       {/* Khoá sẵn cho tới khi script chạy, để trình duyệt không tự gửi form lên thanh địa chỉ. */}
-      <button class="btn" type="submit" disabled>Gửi cho Thành</button>
+      <button class="btn" type="submit" disabled>Gửi cho {AUTHOR_GIVEN_NAME}</button>
     </div>
     <div class="form-status" role="status" tabindex="-1">
       <p data-message="error" hidden>

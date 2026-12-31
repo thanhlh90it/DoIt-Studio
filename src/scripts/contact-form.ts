@@ -1,4 +1,4 @@
-import { PINGSELL_ORIGIN, PINGSELL_WIDGET_KEY } from '../config/studio';
+import { AUTHOR_GIVEN_NAME, PINGSELL_ORIGIN, PINGSELL_WIDGET_KEY } from '../config/studio';
 import { parseContact, type Lead } from '../lib/contact/lead.ts';
 import { prepareSubmission, sendLead, type Submission } from '../lib/contact/pingsell.ts';
 
@@ -6,7 +6,7 @@ type State = 'idle' | 'sending' | 'error' | 'sent';
 type Field = HTMLInputElement | HTMLTextAreaElement;
 
 const LABELS: Record<State, string> = {
-  idle: 'Gửi cho Thành',
+  idle: `Gửi cho ${AUTHOR_GIVEN_NAME}`,
   sending: 'Đang gửi…',
   error: 'Thử lại',
   sent: 'Đã gửi',

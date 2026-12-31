@@ -1,19 +1,20 @@
 ---
 import ContactForm from '../components/studio/ContactForm.astro';
 import ProductGrid from '../components/studio/ProductGrid.astro';
+import { AUTHOR } from '../config/studio';
 import StudioLayout from '../layouts/StudioLayout.astro';
 import { PORTRAIT } from '../lib/portrait';
 import { getOrganizationSchema } from '../utils/seoSchemas';
 ---
 <StudioLayout
-  title="Về Thành Lê"
-  description="Thành Lê là người đứng sau DoIT Studio: tự làm và phát hành ứng dụng, game, và coaching ứng dụng AI cho người không rành công nghệ."
+  title={`Về ${AUTHOR}`}
+  description={`${AUTHOR} là người đứng sau DoIT Studio: tự làm và phát hành ứng dụng, game, và coaching ứng dụng AI cho người không rành công nghệ.`}
   schema={getOrganizationSchema()}
 >
   <div class:list={['wrap page-head about', { 'has-photo': PORTRAIT }]}>
-    {PORTRAIT && <img src={PORTRAIT} alt="Thành Lê" width="320" height="400" />}
+    {PORTRAIT && <img src={PORTRAIT} alt={AUTHOR} width="320" height="400" />}
     <div>
-      <h1>Chào bạn, mình là Thành Lê</h1>
+      <h1>Chào bạn, mình là {AUTHOR}</h1>
       <p class="lead">Mình là người đứng sau DoIT Studio. Mình tự lên ý tưởng, thiết kế và phát hành ứng dụng với game, có AI làm cùng, rồi chỉ lại cách làm đó cho người khác.</p>
     </div>
   </div>

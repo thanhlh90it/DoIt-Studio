@@ -1,5 +1,6 @@
 export const SITE_NAME = 'DoIT Studio';
-export const AUTHOR = 'Thành Lê';
+export const AUTHOR_GIVEN_NAME = 'Thanh';
+export const AUTHOR = `${AUTHOR_GIVEN_NAME} Lê`;
 export const CONTACT_EMAIL = 'thanhlh.developer@gmail.com';
 
 export const PINGSELL_ORIGIN = 'https://app.pingsell.vn';
@@ -16,5 +17,5 @@ export const NAV = [
   { label: 'Bài viết', href: '/bai-viet/' },
   { label: 'Sản phẩm', href: '/apps/' },
   { label: 'Game', href: '/games/' },
-  { label: 'Về Thành', href: '/profile/' },
+  { label: `Về ${AUTHOR_GIVEN_NAME}`, href: '/profile/' },
 ];

@@ -1,4 +1,6 @@
 ---
+import { AUTHOR } from '../config/studio';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -25,7 +27,7 @@ const {
   locale = "vi_VN",
   publishedTime,
   modifiedTime,
-  author = "Justin Le",
+  author = AUTHOR,
   keywords,
   noindex = false,
   analytics = true,

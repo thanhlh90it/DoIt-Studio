@@ -15,7 +15,7 @@ after(async () => {
 });
 
 const PATH = '/quyen-rieng-tu/';
-const ITEMS = ['Coaching AI', 'Bài viết', 'Sản phẩm', 'Game', 'Về Thành'];
+const ITEMS = ['Coaching AI', 'Bài viết', 'Sản phẩm', 'Game', 'Về Thanh'];
 
 test('menu điện thoại có đủ năm mục và đóng bằng Escape', async () => {
   const { page } = await openPage(browser, site.url, { viewport: { width: 390, height: 844 } });
@@ -30,6 +30,31 @@ test('menu điện thoại có đủ năm mục và đóng bằng Escape', async
   await page.keyboard.press('Escape');
   assert.equal(await menu.getByRole('link', { name: 'Game' }).count(), 0);
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-label')), 'Mở menu');
+});
+
+test('nút Nhắn cho mình nằm trên một dòng ở thanh điều hướng điện thoại', async () => {
+  const { page } = await openPage(browser, site.url);
+  await page.goto(site.url + PATH);
+  await page.evaluate(() => document.fonts.ready);
+  const header = page.getByRole('banner');
+  const chat = header.getByRole('link', { name: 'Nhắn cho mình' });
+  for (const width of [320, 360, 375, 390, 414, 421, 480, 481, 920]) {
+    await page.setViewportSize({ width, height: 844 });
+    const lines = await chat.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return range.getClientRects().length;
+    });
+    assert.equal(lines, 1, `nhãn nút ở ${width}px`);
+
+    const logoBox = (await header.getByRole('link', { name: 'DoIT Studio' }).boundingBox())!;
+    const chatBox = (await chat.boundingBox())!;
+    const menuBox = (await header.getByRole('button', { name: 'Mở menu' }).boundingBox())!;
+    assert.ok(logoBox.x + logoBox.width <= chatBox.x && chatBox.x + chatBox.width <= menuBox.x, `các nút ở ${width}px`);
+    assert.equal(chatBox.y, menuBox.y, `hàng của nút ở ${width}px`);
+    assert.ok(menuBox.x + menuBox.width <= width && menuBox.width >= 44, `vùng chạm menu ở ${width}px`);
+  }
+  await page.close();
 });
 
 test('widget bị chặn thì nút Nhắn cho mình dẫn tới form', async () => {

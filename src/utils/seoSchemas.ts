@@ -1,3 +1,5 @@
+import { AUTHOR } from '../config/studio';
+
 export interface AppSchemaOptions {
   name: string;
   description: string;
@@ -39,10 +41,10 @@ export function getOrganizationSchema() {
     "alternateName": "DoIT-Studio",
     "url": "https://doitstudio.tech",
     "logo": "https://doitstudio.tech/brand/developer-icon-512x512.jpg",
-    "description": "Coaching ứng dụng AI vào công việc và đời sống, cùng các ứng dụng và game do Thành Lê phát triển.",
+    "description": `Coaching ứng dụng AI vào công việc và đời sống, cùng các ứng dụng và game do ${AUTHOR} phát triển.`,
     "founder": {
       "@type": "Person",
-      "name": "Thành Lê",
+      "name": AUTHOR,
       "jobTitle": "Founder",
       "url": "https://doitstudio.tech/profile/"
     },
@@ -137,7 +139,7 @@ export function getArticleSchema(article: ArticleSchemaOptions) {
     "dateModified": article.dateModified || article.datePublished,
     "author": {
       "@type": "Person",
-      "name": article.author || "Justin Le",
+      "name": article.author || AUTHOR,
       "url": "https://doitstudio.tech/profile"
     },
     "publisher": {

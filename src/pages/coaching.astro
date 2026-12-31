@@ -1,5 +1,6 @@
 ---
 import ContactForm from '../components/studio/ContactForm.astro';
+import { AUTHOR } from '../config/studio';
 import StudioLayout from '../layouts/StudioLayout.astro';
 import { getCoachingServiceSchema } from '../utils/seoSchemas';
 
@@ -40,7 +41,7 @@ const groups = [
 ---
 <StudioLayout
   title="Coaching ứng dụng AI"
-  description="Học dùng AI bằng chính việc của bạn cùng Thành Lê, DoIT Studio. Cho người đi làm, chủ kinh doanh, sinh viên và gia đình, không cần biết công nghệ."
+  description={`Học dùng AI bằng chính việc của bạn cùng ${AUTHOR}, DoIT Studio. Cho người đi làm, chủ kinh doanh, sinh viên và gia đình, không cần biết công nghệ.`}
   schema={getCoachingServiceSchema()}
 >
   <div class="wrap page-head">
@@ -82,7 +83,7 @@ const groups = [
   <section class="wrap section split">
     <h2>Ai hướng dẫn bạn</h2>
     <div>
-      <p>Mình là Thành Lê, người làm DoIT Studio. Mình đã tự làm và phát hành bảy ứng dụng trên App Store và Google Play, cùng vài game chơi ngay trên web.</p>
+      <p>Mình là {AUTHOR}, người làm DoIT Studio. Mình đã tự làm và phát hành bảy ứng dụng trên App Store và Google Play, cùng vài game chơi ngay trên web.</p>
       <p>Mình chỉ bạn cả cách giao việc lẫn cách kiểm tra lại, vì AI vẫn có lúc sai.</p>
       <p><a class="text-link" href="/apps/">Xem các sản phẩm</a></p>
     </div>
