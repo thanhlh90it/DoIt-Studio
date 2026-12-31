@@ -25,6 +25,7 @@ const PATHS = [
   '/games/',
   '/games/recall3/',
   '/games/mochirain/',
+  '/games/frogcatch/',
   '/games/chibiworld/',
   '/games/phaothu/',
   '/profile/',

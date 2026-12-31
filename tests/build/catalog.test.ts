@@ -12,7 +12,7 @@ test('/apps/ có đúng 7 sản phẩm đã golive', () => {
   assert.doesNotMatch(text('apps'), /DoTask|MindSpace|Ambient Focus|BudgetLite|React Native|Beta/);
 });
 
-test('/games/ xếp Recall3 thứ ba, Mochi Rain thứ tư', () => {
+test('/games/ hiển thị các trò chơi theo thứ tự trong danh mục', () => {
   const cards = [...page('games').matchAll(/<a class="game-card" href="([^"]+)"( target="_blank" rel="noopener")?/g)];
   assert.deepEqual(
     cards.map(([, href, newTab]) => [href, Boolean(newTab)]),
@@ -21,6 +21,7 @@ test('/games/ xếp Recall3 thứ ba, Mochi Rain thứ tư', () => {
       ['/games/phaothu/', false],
       ['/games/recall3/', true],
       ['/games/mochirain/', false],
+      ['/games/frogcatch/', false],
     ],
   );
   assert.doesNotMatch(page('games'), /Sắp ra mắt|Shake Duel/);
@@ -48,8 +49,15 @@ const INTROS = [
     english: true,
     images: ['hung-mochi', 'giu-thap', 'nem-hop'],
   },
+  {
+    path: 'games/frogcatch',
+    name: 'Frog Catch – Ếch Săn Ruồi',
+    game: 'https://frogcatch.doitstudio.tech/',
+    english: false,
+    images: ['san-ruoi-ao-sen', 'dien-thoai'],
+  },
 ];
-const CARDS = ['/games/chibiworld/', '/games/phaothu/', '/games/recall3/', '/games/mochirain/'];
+const CARDS = ['/games/chibiworld/', '/games/phaothu/', '/games/recall3/', '/games/mochirain/', '/games/frogcatch/'];
 
 for (const { path, name, game, english, images } of INTROS)
   test(`trang ${name} giải thích bằng ảnh, có nút chơi, dẫn sang game và ứng dụng khác`, () => {

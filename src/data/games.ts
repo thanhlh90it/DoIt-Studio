@@ -36,4 +36,11 @@ export const games: Game[] = [
     image: '/studio/games/mochi-rain.webp',
     tagline: 'Hứng mochi. Giữ tháp. Ném trúng hộp.',
   },
+  {
+    name: 'Frog Catch – Ếch Săn Ruồi',
+    url: 'https://frogcatch.doitstudio.tech/',
+    intro: '/games/frogcatch/',
+    image: '/studio/games/frog-catch.webp',
+    tagline: 'Phóng lưỡi chộp ruồi qua camera AR hoặc trên nền ao sen 3D.',
+  },
 ];

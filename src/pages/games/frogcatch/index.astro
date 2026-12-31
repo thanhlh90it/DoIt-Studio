@@ -1,0 +1,39 @@
+---
+import GameLayout from '../../../layouts/GameLayout.astro';
+
+const IMAGES = '/studio/games/frogcatch';
+---
+<GameLayout
+  path="/games/frogcatch/"
+  title="Frog Catch – game Ếch Săn Ruồi AR"
+  description="Chơi Frog Catch (Ếch Săn Ruồi) miễn phí trên web. Ngắm đón đầu, phóng lưỡi bắt ruồi và né bom trong ao sen 3D hoặc qua camera AR trên điện thoại."
+  languages={['vi']}
+  lead="Ngắm đón đầu, phóng lưỡi chộp côn trùng và né bom. Săn ruồi ngay trong phòng với camera AR trên điện thoại, hoặc chơi trên nền ao sen 3D."
+  hero={{
+    src: `${IMAGES}/san-ruoi-ao-sen.webp`,
+    alt: 'Chú ếch ngắm bắt côn trùng giữa ao sen 3D, bên cạnh có bom và đám khói ngủ',
+    width: 1280,
+    height: 720,
+  }}
+  controls={{
+    heading: 'Cách chơi Frog Catch',
+    phone: {
+      src: `${IMAGES}/dien-thoai.webp`,
+      alt: 'Frog Catch ở chế độ Survival trên điện thoại, với tâm ngắm và ba tim',
+    },
+    topics: [
+      {
+        title: 'Trên điện thoại',
+        text: 'Chọn camera AR và cấp quyền camera cùng cảm biến xoay để săn ruồi quanh phòng. Xoay điện thoại để ngắm, rồi chạm và thả để phóng lưỡi. Nếu chọn nền ao sen 3D, hãy kéo màn hình để đổi hướng ngắm.',
+      },
+      {
+        title: 'Trên máy tính',
+        text: 'Dùng chuột hoặc các phím W, A, S, D để ngắm. Nhấp chuột hoặc nhấn phím cách để phóng lưỡi. Nhấn P để tạm dừng hoặc M để tắt tiếng.',
+      },
+      {
+        title: 'Time Attack và Survival',
+        text: 'Trong Time Attack, bạn có 60 giây để ghi điểm. Chộp trúng liên tiếp để tăng hệ số điểm. Trong Survival, bạn bắt đầu với ba tim và cần săn côn trùng đều đặn để ếch khỏi đói.',
+      },
+    ],
+  }}
+/>

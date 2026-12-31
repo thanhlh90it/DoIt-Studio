@@ -43,7 +43,7 @@ test('trang game, trang ứng dụng và mỗi bài mới có ảnh chia sẻ ri
   const seen = new Set<string>();
   const articles = entries.filter(({ path }) => /^\/bai-viet\/[^/]+\/[^/]+\/$/.test(path));
   assert.ok(articles.length > 0);
-  for (const { path } of [{ path: '/games/' }, { path: '/apps/' }, ...articles]) {
+  for (const { path } of [{ path: '/games/' }, { path: '/games/frogcatch/' }, { path: '/apps/' }, ...articles]) {
     const image = page(path).match(/property="og:image" content="([^"]+)"/)![1].replace(SITE, '');
     assert.notEqual(image, '/studio/og.jpg', path);
     assert.ok(!seen.has(image), `${path} dùng lại ${image}`);

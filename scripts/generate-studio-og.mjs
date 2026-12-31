@@ -33,8 +33,11 @@ h1{font:600 ${size}px/1.14 Lexend;letter-spacing:-.025em;margin:62px 0 22px;text
 </style><div class="in"><div class="logo"><svg width="52" height="55" viewBox="100 90 312 332"><path fill="#2563EB" d="M130 140c0-12 10-22 24-22h66c65 0 110 44 110 138s-45 138-110 138h-66c-14 0-24-10-24-22Zm56 34v164h32c37 0 56-30 56-82s-19-82-56-82Z"/><circle cx="360" cy="336" r="34" fill="#FFB800"/></svg>DoIT Studio</div>
 <h1>${title}</h1><p>${subtitle}</p>${pictures}</div>`;
 
-// Ảnh trên thẻ của Pháo Thủ có chữ ở mép trái, cắt vào khung hẹp sẽ mất chữ nên dùng ảnh trong game.
-const crop = { '/studio/games/phao-thu-dao-ar.webp': '/studio/games/phaothu/ban-ha.webp' };
+// Dùng ảnh trong game khi khung hẹp dễ cắt mất chữ trên ảnh thẻ.
+const crop = {
+  '/studio/games/phao-thu-dao-ar.webp': '/studio/games/phaothu/ban-ha.webp',
+  '/studio/games/frog-catch.webp': '/studio/games/frogcatch/san-ruoi-ao-sen.webp',
+};
 
 const images = [
   {
