@@ -33,6 +33,10 @@ const INTROS = [
     name: 'Khu Phố Chibi',
     game: 'https://chibiworld.doitstudio.tech/',
     english: true,
+    stores: [
+      'https://apps.apple.com/us/app/chibi-town-five-tiny-shops/id6852759668',
+      'https://play.google.com/store/apps/details?id=com.doitstudio.chibitown',
+    ],
     images: ['tiem-makeup', 'tiem-mochi', 'tiem-ma-hong', 'lo-mochi', 'tiem-do-hop'],
   },
   {
@@ -40,6 +44,7 @@ const INTROS = [
     name: 'Pháo Thủ Đảo AR',
     game: 'https://phaothu.doitstudio.tech/',
     english: false,
+    stores: [],
     images: ['ban-don-dau', 'chon-phao', 'chan-bom'],
   },
   {
@@ -47,6 +52,7 @@ const INTROS = [
     name: 'Mochi Rain',
     game: 'https://mochirain.doitstudio.tech/',
     english: true,
+    stores: [],
     images: ['hung-mochi', 'giu-thap', 'nem-hop'],
   },
   {
@@ -54,17 +60,20 @@ const INTROS = [
     name: 'Frog Catch – Ếch Săn Ruồi',
     game: 'https://frogcatch.doitstudio.tech/',
     english: false,
+    stores: [],
     images: ['san-ruoi-ao-sen', 'dien-thoai'],
   },
 ];
 const CARDS = ['/games/chibiworld/', '/games/phaothu/', '/games/recall3/', '/games/mochirain/', '/games/frogcatch/'];
 
-for (const { path, name, game, english, images } of INTROS)
+for (const { path, name, game, english, stores, images } of INTROS)
   test(`trang ${name} giải thích bằng ảnh, có nút chơi, dẫn sang game và ứng dụng khác`, () => {
     const html = page(path);
     assert.match(html, new RegExp(`<h1[^>]*>${name}</h1>`));
     const play = [...html.matchAll(/<a class="btn"[^>]*href="([^"]+)"[^>]*>\s*Chơi ngay/g)].map(([, href]) => href);
     assert.deepEqual(play, [game, game]);
+    const storeLinks = [...html.matchAll(/<a class="store-btn"[^>]*href="([^"]+)"/g)].map(([, href]) => href);
+    assert.deepEqual(storeLinks, [...stores, ...stores]);
     assert.equal(html.includes(`href="${game}en/"`), english, 'bản tiếng Anh');
     for (const image of images)
       assert.match(html, new RegExp(`<img src="/studio/${path}/${image}\\.webp" alt="[^"]{20,}"`), image);

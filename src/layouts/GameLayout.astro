@@ -28,6 +28,14 @@ const game = games.find(({ intro }) => intro === path);
 if (!game) throw new Error(`Chưa có game nào trong src/data/games.ts với intro "${path}"`);
 const otherGames = games.filter((other) => other !== game);
 const ogImage = `/studio${path}og.jpg`;
+const stores = game.stores ?? [];
+const hasStores = stores.length > 0;
+const storeIcons = {
+  apple:
+    'M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 1.01-2.87-.96.04-2.14.64-2.83 1.44-.57.65-1.07 1.72-.94 2.76 1.07.08 2.14-.58 2.76-1.33z',
+  play:
+    'M3.609 1.814L13.792 12 3.61 22.186c-.198-.225-.31-.539-.31-.886V2.7c0-.347.112-.661.31-.886zm11.235 11.238l2.257 2.257-11.45 6.495 9.193-8.752zm0-2.104L5.651 2.196l11.45 6.495-2.257 2.257zm1.488 1.052l3.414 1.936c.642.365.642.96 0 1.325l-3.414 1.936-2.106-2.106 2.106-2.091z',
+} as const;
 ---
 <StudioLayout
   title={title}
@@ -40,10 +48,11 @@ const ogImage = `/studio${path}og.jpg`;
       name: game.name,
       description,
       url: `https://doitstudio.tech${path}`,
-      sameAs: game.url,
+      sameAs: hasStores ? [game.url, ...stores.map((store) => store.url)] : game.url,
+      ...(hasStores && { installUrl: stores.map((store) => store.url) }),
       image: `https://doitstudio.tech${ogImage}`,
       inLanguage: languages,
-      gamePlatform: 'Web browser',
+      gamePlatform: hasStores ? ['Web browser', 'iOS', 'Android'] : 'Web browser',
       playMode: 'SinglePlayer',
       isAccessibleForFree: true,
       publisher: { '@type': 'Organization', name: 'DoIT Studio', url: 'https://doitstudio.tech' },
@@ -65,7 +74,26 @@ const ogImage = `/studio${path}og.jpg`;
           <a class="text-link" href={`${game.url}en/`} target="_blank" rel="noopener" lang="en">Play now in English</a>
         )}
       </p>
-      <p class="note">Miễn phí, mở trình duyệt là chơi, trên cả điện thoại và máy tính.</p>
+      {hasStores && (
+        <div class="store-actions" aria-label="Tải ứng dụng trên điện thoại">
+          {stores.map((store) => (
+            <a class="store-btn" href={store.url} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d={storeIcons[store.icon]} />
+              </svg>
+              <span class="store-btn-text">
+                <small>Tải về trên</small>
+                <strong>{store.label}</strong>
+              </span>
+            </a>
+          ))}
+        </div>
+      )}
+      <p class="note">
+        {hasStores
+          ? 'Miễn phí, chơi ngay trên trình duyệt hoặc tải ứng dụng trên iPhone, iPad và Android.'
+          : 'Miễn phí, mở trình duyệt là chơi, trên cả điện thoại và máy tính.'}
+      </p>
     </div>
     <img src={hero.src} alt={hero.alt} width={hero.width} height={hero.height} fetchpriority="high" />
   </div>
@@ -83,7 +111,20 @@ const ogImage = `/studio${path}og.jpg`;
             <p>{topic.text}</p>
           </Fragment>
         ))}
-        <p class="actions"><a class="btn" href={game.url} target="_blank" rel="noopener">Chơi ngay</a></p>
+        <div class="actions">
+          <a class="btn" href={game.url} target="_blank" rel="noopener">Chơi ngay</a>
+          {stores.map((store) => (
+            <a class="store-btn" href={store.url} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d={storeIcons[store.icon]} />
+              </svg>
+              <span class="store-btn-text">
+                <small>Tải về trên</small>
+                <strong>{store.label}</strong>
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -116,6 +157,55 @@ const ogImage = `/studio${path}og.jpg`;
     margin-top: 4px;
     color: #365078;
   }
+  .store-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin-top: 14px;
+  }
+  .store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 20px 8px 18px;
+    border: 1.5px solid rgb(18 40 76 / 0.14);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.88);
+    box-shadow: 0 8px 20px -12px rgb(18 40 76 / 0.28);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform 0.25s var(--ease),
+      border-color 0.2s,
+      background 0.2s,
+      box-shadow 0.25s var(--ease);
+  }
+  .store-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 12px 24px -12px rgb(37 99 235 / 0.35);
+  }
+  .store-btn svg {
+    flex: none;
+  }
+  .store-btn-text {
+    display: grid;
+    line-height: 1.15;
+    text-align: left;
+  }
+  .store-btn-text small {
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    font-weight: 500;
+  }
+  .store-btn-text strong {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
   .note {
     margin-top: 18px;
     color: #365078;
@@ -142,6 +232,7 @@ const ogImage = `/studio${path}og.jpg`;
     color: var(--ink-soft);
   }
   .controls div > .actions {
+    gap: 12px;
     margin-top: 32px;
   }
 

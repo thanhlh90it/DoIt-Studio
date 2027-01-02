@@ -1,3 +1,9 @@
+export interface GameStore {
+  icon: 'apple' | 'play';
+  label: string;
+  url: string;
+}
+
 export interface Game {
   name: string;
   url: string;
@@ -5,6 +11,7 @@ export interface Game {
   intro?: string;
   image: string;
   tagline: string;
+  stores?: GameStore[];
 }
 
 /** Game chơi ngay trên trình duyệt. */
@@ -15,6 +22,18 @@ export const games: Game[] = [
     intro: '/games/chibiworld/',
     image: '/studio/games/khu-pho-chibi.webp',
     tagline: 'Trang điểm, làm bánh mochi với ảnh của bạn',
+    stores: [
+      {
+        icon: 'apple',
+        label: 'App Store',
+        url: 'https://apps.apple.com/us/app/chibi-town-five-tiny-shops/id6852759668',
+      },
+      {
+        icon: 'play',
+        label: 'Google Play',
+        url: 'https://play.google.com/store/apps/details?id=com.doitstudio.chibitown',
+      },
+    ],
   },
   {
     name: 'Pháo Thủ Đảo AR',
